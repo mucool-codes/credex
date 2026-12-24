@@ -57,6 +57,20 @@ All run against mocks. The prompt has not yet been run against a live model (see
 | OpenRouter diagnostics | surfaces the provider's status and message, and never the key | A 400 body ends up in the error text for server logs; the key does not. |
 | OpenRouter diagnostics | trims whitespace from env values so a pasted newline cannot break the header | A trailing newline in the key or model no longer makes fetch throw. |
 
+## Live spot-check: `src/lib/spotcheck/spotcheck.test.ts`
+
+All run against mocks; no test calls OpenRouter. The spot-check is a bonus feature and never touches the cost engine.
+
+| Test title | What it covers |
+|---|---|
+| spot-check reserves both models' worst-case cost from their registry prices before any call | Spend is reserved from the real list prices of both models, before either call. |
+| spot-check falls back without calling any model when rate limited, capped or unconfigured | Fail-closed behaviour, including a guard (database) error. |
+| spot-check rejects empty, over-long, unknown-model and same-model requests before touching the guard | Server-side input bounds and validation. |
+| spot-check shows a model as unavailable instead of substituting another model's answer, and settles the reservation | An unavailable model is labelled as such; the reservation is settled to real cost. |
+| spot-check never calls a model that has no known slug | Unmapped models are never called or reserved. |
+| spot-check maps a 402 to no_credits, rejects an answer served by a different model, and never sends the key anywhere but the header | OpenRouter client behaviour: no credits, model mismatch, no fallbacks. |
+| spot-check reads slug overrides from the env value and ignores malformed ones | Slug mapping from `SPOTCHECK_SLUGS`. |
+
 ## Rate limits and the daily spend cap: `src/lib/limits/limits.test.ts`
 
 | Test title | What it covers |
