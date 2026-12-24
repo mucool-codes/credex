@@ -120,3 +120,23 @@ describe("OpenRouter client", () => {
     await expect(call2("s", "u")).rejects.toThrow();
   });
 });
+
+describe("OpenRouter diagnostics", () => {
+  it("surfaces the provider's status and message, and never the key", async () => {
+    const f = vi.fn(async () => new Response('{"error":{"message":"response_format not supported"}}', { status: 400 }));
+    const call = createOpenRouterCall({ OPENROUTER_API_KEY: "sk-secret", OPENROUTER_MODEL: "m" }, f as unknown as typeof fetch)!;
+    const err = await call("s", "u").catch((e: Error) => e);
+    expect((err as Error).message).toContain("400");
+    expect((err as Error).message).toContain("response_format not supported");
+    expect((err as Error).message).not.toContain("sk-secret");
+  });
+
+  it("trims whitespace from env values so a pasted newline cannot break the header", async () => {
+    const f = vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: "{}" } }] })));
+    const call = createOpenRouterCall({ OPENROUTER_API_KEY: "k\n", OPENROUTER_MODEL: " m \n" }, f as unknown as typeof fetch)!;
+    await call("s", "u");
+    const init = f.mock.calls[0] as unknown as [string, RequestInit];
+    expect((init[1].headers as Record<string, string>).Authorization).toBe("Bearer k");
+    expect(JSON.parse(init[1].body as string).model).toBe("m");
+  });
+});

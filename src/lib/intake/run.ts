@@ -65,14 +65,20 @@ export async function runIntake(text: unknown, ip: string, deps: IntakeDeps): Pr
       const reply = await deps.llm(buildSystemPrompt(), buildUserPrompt(text));
       if (reply.costUsd !== undefined) actual = reply.costUsd;
       const parsed = parseIntakeReply(reply.content);
-      if (!parsed) return fail("invalid_output");
+      if (!parsed) {
+        // Log only the shape, never the content: it may echo the visitor's text.
+        console.error(`[intake] model reply failed schema validation (${reply.content.length} chars, starts with "${reply.content.trimStart().slice(0, 1)}")`);
+        return fail("invalid_output");
+      }
       return { ok: true, lines: intakeToFormLines(parsed) };
-    } catch {
+    } catch (e) {
+      console.error("[intake] LLM call failed:", e instanceof Error ? e.message : "unknown error");
       return fail("llm_error");
     } finally {
       await deps.guard.settleLlmSpend(spend.reservationId, actual).catch(() => {});
     }
-  } catch {
+  } catch (e) {
+    console.error("[intake] guard error, failing closed:", e instanceof Error ? e.message : "unknown error");
     // Guard errors (for example the database is down) fail closed.
     return fail("cap_reached");
   }
