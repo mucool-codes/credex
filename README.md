@@ -33,8 +33,9 @@ TODO(owner): re-run on the live URL after the last deploy, and once on a real sh
 1. **Describe your usage** with a form (several lines per workload: provider and model, requests per month, average input and output tokens, task type, quality requirement, repeated-prefix share, share that can wait 24 hours), or type a plain-English description and let an LLM fill the form for you to review. The form is saved in your browser and survives a reload.
 2. **See the savings.** Per line and in total: current monthly cost, optimised monthly cost, annual savings, why, the top three model options with their trade-offs, and a chart of what each lever (downgrade, routing, caching, batch, committed capacity) contributes.
 3. **Try what-ifs.** Sliders on the results page change traffic, token size, cacheable share and batchable share and re-run the same engine for conservative, expected and optimistic cases.
-4. **Import usage.** An OpenAI or Anthropic usage CSV can be loaded into the form in the browser; nothing is uploaded, and you review the lines before any cost is shown.
-5. **Share or save the report.** A public link per report (no email or company on it, with a dynamic Open Graph image showing the savings) and an optional email with the link, asked for only after the results.
+4. **Name lines.** Each line can have an optional client or workflow name, and results are grouped by name (private to you; not stored on public reports).
+5. **Import usage.** An OpenAI or Anthropic usage CSV can be loaded into the form in the browser; nothing is uploaded, and you review the lines before any cost is shown.
+6. **Share or save the report.** A public link per report (no email or company on it, with a dynamic Open Graph image showing the savings) and an optional email with the link, asked for only after the results.
 
 The tool works with AI off: if the LLM is unavailable, over its budget or returns something invalid, you get the manual form and a message saying so.
 
@@ -57,7 +58,7 @@ Checks (the same ones CI runs):
 ```bash
 npm run lint
 npm run typecheck
-npm test            # 76 tests, see TESTS.md
+npm test            # 78 tests, see TESTS.md
 npm run build
 ```
 
