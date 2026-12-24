@@ -8,6 +8,7 @@ import { ResultsView } from "@/components/results-view";
 import { LeadForm } from "@/components/lead-form";
 import { WhatIf } from "@/components/what-if";
 import { ShareBar } from "@/components/share-bar";
+import { stripNames } from "@/lib/by-name";
 import { calculateWorkload, type WorkloadLine, type WorkloadResult } from "@/lib/engine";
 import { blankLine, loadSaved, parseFormLines, STORAGE_KEY, type FormLine, type LineErrors } from "@/lib/form/form-lines";
 
@@ -44,7 +45,7 @@ export function Calculator() {
       const promise = fetch("/api/reports", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lines: calculated }),
+        body: JSON.stringify({ lines: stripNames(calculated) }),
       })
         .then(async (res) => ((await res.json()) as { ok?: boolean; id?: string }))
         .then((d) => (d.ok && d.id ? d.id : null))
@@ -109,7 +110,7 @@ export function Calculator() {
       <div ref={resultsRef} tabIndex={-1} className="scroll-mt-6 outline-none">
         {result && (
           <div className="space-y-10">
-            <ResultsView result={result} />
+            <ResultsView result={result} lineNames={calculated.map((l) => l.name)} />
             <WhatIf lines={calculated} />
             <ShareBar getReportId={getReportId} />
             <LeadForm getReportId={getReportId} />

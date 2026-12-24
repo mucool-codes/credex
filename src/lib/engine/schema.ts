@@ -13,10 +13,14 @@ export type TaskType = (typeof TASK_TYPES)[number];
 export const QUALITY_REQUIREMENTS = ["frontier", "good_enough", "cheapest"] as const;
 export type QualityRequirement = (typeof QUALITY_REQUIREMENTS)[number];
 
+export const MAX_LINE_NAME = 60;
+
 /** One line of a workload. Strict: unknown keys are rejected. Bounds stop absurd or abusive values. */
 export const workloadLineSchema = z
   .object({
     id: z.string().min(1).max(64),
+    /** Optional private label (client or workflow). Never used by the maths and never stored with a public report. */
+    name: z.string().trim().min(1).max(MAX_LINE_NAME).optional(),
     modelId: z.string().min(1).max(64),
     requestsPerMonth: z.number().finite().min(0).max(10_000_000_000),
     avgInputTokens: z.number().finite().min(0).max(2_000_000),
