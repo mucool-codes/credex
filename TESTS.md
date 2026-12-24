@@ -66,11 +66,21 @@ All run against mocks. The prompt has not yet been run against a live model (see
 | OpenRouter diagnostics | surfaces the provider's status and message, and never the key | A 400 body ends up in the error text for server logs; the key does not. |
 | OpenRouter diagnostics | trims whitespace from env values so a pasted newline cannot break the header | A trailing newline in the key or model no longer makes fetch throw. |
 | OpenRouter diagnostics | asks the provider to skip reasoning, because extraction does not need it and reasoning made free models miss the timeout | The request body carries `reasoning: {enabled: false}`; measured 2-3s instead of 17-25s on the free Nemotron model. |
-
 | key diagnostics | reports the shape of a rejected key without revealing it, and strips pasted quotes | A 401 logs key length, prefix check and odd characters, never the key; surrounding quotes are removed. |
 | body read diagnostics | tells a non-JSON body apart from a timeout, without logging content | A timeout during the body read is reported as a timeout; other bad bodies log content-type, length and first character only. |
 | zero-token estimates | replaces a 0 token estimate on a line with requests by a visible, inferred default | The real live case: 0 output tokens for a long-document summarisation line gets a task-type default and is marked inferred. |
 | zero-token estimates | marks the field inferred even when the model forgot to, and leaves a no-usage line alone | Backstop does not depend on the model's honesty; a line with 0 requests is not touched. |
+
+## Usage CSV import: `src/lib/import/usage-csv.test.ts`
+
+| Test title | What it covers |
+|---|---|
+| parses quoted fields, escaped quotes and CRLF | The small CSV parser. |
+| matches dated and prefixed model names to registry ids, and rejects unknown ones | Export model names map to the price list, unknown names do not. |
+| aggregates rows per model, scales to 30 days and derives averages and cache share | Sums, 30-day scaling, average tokens per request, cached share becomes repeated-prefix share. |
+| marks unknown models as inferred and leaves volumes blank when there is no request count | Missing data is never invented. |
+| rejects files without a model or token column, and oversize files, with a message | Bad files give a clear message instead of an error. |
+
 ## Rate limits and the daily spend cap: `src/lib/limits/limits.test.ts`
 
 | Test title | What it covers |
