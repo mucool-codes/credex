@@ -3,7 +3,7 @@
 Tokenwise is a free web tool that takes a description of how a team uses LLM APIs and shows, in dollars, how much they could save and which changes to make first. It is built for engineers and founders who pay an LLM bill and want to know if it is too high, and it is made by Meterline, the fictional company in the assignment brief that helps teams cut LLM spend.
 
 - **Deployed URL:** https://credex-ecru-phi.vercel.app (no login needed)
-- **Demo video (about 70 seconds, captioned, no voiceover):** https://credex-ecru-phi.vercel.app/demo.mp4 (also in this repo as [public/demo.mp4](public/demo.mp4)). It is a real run against the live site: plain-English intake, reviewing inferred fields, results with the lever chart and top options, the what-if sliders, email capture (address blurred), a public shared report and its preview image.
+- **Demo video (about 70 seconds, captioned, no voiceover):** https://credex-ecru-phi.vercel.app/demo.mp4 (also in this repo as [public/demo.mp4](public/demo.mp4)). It is a captioned sequence of real screenshots from the live site, not a screen recording, showing: plain-English intake, reviewing inferred fields, results with the lever chart and top options, the what-if sliders, email capture (address blurred), a public shared report and its preview image.
 - **Source of every price:** [PRICING_SOURCES.md](PRICING_SOURCES.md). Nothing in the tool is a price from memory.
 
 ## Screenshots
@@ -111,4 +111,4 @@ All six required features come first; these were added after they worked in prod
 
 ## Status
 
-What is live and what is not yet is tracked in [BUILD_LOG.md](BUILD_LOG.md). Items still waiting on the owner are marked `TODO(owner)` across the docs: the demo video, further live tests of the intake prompt on your own inputs, `CUSTOMER_CONVERSATIONS.md` (real conversations only, not yet written) and the self-ratings in [RETRO.md](RETRO.md).
+What is live and what is not yet is tracked in [BUILD_LOG.md](BUILD_LOG.md). Items still waiting on the owner are marked `TODO(owner)` across the docs: further live tests of the intake prompt on your own inputs, `CUSTOMER_CONVERSATIONS.md` (real conversations only, not yet written) and the self-ratings in [RETRO.md](RETRO.md).
