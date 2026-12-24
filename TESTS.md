@@ -38,6 +38,15 @@ Requirement check (CLAUDE.md section 6): at least 8 tests, at least 5 on the cos
 | messaging, scenarios, input safety | reports carry the pricing version | The registry version is stored on the result. |
 | messaging, scenarios, input safety | rejects invalid input: unknown model, out-of-range share, extra field | Engine input schema is strict. |
 
+## What-if sliders: `src/lib/what-if.test.ts`
+
+| Test title | What it covers |
+|---|---|
+| with no adjustment returns the same lines and the same numbers as the engine | Sliders at zero change nothing. |
+| doubling traffic doubles the current monthly cost | Traffic slider scales the bill linearly. |
+| keeps shares inside 0 to 1 and values inside engine limits, so the engine never throws | Extreme slider values are clamped. |
+| scenarios stay ordered: conservative saves no more than expected, expected no more than optimistic | Scenario ordering holds after adjustment. |
+
 ## Plain-English intake: `src/lib/intake/intake.test.ts`
 
 All run against mocks. The prompt has not yet been run against a live model (see PROMPTS.md).
