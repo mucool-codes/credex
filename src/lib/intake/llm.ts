@@ -68,10 +68,18 @@ export function createOpenRouterCall(env: { OPENROUTER_API_KEY?: string; OPENROU
       throw new LlmError(`provider status ${res.status}: ${body.slice(0, 300)}${authHint}`, res.status);
     }
     let data: unknown;
+    let raw = "";
     try {
-      data = await res.json();
-    } catch {
-      throw new LlmError("provider returned a non-JSON body");
+      raw = await res.text();
+      data = JSON.parse(raw);
+    } catch (e) {
+      // A timeout while reading the body surfaces here too, so say which it was.
+      const timedOut = e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError");
+      throw new LlmError(
+        timedOut
+          ? `timed out after ${LLM_TIMEOUT_MS} ms while reading the provider body`
+          : `provider body is not JSON (content-type ${res.headers.get("content-type") ?? "none"}, ${raw.length} chars, starts with "${raw.trimStart().slice(0, 1)}")`,
+      );
     }
     const d = data as { choices?: { message?: { content?: unknown }; finish_reason?: unknown }[]; usage?: { cost?: unknown }; error?: { message?: unknown; code?: unknown } };
     const content = d.choices?.[0]?.message?.content;
