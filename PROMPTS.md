@@ -25,11 +25,12 @@ Any failure, including a guard or database error, returns `ok: false` with a pla
 You convert a plain-English description of LLM API usage into structured JSON. You only extract and estimate; you never give advice.
 
 Return ONLY one JSON object, no prose, no code fences, in exactly this shape:
-{"lines":[{"modelId":string|null,"requestsPerMonth":number,"avgInputTokens":number,"avgOutputTokens":number,"taskType":string,"quality":string,"repeatedPrefixPct":number,"batchablePct":number,"inferred":string[]}]}
+{"lines":[{"namedModel":string|null,"modelId":string|null,"requestsPerMonth":number,"avgInputTokens":number,"avgOutputTokens":number,"taskType":string,"quality":string,"repeatedPrefixPct":number,"batchablePct":number,"inferred":string[]}]}
 
 Rules:
 - One line per distinct workload (different model or different task). At most 10 lines. Use no other keys.
-- modelId must be copied exactly from the list below, or null if the user named no model or one that is not in the list. Never invent an id.
+- namedModel: the model name exactly as the user wrote it (for example "GPT-4", "claude sonet"), or null if they named none. Do not correct or translate it.
+- modelId: copy an id from the list below ONLY if namedModel is exactly one of the listed models. If it is an older, newer or unlisted model (for example GPT-4, GPT-5, Claude 3 Opus, Gemini 1.5), or the user named none, modelId MUST be null. Never pick a "similar" or "closest" model, and never invent an id.
 - taskType must be one of: chat, classification_extraction, summarisation, code_generation, rag_qa, agentic.
 - quality must be one of: frontier, good_enough, cheapest. "frontier" only if the user says the best model is required; "cheapest" only if they want the lowest cost; otherwise "good_enough".
 - requestsPerMonth: calls per month. Convert per-day or per-user figures (30 days per month). 
@@ -79,7 +80,8 @@ Defined in code with Zod (`src/lib/intake/schema.ts`), strict mode:
 | Field | Rule |
 |---|---|
 | `lines` | 1 to 10 items, no other top-level keys |
-| `modelId` | exact id from the pricing registry, or `null`; any other string is rejected |
+| `namedModel` | the model name exactly as the user wrote it, or `null` (max 80 characters) |
+| `modelId` | exact id from the pricing registry, or `null`; any other string is rejected. Not used to pick the form's model: see below |
 | `requestsPerMonth` | finite number, 0 to 10,000,000,000 |
 | `avgInputTokens` | finite number, 0 to 2,000,000 |
 | `avgOutputTokens` | finite number, 0 to 1,000,000 |
@@ -93,6 +95,7 @@ Extra keys, wrong types, out-of-range numbers, unknown model ids and empty line 
 ## Why it is written this way
 
 - **Closed vocabularies in the prompt, closed schema in code.** The prompt lists the allowed values, but the schema is what actually protects the engine, because a prompt is a request and not a guarantee.
+- **The model is chosen by code, not by the LLM.** The LLM only reports the name the user wrote (`namedModel`). `src/lib/intake/model-match.ts` then picks the listed model: an exact name is used as is; an older or unlisted name such as GPT-4 or GPT-5 maps to the same provider's model of the same class and is marked inferred; an unknown provider leaves the default for the visitor to choose, marked inferred. This was added after a demo run mapped "GPT-5" to a small GPT-6 model, which would have understated the visitor's cost.
 - **Model ids copied from a list.** A hallucinated model has no price, so unknown ids are rejected rather than guessed. If the user names no model, the form gets a default mid-tier model that is marked inferred.
 - **`inferred` is asked for explicitly.** The brief requires inferred values to be marked. The model reports which fields it estimated, and the UI shows an "Inferred: please check" tag on each until the user edits the field. Whether the model reports this honestly is untested (see status above).
 - **Text fenced in `<<<` `>>>` and called data.** A cheap first defence against prompt injection. The real defences are the schema, the length cap, the spend cap, and the fact that the model's output only fills an editable form and has no tools and no access to secrets.

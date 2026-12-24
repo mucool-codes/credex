@@ -24,6 +24,8 @@ const KNOWN_MODEL_IDS = new Set(MODELS.map((m) => m.id));
  * Percent fields are 0-100 here because that is how people say them; the form converts later.
  */
 export const intakeLineSchema = z.strictObject({
+  /** The model name exactly as the user wrote it ("GPT-4", "claude sonet"), or null. Resolved to a listed model in code. */
+  namedModel: z.string().max(80).nullable(),
   modelId: z
     .string()
     .max(64)

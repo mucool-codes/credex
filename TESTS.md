@@ -71,6 +71,15 @@ All run against mocks. The prompt has not yet been run against a live model (see
 | zero-token estimates | replaces a 0 token estimate on a line with requests by a visible, inferred default | The real live case: 0 output tokens for a long-document summarisation line gets a task-type default and is marked inferred. |
 | zero-token estimates | marks the field inferred even when the model forgot to, and leaves a no-usage line alone | Backstop does not depend on the model's honesty; a line with 0 requests is not touched. |
 
+## Model name matching — `src/lib/intake/model-match.test.ts`
+
+| Test | What it covers |
+|---|---|
+| accepts an exact listed model, by name or id tail, without marking it inferred | "GPT-6.2 Sol" and "gpt-oss-20b on Groq" resolve exactly and are not flagged. |
+| maps older or unlisted names to the same provider and class, always inferred | GPT-5, GPT-4, "GPT-4-class models", o1 become OpenAI flagship; gpt-4o-mini small; gpt-4o mid; Claude 3 Opus becomes Opus 5.6; Gemini names keep provider and class. All marked inferred. |
+| leaves the choice to the visitor when nothing is named or the provider is unknown | No name, or an unknown model like "Falcon", gives no match: the form shows the default, marked inferred. |
+| ignores the LLM's own model pick, so GPT-5 can never become a small model | Even if the model returns a small-tier id for "GPT-5", the form gets the OpenAI flagship, marked inferred. |
+
 ## Usage CSV import: `src/lib/import/usage-csv.test.ts`
 
 | Test title | What it covers |

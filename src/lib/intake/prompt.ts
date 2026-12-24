@@ -9,11 +9,12 @@ export function buildSystemPrompt(): string {
   return `You convert a plain-English description of LLM API usage into structured JSON. You only extract and estimate; you never give advice.
 
 Return ONLY one JSON object, no prose, no code fences, in exactly this shape:
-{"lines":[{"modelId":string|null,"requestsPerMonth":number,"avgInputTokens":number,"avgOutputTokens":number,"taskType":string,"quality":string,"repeatedPrefixPct":number,"batchablePct":number,"inferred":string[]}]}
+{"lines":[{"namedModel":string|null,"modelId":string|null,"requestsPerMonth":number,"avgInputTokens":number,"avgOutputTokens":number,"taskType":string,"quality":string,"repeatedPrefixPct":number,"batchablePct":number,"inferred":string[]}]}
 
 Rules:
 - One line per distinct workload (different model or different task). At most ${MAX_INTAKE_LINES} lines. Use no other keys.
-- modelId must be copied exactly from the list below, or null if the user named no model or one that is not in the list. Never invent an id.
+- namedModel: the model name exactly as the user wrote it (for example "GPT-4", "claude sonet"), or null if they named none. Do not correct or translate it.
+- modelId: copy an id from the list below ONLY if namedModel is exactly one of the listed models. If it is an older, newer or unlisted model (for example GPT-4, GPT-5, Claude 3 Opus, Gemini 1.5), or the user named none, modelId MUST be null. Never pick a "similar" or "closest" model, and never invent an id.
 - taskType must be one of: ${TASK_TYPES.join(", ")}.
 - quality must be one of: ${QUALITY_REQUIREMENTS.join(", ")}. "frontier" only if the user says the best model is required; "cheapest" only if they want the lowest cost; otherwise "good_enough".
 - requestsPerMonth: calls per month. Convert per-day or per-user figures (30 days per month). 
