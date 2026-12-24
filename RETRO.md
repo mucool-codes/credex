@@ -52,7 +52,7 @@ I treated the AI as a fast implementer whose output still had to pass strict sch
 | Area | Rating (1-10) | One sentence why |
 |---|---|---|
 | Discipline | 5 | All commits landed on 24 December instead of across 5+ distinct commit days, even though the brief and planning began on 18 December. |
-| Code quality | 8 | Strict TypeScript, deterministic cost maths, CI checks, and 82 tests across 14 files (including seeded property tests and a TESTS.md sync test) keep the core solid, though a few fallback paths are only unit-tested. |
+| Code quality | 8 | Strict TypeScript, deterministic cost maths, CI checks, and 83 tests across 14 files (including seeded property tests and a TESTS.md sync test) keep the core solid, though a few fallback paths are only unit-tested. |
 | Design sense | 7 | The form, results and public report views are clean and responsive on mobile (#14, #39) with clear "Inferred" cues and dynamic OG images, though the visuals have not been iterated with real users yet. |
 | Problem-solving | 8 | Stacked production failures (key formatting, reasoning-token timeouts, 0-token outputs, React error 441, missing database grants) were isolated systematically with targeted logging and deterministic code backstops. |
 | Product thinking | 8 | Keeping AI strictly at intake, showing an honest under-$50 message with no login, and shipping client or workflow cost grouping from a real agency interview (#29) while stripping client names from public links showed clear user focus. |

@@ -28,10 +28,15 @@ Engineering log for 24 December 2026, built from the merged pull requests on `ma
 5. **Older or unlisted model names ("GPT-5", "gpt-4o-mini") were handled by the LLM's pick.** Fixed in #35: the model in the form is now chosen by code from the name the user wrote. An exact listed name is used as is; an older or unlisted name maps to the same provider and class and is marked inferred. A live check of those inputs is recorded in PROMPTS.md (#37).
 6. **Mobile layout.** The what-if scenario table did not fit on phones; it now stacks, and screenshots and Lighthouse scores were refreshed (#39).
 
+## Later in the day: redesign and a misleading limiter message
+
+- **Redesign (#47).** After the build was working, the frontend was redesigned with the colours and Hanken Grotesk typeface from Mukul's portfolio site: a landing hero with a real sample report computed by the engine, a restyled form, results, share and report pages, and CSS-only scroll animations that switch off for reduced motion. The engine, API routes, validation and limits were not changed. Mukul reviewed the look and approved it before it was merged. A follow-up kept the sticky Calculate bar on one row on phones (#49), and the README screenshots and Lighthouse scores were refreshed for the new design (#50).
+- **Misleading "used the AI helper a lot" message (#48).** Mukul saw "You have used the AI helper a lot in a short time" without having done so. The cause was that the intake code turned every limiter refusal into "rate limited", including the case where the limiter itself was unavailable (no database store, or the database erroring). There is now a separate "the AI helper is unavailable right now" message with the same fail-closed behaviour (the LLM is not called), and a test for it. The same change raised the intake limit from 5 to 20 calls per IP per hour so a reviewer can try several examples; the $5/day spend cap still bounds cost.
+
 ## Tests and CI
 
-- `npm test` runs 82 tests across 14 files (TESTS.md lists each by title, and `tests/docs.test.ts` fails if one is missing). Lint and type-check are clean locally.
-- CI (`.github/workflows/ci.yml`) runs lint, type-check, tests and build on every push to `main` and on pull requests. When this file was written, every run on `main` that had finished was green, from the scaffold through #37. The runs for the two newest commits (#38, #39) were still in progress, so check the Actions tab on GitHub for the latest commit before submitting.
+- `npm test` runs 83 tests across 14 files (TESTS.md lists each by title, and `tests/docs.test.ts` fails if one is missing). Lint and type-check are clean locally.
+- CI (`.github/workflows/ci.yml`) runs lint, type-check, tests and build on every push to `main` and on pull requests. When this file was written, 29 runs on `main` had completed, all successful, from the scaffold through #49. The run for #50 was still in progress, so check the Actions tab on GitHub for the latest commit before submitting.
 - The form asks whether CI is green on the latest commit. If it is, "Failing" and this file's explanation do not apply.
 
 ## Known open items
