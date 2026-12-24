@@ -9,7 +9,7 @@ Founding engineers, first AI hires and CTOs at seed to Series A startups who pay
 Describe your workload in plain English or fill in a form. Tokenwise shows your current monthly spend, an optimised figure, and what each change contributes: cheaper model, routing, prompt caching, batch, committed capacity. Every figure comes from fixed formulas and a dated price list, and each line has a "How was this calculated?" section. AI is used only to turn plain English into form fields, and the tool works with AI off.
 
 ## What I learned from customers
-`TODO(owner)`: nothing to report yet. Add this only after real conversations happen. Do not paste in invented quotes.
+Four anonymous conversations with people who pay for LLM APIs are written up in CUSTOMER_CONVERSATIONS.md, with their own quotes. They spend about $40 to $2,000 a month, well below the $8,000 a month planning figure in UNIT_ECONOMICS.md, and one led to a product change (client or workflow names per line, PR #29). `TODO(owner)`: add your own one-line takeaway; do not add quotes that are not in that file.
 
 ## Traction
 None. The app is live at https://credex-ecru-phi.vercel.app. There are no measured users, reports or leads, and this memo should say so until that changes.
