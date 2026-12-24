@@ -69,7 +69,7 @@ Cost, from the outside in:
 - **Only one place calls a model.** The cost engine and recommendations never do. A visitor who never uses plain-English intake costs nothing.
 - **Input bound.** Intake text is capped at 2,000 characters and request bodies over 8 KB are refused unread, validated on the server.
 - **Output bound.** `max_tokens` is 1,200, and the reply must pass the Zod schema or it is thrown away.
-- **Per-IP rate limit.** 5 intake calls per IP per hour, stored as a salted hash of the IP, in a database counter.
+- **Per-IP rate limit.** 20 intake calls per IP per hour (raised from 5 so a reviewer can try several examples; the $5/day spend cap is what bounds cost), stored as a salted hash of the IP, in a database counter.
 - **Daily spend cap, in code.** Before each call the server atomically reserves an estimated $0.05 in the `llm_spend` table (one SQL `UPDATE ... WHERE micro_usd + amount <= cap`), so parallel requests cannot overshoot. After the call it settles the reservation to the cost OpenRouter reports. The cap is $5; the `LLM_DAILY_CAP_USD` env var can only lower it, and a test proves it cannot raise it. At the reserved rate this allows at most 100 calls a day.
 - **Daily spend cap, at the provider.** The live OpenRouter key (`credex-prod-3`) has a $5 limit that resets daily, seen in OpenRouter's dashboard on 24 December 2026. This is the second layer next to the database counter.
 - **Fail closed.** If the cap is hit, the database is unreachable, the key is missing or the limiter errors, intake returns the manual-form fallback (HTTP 200 with a message, or 429 for rate limits and 413 for oversize text), never an error page. The manual form and all calculations keep working.

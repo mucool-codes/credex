@@ -116,7 +116,7 @@ Measured by the deploy session on 24 December 2026 (three runs, model above, rea
 
 ## Varied inputs, run directly against the model (24 December 2026)
 
-Six more inputs were sent straight to OpenRouter with the exact system prompt generated from `main` after PR 26, same model and request body (reasoning off), 2.2 to 3.6 seconds each. These show raw model output; the code backstop was not applied and the live site's limit of 5 intake calls per IP per hour kept the deploy session from running them through the app. Run by the deploy session; not an evaluation.
+Six more inputs were sent straight to OpenRouter with the exact system prompt generated from `main` after PR 26, same model and request body (reasoning off), 2.2 to 3.6 seconds each. These show raw model output; the code backstop was not applied and the live site's limit at that time (5 intake calls per IP per hour, since raised to 20) kept the deploy session from running them through the app. Run by the deploy session; not an evaluation.
 
 | # | Input (short) | What came back |
 |---|---|---|
