@@ -95,12 +95,12 @@ export function WhatIf({ lines }: { lines: WorkloadLine[] }) {
         ))}
       </div>
 
-      <div className="mt-6 overflow-x-auto">
-        <table className="w-full min-w-[34rem] text-left text-sm">
-          <caption className="mb-2 text-left text-sm font-medium">
+      <div className="mt-6">
+        <table className="block w-full text-left text-sm sm:table">
+          <caption className="mb-2 block w-full text-left text-sm font-medium sm:table-caption">
             Savings under three sets of assumptions{changed ? ", after your changes" : ""}
           </caption>
-          <thead>
+          <thead className="sr-only sm:table-header-group">
             <tr className="border-b border-neutral-200 text-neutral-700">
               <th scope="col" className="py-1.5 pr-3 font-medium">Scenario</th>
               <th scope="col" className="py-1.5 pr-3 font-medium">Current monthly</th>
@@ -109,21 +109,21 @@ export function WhatIf({ lines }: { lines: WorkloadLine[] }) {
               {changed && <th scope="col" className="py-1.5 font-medium">Change in annual savings</th>}
             </tr>
           </thead>
-          <tbody>
+          <tbody className="block sm:table-row-group">
             {SCENARIO_NAMES.map((s) => {
               const a = outcome.adjusted[s];
               const delta = a.savingsAnnual - outcome.base[s].savingsAnnual;
               return (
-                <tr key={s} className="border-b border-neutral-100 align-top">
-                  <th scope="row" className="py-2 pr-3 font-medium">
+                <tr key={s} className="block border-b border-neutral-100 py-2 align-top sm:table-row sm:py-0">
+                  <th scope="row" className="block pb-1 pr-3 text-left font-medium sm:table-cell sm:py-2">
                     <span className="capitalize">{s}</span>
                     <span className="block text-xs font-normal text-neutral-600">{SCENARIO_NOTE[s]}</span>
                   </th>
-                  <td className="py-2 pr-3 tabular-nums">{formatUsd(a.currentMonthly)}</td>
-                  <td className="py-2 pr-3 tabular-nums">{formatUsd(a.optimisedMonthly)}</td>
-                  <td className="py-2 pr-3 font-semibold tabular-nums text-emerald-800">{formatUsd(a.savingsAnnual)}</td>
+                  <td data-label="Current monthly" className="flex justify-between gap-4 py-0.5 before:font-normal before:text-neutral-700 before:content-[attr(data-label)] sm:table-cell sm:py-2 sm:before:content-none pr-3 tabular-nums">{formatUsd(a.currentMonthly)}</td>
+                  <td data-label="Optimised monthly" className="flex justify-between gap-4 py-0.5 before:font-normal before:text-neutral-700 before:content-[attr(data-label)] sm:table-cell sm:py-2 sm:before:content-none pr-3 tabular-nums">{formatUsd(a.optimisedMonthly)}</td>
+                  <td data-label="Annual savings" className="flex justify-between gap-4 py-0.5 before:font-normal before:text-neutral-700 before:content-[attr(data-label)] sm:table-cell sm:py-2 sm:before:content-none pr-3 font-semibold tabular-nums text-emerald-800">{formatUsd(a.savingsAnnual)}</td>
                   {changed && (
-                    <td className="py-2 tabular-nums">
+                    <td data-label="Change in annual savings" className="flex justify-between gap-4 py-0.5 before:font-normal before:text-neutral-700 before:content-[attr(data-label)] sm:table-cell sm:py-2 sm:before:content-none tabular-nums">
                       {delta === 0 ? "No change" : `${delta > 0 ? "+" : "-"}${formatUsd(Math.abs(delta))}`}
                     </td>
                   )}

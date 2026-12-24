@@ -8,7 +8,7 @@ Tokenwise is a free web tool that takes a description of how a team uses LLM API
 
 ## Screenshots
 
-Captured from a local production build of this commit (the shared report uses a stand-in database), at 1280 px and 390 px wide.
+Captured from a local production build (the shared report uses a stand-in database), at 1280 px and 390 px wide.
 
 | | Desktop | Mobile |
 |---|---|---|
@@ -18,15 +18,14 @@ Captured from a local production build of this commit (the shared report uses a 
 
 ## Lighthouse
 
-Lighthouse 13 default mobile run (simulated slow 4G, mid-range phone), 2026-12-24.
+Lighthouse 13, default mobile run (simulated slow 4G, mid-range phone), 2026-12-24, after the sliders, CSV import, name field and admin dashboard shipped.
 
 | Page | Performance | Accessibility | Best Practices |
 |---|---|---|---|
-| Live URL `/` (https://credex-ecru-phi.vercel.app) | 98 | 100 | 100 |
-| Local production build `/` | 94 | 100 | 100 |
-| Local production build `/r/<id>` (stand-in database) | 98 | 100 | 100 |
+| Live URL `/` (https://credex-ecru-phi.vercel.app) | 96 | 100 | 100 |
+| Local production build `/r/<id>` (shared report, stand-in database) | 96 | 100 | 100 |
 
-TODO(owner): re-run on the live URL after the last deploy, and once on a real shared report link, before submitting.
+The results view appears after you press Calculate, so Lighthouse cannot load it directly; I checked it by hand at 390 px (no horizontal overflow, tables stack into readable blocks). The shared report was measured locally because reports are created from the live form and I did not want to add test rows to the production database.
 
 ## What it does
 
