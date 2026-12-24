@@ -120,3 +120,59 @@ describe("OpenRouter client", () => {
     await expect(call2("s", "u")).rejects.toThrow();
   });
 });
+
+describe("OpenRouter diagnostics", () => {
+  it("surfaces the provider's status and message, and never the key", async () => {
+    const f = vi.fn(async () => new Response('{"error":{"message":"response_format not supported"}}', { status: 400 }));
+    const call = createOpenRouterCall({ OPENROUTER_API_KEY: "sk-secret", OPENROUTER_MODEL: "m" }, f as unknown as typeof fetch)!;
+    const err = await call("s", "u").catch((e: Error) => e);
+    expect((err as Error).message).toContain("400");
+    expect((err as Error).message).toContain("response_format not supported");
+    expect((err as Error).message).not.toContain("sk-secret");
+  });
+
+  it("trims whitespace from env values so a pasted newline cannot break the header", async () => {
+    const f = vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: "{}" } }] })));
+    const call = createOpenRouterCall({ OPENROUTER_API_KEY: "k\n", OPENROUTER_MODEL: " m \n" }, f as unknown as typeof fetch)!;
+    await call("s", "u");
+    const init = f.mock.calls[0] as unknown as [string, RequestInit];
+    expect((init[1].headers as Record<string, string>).Authorization).toBe("Bearer k");
+    expect(JSON.parse(init[1].body as string).model).toBe("m");
+  });
+
+  it("asks the provider to skip reasoning, because extraction does not need it and reasoning made free models miss the timeout", async () => {
+    const f = vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: "{}" } }] })));
+    const call = createOpenRouterCall({ OPENROUTER_API_KEY: "k", OPENROUTER_MODEL: "m" }, f as unknown as typeof fetch)!;
+    await call("s", "u");
+    const init = f.mock.calls[0] as unknown as [string, RequestInit];
+    expect(JSON.parse(init[1].body as string).reasoning).toEqual({ enabled: false });
+  });
+});
+
+describe("key diagnostics", () => {
+  it("reports the shape of a rejected key without revealing it, and strips pasted quotes", async () => {
+    const f = vi.fn(async () => new Response('{"error":{"message":"Missing Authentication header"}}', { status: 401 }));
+    const call = createOpenRouterCall({ OPENROUTER_API_KEY: '"sk-or-v1-abc123"', OPENROUTER_MODEL: "m" }, f as unknown as typeof fetch)!;
+    const err = (await call("s", "u").catch((e: Error) => e)) as Error;
+    expect(err.message).toContain("length 15");
+    expect(err.message).toContain("starts with sk-or-: true");
+    expect(err.message).not.toContain("abc123");
+    const init = f.mock.calls[0] as unknown as [string, RequestInit];
+    expect((init[1].headers as Record<string, string>).Authorization).toBe("Bearer sk-or-v1-abc123");
+  });
+});
+
+describe("body read diagnostics", () => {
+  it("tells a non-JSON body apart from a timeout, without logging content", async () => {
+    const html = vi.fn(async () => new Response("<html>gateway</html>", { headers: { "content-type": "text/html" } }));
+    const c1 = createOpenRouterCall({ OPENROUTER_API_KEY: "k", OPENROUTER_MODEL: "m" }, html as unknown as typeof fetch)!;
+    const e1 = (await c1("s", "u").catch((e: Error) => e)) as Error;
+    expect(e1.message).toContain("not JSON");
+    expect(e1.message).toContain("text/html");
+    expect(e1.message).not.toContain("gateway");
+    const slow = vi.fn(async () => ({ ok: true, headers: new Headers(), text: async () => { throw new DOMException("timed out", "TimeoutError"); } }) as unknown as Response);
+    const c2 = createOpenRouterCall({ OPENROUTER_API_KEY: "k", OPENROUTER_MODEL: "m" }, slow as unknown as typeof fetch)!;
+    const e2 = (await c2("s", "u").catch((e: Error) => e)) as Error;
+    expect(e2.message).toContain("timed out");
+  });
+});

@@ -8,13 +8,25 @@ Tokenwise is a free web tool that takes a description of how a team uses LLM API
 
 ## Screenshots
 
-TODO(owner): add 3 or more screenshots taken from the deployed site, saved in `docs/screenshots/`, then replace this block with the images. Suggested shots: (1) the workload form with the plain-English box, (2) the results page with the headline numbers and lever chart, (3) a shared report page, (4) its Open Graph preview.
+Captured from a local production build of this commit (the shared report uses a stand-in database), at 1280 px and 390 px wide.
 
-```md
-![Workload form](docs/screenshots/form.png)
-![Results](docs/screenshots/results.png)
-![Shared report](docs/screenshots/report.png)
-```
+| | Desktop | Mobile |
+|---|---|---|
+| Workload form and plain-English box | ![Workload form on desktop](docs/screenshots/desktop-form.png) | ![Workload form on mobile](docs/screenshots/mobile-form.png) |
+| Results: headline numbers and lever chart | ![Results on desktop](docs/screenshots/desktop-results.png) | ![Results on mobile](docs/screenshots/mobile-results.png) |
+| Shared public report | ![Shared report on desktop](docs/screenshots/desktop-public-report.png) | ![Shared report on mobile](docs/screenshots/mobile-public-report.png) |
+
+## Lighthouse
+
+Lighthouse 13 default mobile run (simulated slow 4G, mid-range phone), 2026-12-24.
+
+| Page | Performance | Accessibility | Best Practices |
+|---|---|---|---|
+| Live URL `/` (https://credex-ecru-phi.vercel.app) | 98 | 100 | 100 |
+| Local production build `/` | 94 | 100 | 100 |
+| Local production build `/r/<id>` (stand-in database) | 98 | 100 | 100 |
+
+TODO(owner): re-run on the live URL after the last deploy, and once on a real shared report link, before submitting.
 
 ## What it does
 
@@ -91,4 +103,4 @@ More detail: [PROMPTS.md](PROMPTS.md) (the intake prompt and schema), [PRICING_S
 
 ## Status
 
-What is live and what is not yet is tracked in [BUILD_LOG.md](BUILD_LOG.md). Items still waiting on the owner are marked `TODO(owner)` across the docs: the deployed URL, screenshots, demo video, the live test of the intake prompt, `CUSTOMER_CONVERSATIONS.md` (real conversations only, not yet written) and the self-ratings in [RETRO.md](RETRO.md).
+What is live and what is not yet is tracked in [BUILD_LOG.md](BUILD_LOG.md). Items still waiting on the owner are marked `TODO(owner)` across the docs: the demo video, the live test of the intake prompt, `CUSTOMER_CONVERSATIONS.md` (real conversations only, not yet written) and the self-ratings in [RETRO.md](RETRO.md).

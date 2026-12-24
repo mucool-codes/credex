@@ -123,10 +123,10 @@ function LineCard({ line, label }: { line: LineResult; label: string }) {
         </p>
       )}
       {line.options.length > 0 && (
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[32rem] text-left text-sm">
-            <caption className="mb-2 text-left text-sm font-medium">Top model options</caption>
-            <thead>
+        <div className="mt-4">
+          <table className="block w-full text-left text-sm sm:table">
+            <caption className="mb-2 block w-full text-left text-sm font-medium sm:table-caption">Top model options</caption>
+            <thead className="sr-only sm:table-header-group">
               <tr className="border-b border-neutral-200 text-neutral-700">
                 <th scope="col" className="py-1.5 pr-3 font-medium">Model</th>
                 <th scope="col" className="py-1.5 pr-3 font-medium">Tier</th>
@@ -134,13 +134,13 @@ function LineCard({ line, label }: { line: LineResult; label: string }) {
                 <th scope="col" className="py-1.5 font-medium">Trade-off</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="block sm:table-row-group">
               {line.options.slice(0, 3).map((o) => (
-                <tr key={o.modelId} className="border-b border-neutral-100 align-top">
-                  <th scope="row" className="py-2 pr-3 font-medium">{o.name}</th>
-                  <td className="py-2 pr-3 capitalize">{o.tier}</td>
-                  <td className="py-2 pr-3 tabular-nums">{formatUsd(o.monthlyCost)}</td>
-                  <td className="py-2 text-neutral-700">{o.tradeoff}</td>
+                <tr key={o.modelId} className="block border-b border-neutral-100 py-2 align-top sm:table-row sm:py-0">
+                  <th scope="row" className="block py-0.5 pr-3 text-left font-medium sm:table-cell sm:py-2">{o.name}</th>
+                  <td className="inline-block py-0.5 pr-3 capitalize sm:table-cell sm:py-2">{o.tier}</td>
+                  <td className="inline-block py-0.5 pr-3 tabular-nums sm:table-cell sm:py-2">{formatUsd(o.monthlyCost)}</td>
+                  <td className="block py-0.5 text-neutral-700 sm:table-cell sm:py-2">{o.tradeoff}</td>
                 </tr>
               ))}
             </tbody>

@@ -12,6 +12,9 @@ const MAX_BODY_BYTES = 60_000;
  */
 export async function POST(req: Request) {
   const rate = await checkRateLimit("report", getClientIp(req));
+  if (!rate.allowed && rate.reason === "unavailable") {
+    return NextResponse.json({ ok: false, error: "Sharing is temporarily unavailable. Your results are still on this page." }, { status: 503 });
+  }
   if (!rate.allowed) {
     return NextResponse.json(
       { ok: false, error: "Too many reports created. Please try again a little later." },
