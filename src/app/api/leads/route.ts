@@ -8,6 +8,9 @@ const MAX_BODY_BYTES = 4_000;
 
 export async function POST(req: Request) {
   const rate = await checkRateLimit("lead", getClientIp(req));
+  if (!rate.allowed && rate.reason === "unavailable") {
+    return NextResponse.json({ ok: false, error: "Saving is temporarily unavailable. Your report is still on this page." }, { status: 503 });
+  }
   if (!rate.allowed) {
     return NextResponse.json(
       { ok: false, error: "Too many requests. Please try again a little later." },
