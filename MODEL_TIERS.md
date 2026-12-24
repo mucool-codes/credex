@@ -5,7 +5,7 @@ Tiers drive which downgrades the engine will suggest. Providers do not publish "
 ## Placements
 | Provider | Flagship | Mid | Small | Source and judgment |
 |---|---|---|---|---|
-| Anthropic | Fable 5.2, Opus 5.6 | Sonnet 5.6 | Haiku 5.5 | Anthropic's pricing page lists these as its latest models in descending price. Opus 5.6 is placed flagship because it is the next model down from Fable at 4x Haiku's tier jump; judgment. |
+| Anthropic | Fable 5.2, Opus 5.6 | Sonnet 5.6 | Haiku 5.5 | Anthropic's pricing page lists these as its latest models in descending price. Opus 5.6 is placed flagship because it is Anthropic's second-priciest current model and is described as a top model; judgment. |
 | OpenAI | GPT-6.3 Astra | GPT-6.2 Sol, GPT-6.1 Terra | GPT-6 Luna | The pricing page does not label tiers; placed by price order ($8, $2, $1, $0.10 input). Judgment. |
 | Google | Gemini 4 Carbon | Gemini 3.8 Flash | Gemini 3.5 Flash-Lite | Carbon is the most expensive in the Gemini 4 family; Flash and Flash-Lite are named by Google as the lighter lines. Only the first 100,000 characters of the pricing page were read. |
 | Mistral | Large 4 | 5 Flash | 5 Nano | By name and price. Mistral does not label tiers. |
