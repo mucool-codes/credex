@@ -38,6 +38,15 @@ Requirement check (CLAUDE.md section 6): at least 8 tests, at least 5 on the cos
 | messaging, scenarios, input safety | reports carry the pricing version | The registry version is stored on the result. |
 | messaging, scenarios, input safety | rejects invalid input: unknown model, out-of-range share, extra field | Engine input schema is strict. |
 
+## What-if sliders: `src/lib/what-if.test.ts`
+
+| Test title | What it covers |
+|---|---|
+| with no adjustment returns the same lines and the same numbers as the engine | Sliders at zero change nothing. |
+| doubling traffic doubles the current monthly cost | Traffic slider scales the bill linearly. |
+| keeps shares inside 0 to 1 and values inside engine limits, so the engine never throws | Extreme slider values are clamped. |
+| scenarios stay ordered: conservative saves no more than expected, expected no more than optimistic | Scenario ordering holds after adjustment. |
+
 ## Plain-English intake: `src/lib/intake/intake.test.ts`
 
 All run against mocks. The prompt has not yet been run against a live model (see PROMPTS.md).
@@ -59,6 +68,8 @@ All run against mocks. The prompt has not yet been run against a live model (see
 | OpenRouter diagnostics | asks the provider to skip reasoning, because extraction does not need it and reasoning made free models miss the timeout | The request body carries `reasoning: {enabled: false}`; measured 2-3s instead of 17-25s on the free Nemotron model. |
 | key diagnostics | reports the shape of a rejected key without revealing it, and strips pasted quotes | A 401 logs key length, prefix check and odd characters, never the key; surrounding quotes are removed. |
 | body read diagnostics | tells a non-JSON body apart from a timeout, without logging content | A timeout during the body read is reported as a timeout; other bad bodies log content-type, length and first character only. |
+| zero-token estimates | replaces a 0 token estimate on a line with requests by a visible, inferred default | The real live case: 0 output tokens for a long-document summarisation line gets a task-type default and is marked inferred. |
+| zero-token estimates | marks the field inferred even when the model forgot to, and leaves a no-usage line alone | Backstop does not depend on the model's honesty; a line with 0 requests is not touched. |
 
 ## Usage CSV import: `src/lib/import/usage-csv.test.ts`
 
