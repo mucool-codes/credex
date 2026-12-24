@@ -4,6 +4,7 @@ import { getModel } from "@/lib/pricing/registry";
 import { PROVIDERS } from "@/lib/pricing/registry";
 import type { LineResult, WorkloadResult } from "@/lib/engine";
 import { PARENT_NAME } from "@/lib/brand";
+import { groupByName, type NameGroup } from "@/lib/by-name";
 
 const VERDICT_LABEL: Record<LineResult["verdict"], string> = {
   switch: "Switch",
@@ -30,7 +31,8 @@ function Stat({ label, value, tone }: { label: string; value: string; tone?: "go
   );
 }
 
-export function ResultsView({ result, lineLabels }: { result: WorkloadResult; lineLabels?: string[] }) {
+export function ResultsView({ result, lineNames }: { result: WorkloadResult; lineNames?: (string | undefined)[] }) {
+  const groups = lineNames?.some(Boolean) ? groupByName(result.lines, lineNames) : null;
   return (
     <section aria-labelledby="results-heading" className="space-y-8">
       <h2 id="results-heading" className="text-2xl font-bold tracking-tight">
@@ -81,15 +83,52 @@ export function ResultsView({ result, lineLabels }: { result: WorkloadResult; li
         </div>
       </div>
 
+      {groups && <ByName groups={groups} />}
+
       <div className="space-y-4">
         <h3 className="text-lg font-semibold">Line by line</h3>
         {result.lines.map((l, i) => (
-          <LineCard key={l.lineId} line={l} label={lineLabels?.[i] ?? `Line ${i + 1}`} />
+          <LineCard key={l.lineId} line={l} label={lineNames?.[i] ?? `Line ${i + 1}`} />
         ))}
       </div>
 
       <HowCalculated result={result} />
     </section>
+  );
+}
+
+function ByName({ groups }: { groups: NameGroup[] }) {
+  return (
+    <div>
+      <h3 className="mb-3 text-lg font-semibold">By client or workflow</h3>
+      <div className="overflow-x-auto rounded-2xl border border-neutral-200 bg-white p-5">
+        <table className="w-full text-left text-sm">
+          <caption className="sr-only">Monthly cost and possible savings grouped by the name you gave each line</caption>
+          <thead>
+            <tr className="border-b border-neutral-200 text-neutral-700">
+              <th scope="col" className="py-1.5 pr-3 font-medium">Name</th>
+              <th scope="col" className="py-1.5 pr-3 text-right font-medium">Now</th>
+              <th scope="col" className="py-1.5 pr-3 text-right font-medium">Optimised</th>
+              <th scope="col" className="py-1.5 text-right font-medium">Saved a month</th>
+            </tr>
+          </thead>
+          <tbody>
+            {groups.map((g) => (
+              <tr key={g.name ?? "__unnamed"} className="border-b border-neutral-100">
+                <th scope="row" className="py-2 pr-3 font-medium">
+                  {g.name ?? "Unnamed lines"}
+                  <span className="ml-2 text-xs font-normal text-neutral-600">{g.lineCount === 1 ? "1 line" : `${g.lineCount} lines`}</span>
+                </th>
+                <td className="py-2 pr-3 text-right tabular-nums">{formatUsd(g.currentMonthly)}</td>
+                <td className="py-2 pr-3 text-right tabular-nums">{formatUsd(g.optimisedMonthly)}</td>
+                <td className="py-2 text-right font-semibold tabular-nums text-emerald-800">{formatUsd(g.savingsMonthly)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3 text-xs text-neutral-600">Names are private to you. They are not saved with the shareable link or shown on it.</p>
+      </div>
+    </div>
   );
 }
 

@@ -2,7 +2,7 @@
 
 import { Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { TASK_TYPES, QUALITY_REQUIREMENTS } from "@/lib/engine/schema";
+import { TASK_TYPES, QUALITY_REQUIREMENTS, MAX_LINE_NAME } from "@/lib/engine/schema";
 import { MODELS, PROVIDERS } from "@/lib/pricing/registry";
 import { blankLine, type FormLine, type LineErrors } from "@/lib/form/form-lines";
 import { PRESETS } from "@/lib/form/presets";
@@ -106,6 +106,24 @@ export function WorkloadForm({ lines, errors, generalError, onChange, onSubmit }
           <fieldset key={line.id} className="rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
             <legend className="px-2 text-sm font-semibold">Line {i + 1}</legend>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="sm:col-span-2 lg:col-span-3">
+                <label htmlFor={f("name")} className="mb-1 block text-sm font-medium">
+                  Client or workflow name <span className="font-normal text-neutral-600">(optional)</span>
+                </label>
+                <input
+                  id={f("name")}
+                  type="text"
+                  maxLength={MAX_LINE_NAME}
+                  autoComplete="off"
+                  className={inputCls}
+                  value={line.name ?? ""}
+                  aria-describedby={f("name-hint")}
+                  onChange={(ev) => update(line.id, { name: ev.target.value })}
+                />
+                <p id={f("name-hint")} className="mt-1 text-xs text-neutral-600">
+                  For example a client or a feature. Used to group your results. It stays in this browser and is left out of shared reports.
+                </p>
+              </div>
               <div className="lg:col-span-2">
                 <label htmlFor={f("model")} className="mb-1 block text-sm font-medium">
                   Provider and model

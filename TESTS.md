@@ -145,3 +145,10 @@ All run against mocks. The prompt has not yet been run against a live model (see
 |---|---|
 | lists every automated test by its exact title | Fails if a test exists that this file does not list. |
 | names every test file | Fails if a test file is missing from this file. |
+
+## Client or workflow names: `src/lib/by-name.test.ts`
+
+| Test title | What it covers |
+|---|---|
+| groups lines that share a name, ignoring case, and totals match the headline | Per-name totals add up to the headline cost and savings; unnamed lines are grouped last. |
+| removes names before a report is shared, and names never change the maths | Names are stripped before a shareable report is created and never appear in the engine result. |

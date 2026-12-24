@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { calculateWorkload, workloadSchema } from "@/lib/engine";
 import { checkRateLimit, getClientIp } from "@/lib/limits";
+import { stripNames } from "@/lib/by-name";
 import { newReportId } from "@/lib/reports";
 import { insertRow, supabaseConfigured } from "@/lib/server/supabase";
 
@@ -32,6 +33,8 @@ export async function POST(req: Request) {
   }
   const parsed = workloadSchema.safeParse((json as { lines?: unknown } | null)?.lines);
   if (!parsed.success) return NextResponse.json({ ok: false, error: "Those workload lines are not valid." }, { status: 400 });
+  // Client or workflow names are private to the person who typed them: never stored with a shareable report.
+  const lines = stripNames(parsed.data);
 
   if (!supabaseConfigured()) {
     return NextResponse.json({ ok: false, error: "Sharing is temporarily unavailable." }, { status: 503 });
@@ -39,14 +42,14 @@ export async function POST(req: Request) {
 
   let result;
   try {
-    result = calculateWorkload(parsed.data);
+    result = calculateWorkload(lines);
   } catch {
     // For example an unknown model id: reject instead of crashing.
     return NextResponse.json({ ok: false, error: "Those workload lines are not valid." }, { status: 400 });
   }
   const id = newReportId();
   try {
-    await insertRow("reports", { id, workload: parsed.data, result, pricing_version: result.pricingVersion });
+    await insertRow("reports", { id, workload: lines, result, pricing_version: result.pricingVersion });
   } catch {
     return NextResponse.json({ ok: false, error: "We could not create the link just now. Please try again." }, { status: 502 });
   }

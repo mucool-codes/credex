@@ -1,9 +1,11 @@
-import { workloadSchema, type WorkloadLine } from "@/lib/engine/schema";
+import { MAX_LINE_NAME, workloadSchema, type WorkloadLine } from "@/lib/engine/schema";
 import { MODELS } from "@/lib/pricing/registry";
 
 /** Form state keeps numbers as strings so users can clear a field while typing. Percent fields are 0-100. */
 export interface FormLine {
   id: string;
+  /** Optional client or workflow name. Private: shown on your own results only. */
+  name?: string;
   modelId: string;
   requestsPerMonth: string;
   avgInputTokens: string;
@@ -51,6 +53,7 @@ const FIELD_FOR_PATH: Record<string, string> = {
   repeatedPrefixShare: "repeatedPrefixPct",
   batchableShare: "batchablePct",
   modelId: "modelId",
+  name: "name",
 };
 
 function toNumber(s: string): number {
@@ -62,6 +65,7 @@ function toNumber(s: string): number {
 export function parseFormLines(form: FormLine[]): ParseOutcome {
   const candidates = form.map((l) => ({
     id: l.id,
+    ...(l.name?.trim() ? { name: l.name.trim() } : {}),
     modelId: l.modelId,
     requestsPerMonth: toNumber(l.requestsPerMonth),
     avgInputTokens: toNumber(l.avgInputTokens),
@@ -103,6 +107,7 @@ export function loadSaved(raw: string | null): FormLine[] | null {
       const strs = ["id", "modelId", "requestsPerMonth", "avgInputTokens", "avgOutputTokens", "taskType", "quality", "repeatedPrefixPct", "batchablePct"];
       if (!strs.every((k) => typeof l[k] === "string")) return null;
       if (!known.has(l.modelId as string)) return null;
+      if (l.name !== undefined && !(typeof l.name === "string" && l.name.length <= MAX_LINE_NAME)) delete l.name;
       if (l.inferred !== undefined && !(Array.isArray(l.inferred) && l.inferred.every((x) => typeof x === "string"))) delete l.inferred;
       out.push(l as unknown as FormLine);
     }
