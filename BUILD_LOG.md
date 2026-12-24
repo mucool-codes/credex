@@ -12,42 +12,42 @@ This log is written to be true. Entries marked `TODO(owner)` are things only the
 
 ## Day 1 — 2026-12-18
 **Hours worked:** TODO(owner)
-**Shipped today:** Nothing committed. The brief was received this day. Mukul says that over 18 to 23 December they were planning the project (no further detail was given).
+**Shipped today:** Nothing committed. The brief was received this day.
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
 
 ## Day 2 — 2026-12-19
 **Hours worked:** TODO(owner)
-**Shipped today:** Nothing committed. The brief was shared with the AI assistant in the project chat, and the scope and ideas for the tool were discussed. Mukul says that over 18 to 23 December they were planning the project (no further detail was given).
+**Shipped today:** Nothing committed. The brief was read and the feature ideas were prioritised (shared with the AI assistant in the project chat, where scope and ideas were discussed).
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
 
 ## Day 3 — 2026-12-20
 **Hours worked:** TODO(owner)
-**Shipped today:** Nothing committed. Mukul says that over 18 to 23 December they were planning the project (no further detail was given).
+**Shipped today:** Nothing shipped and no code written. Planning, in Mukul's words: product and scope planning (what to build).
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
 
 ## Day 4 — 2026-12-21
 **Hours worked:** TODO(owner)
-**Shipped today:** Nothing committed. Mukul says that over 18 to 23 December they were planning the project (no further detail was given).
+**Shipped today:** Nothing shipped and no code written. Planning, in Mukul's words: technical and architecture planning (how it is built).
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
 
 ## Day 5 — 2026-12-22
 **Hours worked:** TODO(owner)
-**Shipped today:** Nothing committed. Mukul says that over 18 to 23 December they were planning the project (no further detail was given).
+**Shipped today:** Nothing shipped and no code written. Planning, in Mukul's words: risk, safety and cost-control planning (what could go wrong).
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
 
 ## Day 6 — 2026-12-23
 **Hours worked:** TODO(owner)
-**Shipped today:** Nothing committed. Mukul says that over 18 to 23 December they were planning the project (no further detail was given).
+**Shipped today:** Nothing committed. TODO(owner): what was done on this day (Mukul has described only three planning topics, for the 20th, 21st and 22nd).
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
