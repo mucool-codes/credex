@@ -8,6 +8,7 @@ import { parseIntakeReply, runIntake } from "./run";
 
 const modelId = MODELS[0].id;
 const validLine = {
+  namedModel: MODELS[0].name,
   modelId,
   requestsPerMonth: 40000,
   avgInputTokens: 1200,
@@ -67,7 +68,7 @@ describe("intake flow", () => {
   });
 
   it("marks a missing model as inferred and fills a default", async () => {
-    const reply = JSON.stringify({ lines: [{ ...validLine, modelId: null, inferred: [] }] });
+    const reply = JSON.stringify({ lines: [{ ...validLine, namedModel: null, modelId: null, inferred: [] }] });
     const r = await runIntake("x", "ip", { guard: allowAll(), llm: llmReturning(reply) });
     if (!r.ok) throw new Error("expected ok");
     expect(r.lines[0].inferred).toContain("modelId");

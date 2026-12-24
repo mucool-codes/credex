@@ -1,5 +1,6 @@
 import { MODELS } from "@/lib/pricing/registry";
 import { newLineId, type FormLine } from "@/lib/form/form-lines";
+import { matchModel } from "./model-match";
 import type { IntakeOutput } from "./schema";
 
 /** Default model shown when the user did not name one. It is always marked as inferred. */
@@ -22,12 +23,15 @@ export const FALLBACK_TOKENS: Record<IntakeOutput["lines"][number]["taskType"], 
 /**
  * Turn validated intake output into editable form lines. Nothing is calculated here:
  * the user reviews and edits the lines, and costs are only computed when they press the button.
- * A missing model is filled with a default and always marked inferred.
+ * The model is resolved in code from the user's own wording (see model-match.ts), never from the LLM's pick;
+ * anything that is not an exact listed model is marked inferred, and no match falls back to a default.
  */
 export function intakeToFormLines(out: IntakeOutput): FormLine[] {
   return out.lines.map((l) => {
     const inferred = new Set<string>(l.inferred);
-    if (l.modelId === null) inferred.add("modelId");
+    const match = matchModel(l.namedModel);
+    if (match.inferred || !match.modelId) inferred.add("modelId");
+    else inferred.delete("modelId");
     let inTok = l.avgInputTokens;
     let outTok = l.avgOutputTokens;
     if (l.requestsPerMonth > 0) {
@@ -42,7 +46,7 @@ export function intakeToFormLines(out: IntakeOutput): FormLine[] {
     }
     return {
       id: newLineId(),
-      modelId: l.modelId ?? DEFAULT_MODEL_ID,
+      modelId: match.modelId ?? DEFAULT_MODEL_ID,
       requestsPerMonth: String(l.requestsPerMonth),
       avgInputTokens: String(inTok),
       avgOutputTokens: String(outTok),
