@@ -3,7 +3,7 @@
 > Every figure marked (A) is an assumption to be replaced with measured data. The 20% committed-capacity discount comes from the assignment brief. No customers or conversion data exist yet.
 
 ## What a converted customer is worth
-- Typical converted customer: **$8,000/month at list price** (A), moved onto Meterline committed capacity.
+- Typical converted customer: **$8,000/month at list price** (A), moved onto Meterline committed capacity. The four conversations in `CUSTOMER_CONVERSATIONS.md` all spend far less ($40 to $2,000 a month), so treat $8,000 as optimistic for early users; it describes the customer we want, not one we have met.
 - Customer pays list less 20%: **$6,400/month revenue**, i.e. **$76,800 ACV**.
 - Meterline's wholesale cost: 28% off list (A), so $5,760/month. Gross profit $640/month, **$7,680/year (10% gross margin on revenue)**.
 - Expected life 24 months (A): **LTV (gross profit) ≈ $15,360**.
@@ -42,6 +42,9 @@ Stage floors if the other stages hold: qualified rate must stay above 3.6%, or c
 - Needs about 435 qualified leads and about 65 calls booked in total (13 ÷ 0.20).
 - Needs ACV to hold: if customers average $3,000/month list instead of $8,000, ARR per customer falls to $28,800 and about 35 customers are needed.
 - Needs 24-month retention to resemble the assumption. Meterline's real wholesale discount is the largest unknown: at 20% wholesale instead of 28%, gross margin is zero.
+
+## What the conversations change
+At $300 to $2,000 a month, a savings figure above $1,000 a month is rare, so the 5% qualified rate is probably too high for this audience. The $3,000/month case above is the better planning case, and at that size about 35 customers are needed for $1M ARR. Four people is a small, personally reached sample, so this is a reason to test the assumption, not a measurement.
 
 ## Biggest risks
 1. The wholesale discount (A) sets the margin; confirm it first.
