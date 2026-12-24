@@ -17,7 +17,7 @@ const field =
  * Asked only after results are shown. Email is required; company, role and spend band are optional.
  * `getReportId` lets the parent create the shareable report lazily so the email can link to it.
  */
-export function LeadForm({ getReportId }: { getReportId?: () => Promise<string | null> }) {
+export function LeadForm({ getReportId, reportId: knownReportId }: { getReportId?: () => Promise<string | null>; reportId?: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -25,7 +25,7 @@ export function LeadForm({ getReportId }: { getReportId?: () => Promise<string |
     const form = new FormData(e.currentTarget);
     setStatus({ kind: "sending" });
     try {
-      const reportId = getReportId ? await getReportId() : null;
+      const reportId = knownReportId ?? (getReportId ? await getReportId() : null);
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
