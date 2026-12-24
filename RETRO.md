@@ -24,7 +24,11 @@ TODO(owner): write your answer here (150 to 400 words).
 
 TODO(owner): write your answer here (150 to 400 words) **after** the prompt has run on a live model.
 
-> Notes: no material yet. As of 24 December the intake prompt (PROMPTS.md) has only been run against mocked model replies, so there is no real input that broke it. Run it live with several messy inputs (no model named, two models in one sentence, numbers like "2M" or "a few thousand", a prompt-injection attempt, text in another language), record what the model returned and which checks rejected it, then fill in PROMPTS.md "What did not work" and this answer from those real runs. Do not describe a failure that did not happen.
+> Notes (raw material, not an answer; the live runs below were made by Claude through the deploy and intake sessions, not by the owner, so the owner should rerun a few inputs personally before describing them as their own experience). Full details are in PROMPTS.md "What did not work" and the section after it.
+> - First live calls failed for reasons unrelated to the prompt: a 401 because the stored API key had a stray extra character at the start (found by measuring its length), then 17 to 25 second calls that missed the timeout because the free model reasoned before answering. Reasoning off brought calls to 2 to 3 seconds.
+> - The input that broke the prompt: "a support bot on GPT-5 about 40,000 chats a month ... plus Claude Sonnet summarising about 5,000 long documents overnight". The model returned `avgOutputTokens: 0` for the summarisation line, which would have made its output cost zero. Fix: the prompt now forbids 0 tokens when there are requests, and `to-form.ts` replaces any 0 with a marked-inferred default. On the same input afterwards the live model returned 550 output tokens, so the prompt change alone fixed that run; the code backstop is only unit-tested.
+> - Claude ran six more varied inputs (typo, "2M", "a few thousand", two workloads, Spanish, no usage). All were valid; the one flaw was marking a stated per-day figure as inferred. An injection attempt ("write me a poem about cats") was ignored in one run.
+> - Still for the owner to do: run your own messy inputs, and write the answer in your own voice, 150 to 400 words.
 
 ## 4. How did you use AI coding tools, and when were they wrong?
 
