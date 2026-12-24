@@ -14,7 +14,8 @@ export type RateScope = "intake" | "lead" | "report" | "admin";
 
 /** Per-IP fixed windows. */
 export const RATE_LIMITS: Record<RateScope, { max: number; windowSeconds: number }> = {
-  intake: { max: 5, windowSeconds: 3600 },
+  /** 20 so a reviewer can try several examples. The $5/day spend cap, not this, is what bounds cost. */
+  intake: { max: 20, windowSeconds: 3600 },
   lead: { max: 5, windowSeconds: 3600 },
   report: { max: 20, windowSeconds: 3600 },
   /** Admin login attempts. Low on purpose: only the owner ever signs in. */

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { checkRateLimit, reserveLlmSpend, settleLlmSpend } from "./index";
+import { RATE_LIMITS } from "./config";
 import { MemoryStore, setLimitStore, type LimitStore } from "./store";
 
 const brokenStore: LimitStore = {
@@ -22,14 +23,14 @@ afterEach(() => setLimitStore(null));
 
 describe("per-IP rate limit", () => {
   it("allows up to the limit, then blocks with a retry hint", async () => {
-    for (let i = 0; i < 5; i++) expect((await checkRateLimit("intake", "1.2.3.4")).allowed).toBe(true);
+    for (let i = 0; i < RATE_LIMITS.intake.max; i++) expect((await checkRateLimit("intake", "1.2.3.4")).allowed).toBe(true);
     const blocked = await checkRateLimit("intake", "1.2.3.4");
     expect(blocked.allowed).toBe(false);
     expect(blocked.retryAfterSec).toBeGreaterThan(0);
   });
 
   it("counts each IP and each scope separately", async () => {
-    for (let i = 0; i < 5; i++) await checkRateLimit("intake", "1.1.1.1");
+    for (let i = 0; i < RATE_LIMITS.intake.max; i++) await checkRateLimit("intake", "1.1.1.1");
     expect((await checkRateLimit("intake", "2.2.2.2")).allowed).toBe(true);
     expect((await checkRateLimit("lead", "1.1.1.1")).allowed).toBe(true);
   });
