@@ -29,15 +29,15 @@ export function UsageImport({ onImported }: Props) {
   }
 
   return (
-    <section aria-labelledby="import-heading" className="rounded-xl border border-neutral-200 bg-white p-4">
-      <h2 id="import-heading" className="flex items-center gap-2 text-base font-semibold">
-        <FileUp aria-hidden className="size-4" /> Or import a usage CSV
+    <section aria-labelledby="import-heading" className="reveal card flex flex-col p-6">
+      <h2 id="import-heading" className="flex items-center gap-2 text-lg font-bold tracking-tight">
+        <FileUp aria-hidden className="size-5 text-signal" /> Or import a usage CSV
       </h2>
-      <p className="mt-1 text-sm text-neutral-700">
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
         Export usage from the OpenAI or Anthropic console and drop it here. The file is read in your browser and is never uploaded. Task type and quality are not in an
         export, so you fill those in.
       </p>
-      <label htmlFor="usage-csv" className="mt-3 block text-sm font-medium">
+      <label htmlFor="usage-csv" className="mt-4 block text-sm font-semibold">
         Usage CSV file
       </label>
       <input
@@ -48,10 +48,10 @@ export function UsageImport({ onImported }: Props) {
           void onFile(e.target.files?.[0]);
           e.target.value = "";
         }}
-        className="mt-1 block w-full text-sm file:mr-3 file:rounded-md file:border file:border-neutral-300 file:bg-white file:px-3 file:py-1.5 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-emerald-700"
+        className="mt-1.5 block w-full text-sm file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-signal-soft file:px-4 file:py-2 file:font-semibold file:text-signal hover:file:bg-[#cbd5ff]"
       />
       {message && (
-        <div role="status" className={`mt-3 rounded-md p-3 text-sm ${message.ok ? "bg-emerald-50 text-emerald-900" : "bg-amber-50 text-amber-900"}`}>
+        <div role="status" className={`mt-3 rounded-xl p-3 text-sm ${message.ok ? "bg-good-soft text-good" : "bg-warn-soft text-warn"}`}>
           <p>{message.text}</p>
           {message.notes.length > 0 && (
             <ul className="mt-2 list-disc space-y-1 pl-5">

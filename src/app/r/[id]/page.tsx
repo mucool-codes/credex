@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { LeadForm } from "@/components/lead-form";
 import { ResultsView } from "@/components/results-view";
-import { PARENT_NAME, PRODUCT_NAME } from "@/lib/brand";
+import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { PRODUCT_NAME } from "@/lib/brand";
 import { formatUsd } from "@/lib/format";
 import { getReport } from "@/lib/reports";
 
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default function ReportPage({ params }: Props) {
   // Report data is read per request, so it streams in behind a fallback instead of blocking the shell.
   return (
-    <Suspense fallback={<p className="p-10 text-center text-neutral-700">Loading report…</p>}>
+    <Suspense fallback={<p className="p-10 text-center text-muted-foreground">Loading report…</p>}>
       <Report params={params} />
     </Suspense>
   );
@@ -41,24 +42,20 @@ async function Report({ params }: Props) {
   if (!report) notFound();
   return (
     <>
-      <header className="border-b border-neutral-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <Link href="/" className="text-lg font-bold">
-            {PRODUCT_NAME}
-          </Link>
-          <span className="text-sm text-neutral-700">by {PARENT_NAME}</span>
-        </div>
-      </header>
-      <main className="mx-auto w-full max-w-5xl flex-1 space-y-10 px-6 py-10">
-        <p className="text-sm text-neutral-700">
-          A shared report. It shows workload numbers only; no contact details are ever on this page.{" "}
-          <Link href="/" className="font-medium text-emerald-800 underline">
+      <SiteHeader cta={false} />
+      <main className="mx-auto w-full max-w-5xl flex-1 space-y-12 px-6 pb-4 pt-12">
+        <div className="card flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-muted-foreground">
+            <span className="font-bold text-ink">A shared report.</span> It shows workload numbers only; no contact details are ever on this page.
+          </p>
+          <Link href="/" className="btn btn-primary h-10 shrink-0 px-5">
             Run your own numbers
           </Link>
-        </p>
+        </div>
         <ResultsView result={report.result} />
         <LeadForm reportId={report.id} />
       </main>
+      <SiteFooter />
     </>
   );
 }

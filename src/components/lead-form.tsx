@@ -10,8 +10,7 @@ type Status =
   | { kind: "done"; emailStatus: "sent" | "failed" | "skipped" }
   | { kind: "error"; message: string };
 
-const field =
-  "mt-1 block h-10 w-full rounded-md border border-neutral-400 bg-white px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700";
+const field = "field mt-1";
 
 /**
  * Asked only after results are shown. Email is required; company, role and spend band are optional.
@@ -50,17 +49,21 @@ export function LeadForm({ getReportId, reportId: knownReportId }: { getReportId
   }
 
   return (
-    <section id="book-call" aria-labelledby="lead-heading" className="scroll-mt-6 rounded-2xl border border-neutral-200 bg-white p-6">
-      <span id="notify" />
-      <h2 id="lead-heading" className="text-xl font-bold">
-        Email me this report
-      </h2>
-      <p className="mt-1 text-sm text-neutral-700">
-        We send one email with a link to your report. {PARENT_NAME} may follow up if there is a big saving, and you can ignore it. We never sell your details.
-      </p>
+    <section id="book-call" aria-labelledby="lead-heading" className="reveal card scroll-mt-24 grid gap-8 p-6 sm:p-8 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <span id="notify" />
+        <p className="eyebrow">Keep this report</p>
+        <h2 id="lead-heading" className="mt-2 text-3xl font-bold tracking-[-0.03em]">
+          Email me this report
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          We send one email with a link to your report. {PARENT_NAME} may follow up if there is a big saving, and you can ignore it. We never sell your details.
+        </p>
+      </div>
+      <div>
 
       {status.kind === "done" ? (
-        <div role="status" className="mt-4 rounded-lg bg-emerald-50 p-4 text-sm text-emerald-950">
+        <div role="status" className="rounded-2xl bg-good-soft p-5 text-sm font-medium text-good">
           {status.emailStatus === "sent" ? (
             <p>Thanks. Check your inbox for the report link.</p>
           ) : (
@@ -71,28 +74,28 @@ export function LeadForm({ getReportId, reportId: knownReportId }: { getReportId
           )}
         </div>
       ) : (
-        <form onSubmit={onSubmit} className="mt-4 grid gap-4 sm:grid-cols-2" noValidate={false}>
+        <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <label htmlFor="lead-email" className="text-sm font-medium">
-              Work email <span className="text-neutral-600">(required)</span>
+            <label htmlFor="lead-email" className="label">
+              Work email <span className="text-muted-foreground">(required)</span>
             </label>
             <input id="lead-email" name="email" type="email" required autoComplete="email" maxLength={LEAD_LIMITS.email} className={field} />
           </div>
           <div>
-            <label htmlFor="lead-company" className="text-sm font-medium">
-              Company <span className="text-neutral-600">(optional)</span>
+            <label htmlFor="lead-company" className="label">
+              Company <span className="text-muted-foreground">(optional)</span>
             </label>
             <input id="lead-company" name="company" type="text" autoComplete="organization" maxLength={LEAD_LIMITS.company} className={field} />
           </div>
           <div>
-            <label htmlFor="lead-role" className="text-sm font-medium">
-              Role <span className="text-neutral-600">(optional)</span>
+            <label htmlFor="lead-role" className="label">
+              Role <span className="text-muted-foreground">(optional)</span>
             </label>
             <input id="lead-role" name="role" type="text" autoComplete="organization-title" maxLength={LEAD_LIMITS.role} className={field} />
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="lead-spend" className="text-sm font-medium">
-              Monthly LLM spend <span className="text-neutral-600">(optional)</span>
+            <label htmlFor="lead-spend" className="label">
+              Monthly LLM spend <span className="text-muted-foreground">(optional)</span>
             </label>
             <select id="lead-spend" name="spendBand" defaultValue="" className={field}>
               <option value="">Prefer not to say</option>
@@ -104,8 +107,8 @@ export function LeadForm({ getReportId, reportId: knownReportId }: { getReportId
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label className="flex items-start gap-2 text-sm">
-              <input type="checkbox" name="alerts" className="mt-1 h-4 w-4 accent-emerald-700" />
+            <label className="flex items-start gap-2.5 text-sm">
+              <input type="checkbox" name="alerts" className="mt-1 size-4 accent-signal" />
               <span>Also tell me when model prices drop enough to change this report.</span>
             </label>
           </div>
@@ -118,18 +121,19 @@ export function LeadForm({ getReportId, reportId: knownReportId }: { getReportId
             <button
               type="submit"
               disabled={status.kind === "sending"}
-              className="inline-flex h-10 items-center rounded-md bg-emerald-700 px-5 text-sm font-medium text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:opacity-60"
+              className="btn btn-primary h-12 px-7"
             >
               {status.kind === "sending" ? "Sending…" : "Email me the report"}
             </button>
             {status.kind === "error" && (
-              <p role="alert" className="mt-3 text-sm text-red-800">
+              <p role="alert" className="mt-3 text-sm font-medium text-danger">
                 {status.message}
               </p>
             )}
           </div>
         </form>
       )}
+      </div>
     </section>
   );
 }
