@@ -1,3 +1,4 @@
+import { PLACEMENTS } from "./placements";
 import type { ModelPrice, PricingRegistry, ProviderInfo } from "./types";
 
 /**
@@ -60,6 +61,7 @@ export const REGISTRY: PricingRegistry = {
   version: PRICING_VERSION,
   providers: PROVIDERS,
   models: MODELS,
+  placements: PLACEMENTS,
 };
 
 export function getModel(id: string, registry: PricingRegistry = REGISTRY): ModelPrice | undefined {

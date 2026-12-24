@@ -1,3 +1,4 @@
+import { placementTier } from "@/lib/pricing/placements";
 import { REGISTRY } from "@/lib/pricing/registry";
 import { TIER_RANK, type ModelPrice, type PricingRegistry } from "@/lib/pricing/types";
 import { ASSUMPTIONS, ROUTING_SHARE, TASK_FLOOR } from "./assumptions";
@@ -73,21 +74,35 @@ function total(segs: Segment[], line: WorkloadLine, f: StageFlags, hit: number):
 }
 const sum = (c: Cost) => c.interactive + c.batched;
 
-function floorRank(line: WorkloadLine, current: ModelPrice): number {
-  const cur = TIER_RANK[current.tier];
+/**
+ * Tier of a model for a task. Sourced placement if there is one; otherwise the model's
+ * generic tier, which is only ever used to describe the model the user already runs.
+ */
+function rankFor(m: ModelPrice, task: WorkloadLine["taskType"], reg: PricingRegistry): number {
+  return TIER_RANK[placementTier(m.id, task, reg.placements) ?? m.tier];
+}
+function sourcedRank(m: ModelPrice, task: WorkloadLine["taskType"], reg: PricingRegistry): number | null {
+  const t = placementTier(m.id, task, reg.placements);
+  return t ? TIER_RANK[t] : null;
+}
+
+function floorRank(line: WorkloadLine, current: ModelPrice, reg: PricingRegistry): number {
+  const cur = rankFor(current, line.taskType, reg);
   if (line.quality === "frontier") return cur;
   return Math.min(TIER_RANK[TASK_FLOOR[line.taskType][line.quality]], cur);
 }
 
-function tradeoff(current: ModelPrice, cand: ModelPrice): string {
+function tradeoff(current: ModelPrice, cand: ModelPrice, line: WorkloadLine, reg: PricingRegistry): string {
   const parts: string[] = [];
   parts.push(
     cand.provider === current.provider
       ? "Same provider, so your SDK and billing stay the same."
       : "Different provider: needs a new integration and a quality check on your own prompts.",
   );
-  if (TIER_RANK[cand.tier] < TIER_RANK[current.tier]) {
-    parts.push(`Lower tier (${current.tier} to ${cand.tier}): test quality before switching.`);
+  const cr = rankFor(current, line.taskType, reg);
+  const nr = rankFor(cand, line.taskType, reg);
+  if (nr < cr) {
+    parts.push("Lower tier for this task: test quality on your own prompts before switching.");
   } else {
     parts.push("Same quality tier, but behaviour still differs by model.");
   }
@@ -112,19 +127,28 @@ export function calculateLine(
   const s0 = sum(total([{ model: current, share: 1 }], line, none, hit));
 
   // Candidate models for a downgrade, ranked by their own fully optimised cost.
-  const minRank = floorRank(line, current);
+  const minRank = floorRank(line, current, registry);
   const currentFull = sum(total([{ model: current, share: 1 }], line, full, hit));
   const candidates = registry.models
-    .filter((m) => m.id !== current.id && TIER_RANK[m.tier] >= minRank)
+    .filter((m) => {
+      if (m.id === current.id) return false;
+      const rank = sourcedRank(m, line.taskType, registry); // no sourced placement = never recommended
+      if (rank === null || rank < minRank) return false;
+      // "Must stay frontier": vendor docs place models within one family, not across vendors,
+      // so only same-provider models are accepted.
+      if (line.quality === "frontier" && m.provider !== current.provider) return false;
+      return true;
+    })
     .map((m) => ({ m, cost: sum(total([{ model: m, share: 1 }], line, full, hit)) }))
-    .filter((c) => c.cost < currentFull)
+    // A switch must also be cheaper at list price, so no lever stage can ever raise the cost.
+    .filter((c) => c.cost < currentFull && sum(total([{ model: c.m, share: 1 }], line, none, hit)) <= s0)
     .sort((a, b) => a.cost - b.cost || a.m.id.localeCompare(b.m.id));
   const options: ModelOption[] = candidates.slice(0, 3).map(({ m, cost }) => ({
     modelId: m.id,
     name: m.name,
-    tier: m.tier,
+    tier: placementTier(m.id, line.taskType, registry.placements) ?? m.tier,
     monthlyCost: r(cost),
-    tradeoff: tradeoff(current, m),
+    tradeoff: tradeoff(current, m, line, registry),
   }));
   const best = candidates[0];
   const switched = !!best && best.cost <= currentFull * (1 - ASSUMPTIONS.minSwitchSaving);
@@ -136,15 +160,21 @@ export function calculateLine(
 
   // Stage 2: routing. Only when no downgrade happened (a downgraded line is already on the cheap model).
   let routing: LineResult["routing"] = null;
-  if (!switched) {
-    const floor = Math.min(TIER_RANK[TASK_FLOOR[line.taskType].good_enough], TIER_RANK[current.tier]);
+  // Never for "must stay frontier": routing sends traffic to a lower tier, which that requirement forbids.
+  if (!switched && line.quality !== "frontier") {
+    const curRank = rankFor(current, line.taskType, registry);
     const route = registry.models
       .filter(
-        (m) =>
+        (m) => {
+          const rank = sourcedRank(m, line.taskType, registry);
+          return (
+          rank !== null &&
           m.provider === current.provider &&
-          TIER_RANK[m.tier] >= floor &&
-          TIER_RANK[m.tier] < TIER_RANK[current.tier] &&
-          m.inputPer1M + m.outputPer1M < current.inputPer1M + current.outputPer1M,
+          rank >= minRank &&
+          rank < curRank &&
+          sum(total([{ model: m, share: 1 }], line, none, hit)) < s0
+          );
+        },
       )
       .sort((a, b) => a.inputPer1M + a.outputPer1M - (b.inputPer1M + b.outputPer1M))[0];
     const share = Math.min(ASSUMPTIONS.maxRoutingShare, ROUTING_SHARE[line.taskType] * (opts.routingScale ?? 1));
@@ -179,7 +209,11 @@ export function calculateLine(
     downgrade: switched
       ? `Move from ${current.name} to ${target.name}, the cheapest model that meets "${line.quality.replace("_", " ")}" for ${line.taskType.replace(/_/g, " ")}.`
       : "No cheaper model clears your quality requirement by enough to justify migration.",
-    routing: routing ? routing.reason : "Not applied: the line is already on a cheaper model, or no cheaper same-provider tier is acceptable.",
+    routing: routing
+      ? routing.reason
+      : line.quality === "frontier"
+        ? "Not applied: you require frontier quality, so no traffic is sent to a lower tier."
+        : "Not applied: the line is already on a cheaper model, or no cheaper same-provider model with a documented placement for this task meets your quality requirement.",
     caching: `Cache the ${Math.round(line.repeatedPrefixShare * 100)}% repeated prefix, assuming a ${hitPct}% hit rate using ${target.name}'s real cache prices.`,
     batch: target.batchDiscount === null
       ? "Not available: no verified batch discount for this provider."
@@ -221,7 +255,7 @@ export function calculateLine(
     reason =
       candidates.length > 0
         ? `Cheaper models save under ${Math.round(ASSUMPTIONS.minSwitchSaving * 100)}%, so stay on ${current.name} and use caching, batch or routing to save ${usd(r(savings))}/month.`
-        : `No cheaper model meets your "${line.quality.replace("_", " ")}" requirement, so keep ${current.name} and save ${usd(r(savings))}/month with caching, batch or routing.`;
+        : `No cheaper model with a documented placement for this task meets your "${line.quality.replace("_", " ")}" requirement, so keep ${current.name} and save ${usd(r(savings))}/month with caching, batch or routing.`;
   } else {
     verdict = "already_efficient";
     reason = `This line is already efficient: no cheaper acceptable model or usable lever found for ${current.name}.`;

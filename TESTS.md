@@ -25,6 +25,15 @@ Run everything with `npm test` (Vitest). Lint and type-check: `npm run lint`, `n
 | scenarios | pricing version recorded | report carries the registry version |
 | validation | invalid input rejected | unknown model, share above 1, extra field all throw |
 
+## Sourced tiers and routing — `src/lib/engine/engine.test.ts`
+| Test | What it covers |
+|---|---|
+| must stay frontier never routes | frontier lines get no routing saving and the output explains why |
+| routing still applies to good enough lines | routing is not switched off globally |
+| frontier is same-provider only | no cross-vendor equivalence is claimed |
+| no sourced placement, never recommended | Haiku for chat, DeepSeek, Together and GPT-OSS 20B are never offered |
+| tiers differ by task type | Haiku qualifies for classification but not for code |
+
 ## Scaffold — `src/lib/utils.test.ts`
 Covers the `cn` class-name helper from the app setup.
 
