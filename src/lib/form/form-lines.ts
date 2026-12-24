@@ -103,6 +103,7 @@ export function loadSaved(raw: string | null): FormLine[] | null {
       const strs = ["id", "modelId", "requestsPerMonth", "avgInputTokens", "avgOutputTokens", "taskType", "quality", "repeatedPrefixPct", "batchablePct"];
       if (!strs.every((k) => typeof l[k] === "string")) return null;
       if (!known.has(l.modelId as string)) return null;
+      if (l.inferred !== undefined && !(Array.isArray(l.inferred) && l.inferred.every((x) => typeof x === "string"))) delete l.inferred;
       out.push(l as unknown as FormLine);
     }
     // Re-number so ids from a past session cannot collide with new ones.
