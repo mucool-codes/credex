@@ -4,7 +4,8 @@ export type ProviderId =
   | "google"
   | "mistral"
   | "deepseek"
-  | "groq";
+  | "groq"
+  | "together";
 
 /** Quality tier. Placements and reasoning live in MODEL_TIERS.md. */
 export type Tier = "flagship" | "mid" | "small";
