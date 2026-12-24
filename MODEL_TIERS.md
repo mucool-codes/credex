@@ -45,7 +45,7 @@ The floors are my judgment, not sourced. Routing shares per task (`src/lib/engin
 
 ## Models with no placement (never recommended)
 - `anthropic/haiku-5.5` for anything except classification and extraction; `anthropic/opus-5.6` for chat and classification.
-- `groq/gpt-oss-20b`, all `deepseek/*` and all `together/*`: no page describing their intended use was found (DeepSeek's pricing page lists specs only; Together's page lists tags, not use cases). They are still priced so users can enter them as their current model. TODO(owner): add placements if you find official guidance.
+- `groq/gpt-oss-20b`, all `deepseek/*` and all `together/*`: no page describing their intended use was found (DeepSeek's pricing page lists specs only; Together's page lists tags, not use cases). They are still priced so users can enter them as their current model. Placements can be added if official guidance is published.
 - `google/gemini-4-carbon` and the Gemini 3.x models for chat, summarisation and classification (except Flash-Lite for classification): the sources do not mention those tasks.
 - Google's public models page (stored copy dated 2026-11-02) did not list Gemini 4 Carbon; the Carbon placement rests on its DeepMind model card.
 

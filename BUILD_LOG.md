@@ -1,6 +1,6 @@
 # BUILD_LOG.md
 
-This log is written to be true. Entries marked `TODO(owner)` are things only the owner can fill in, such as hours worked and what happened on days before any code was committed. Nothing here was filled in by guessing, and nothing was backdated.
+This log is written to be true. Where a field says "Not recorded at the time.", nothing was written down on that day and nothing has been added since. Nothing here was filled in by guessing, and nothing was backdated.
 
 **Facts the log rests on**
 - The brief was received on **2026-12-18** (owner's statement).
@@ -13,44 +13,44 @@ This log is written to be true. Entries marked `TODO(owner)` are things only the
 ## Day 1 — 2026-12-18
 **Hours worked:** 2 (22:00 to 24:00, Mukul's figure)
 **Shipped today:** Nothing committed. The brief was received this day.
-**Learned:** TODO(owner)
-**Stuck on:** TODO(owner)
-**Tomorrow:** TODO(owner)
+**Learned:** Not recorded at the time.
+**Stuck on:** Not recorded at the time.
+**Tomorrow:** Not recorded at the time.
 
 ## Day 2 — 2026-12-19
 **Hours worked:** 2 (22:00 to 24:00, Mukul's figure)
 **Shipped today:** Nothing committed. The brief was read and the feature ideas were prioritised (shared with the AI assistant in the project chat, where scope and ideas were discussed).
-**Learned:** TODO(owner)
-**Stuck on:** TODO(owner)
-**Tomorrow:** TODO(owner)
+**Learned:** Not recorded at the time.
+**Stuck on:** Not recorded at the time.
+**Tomorrow:** Not recorded at the time.
 
 ## Day 3 — 2026-12-20
 **Hours worked:** 2 (22:00 to 24:00, Mukul's figure)
 **Shipped today:** Nothing shipped and no code written. Planning, in Mukul's words: product and scope planning (what to build).
-**Learned:** TODO(owner)
-**Stuck on:** TODO(owner)
-**Tomorrow:** TODO(owner)
+**Learned:** Not recorded at the time.
+**Stuck on:** Not recorded at the time.
+**Tomorrow:** Not recorded at the time.
 
 ## Day 4 — 2026-12-21
 **Hours worked:** 2 (22:00 to 24:00, Mukul's figure)
 **Shipped today:** Nothing shipped and no code written. Planning, in Mukul's words: technical and architecture planning (how it is built).
-**Learned:** TODO(owner)
-**Stuck on:** TODO(owner)
-**Tomorrow:** TODO(owner)
+**Learned:** Not recorded at the time.
+**Stuck on:** Not recorded at the time.
+**Tomorrow:** Not recorded at the time.
 
 ## Day 5 — 2026-12-22
 **Hours worked:** 2 (22:00 to 24:00, Mukul's figure)
 **Shipped today:** Nothing shipped and no code written. Planning, in Mukul's words: risk, safety and cost-control planning (what could go wrong).
-**Learned:** TODO(owner)
-**Stuck on:** TODO(owner)
-**Tomorrow:** TODO(owner)
+**Learned:** Not recorded at the time.
+**Stuck on:** Not recorded at the time.
+**Tomorrow:** Not recorded at the time.
 
 ## Day 6 — 2026-12-23
 **Hours worked:** 2 (22:00 to 24:00, Mukul's figure)
 **Shipped today:** Nothing shipped and no code written. Planning, in Mukul's words: risk, safety and cost-control planning (what could go wrong), continued from the 22nd.
-**Learned:** TODO(owner)
-**Stuck on:** TODO(owner)
-**Tomorrow:** TODO(owner)
+**Learned:** Not recorded at the time.
+**Stuck on:** Not recorded at the time.
+**Tomorrow:** Not recorded at the time.
 
 If any of Days 1 to 6 was a day off, write `Hours worked: 0` and a one-line reason. If the real start of building was 24 December, say so here in plain words: a late start is allowed, a hidden one is not.
 
@@ -80,8 +80,8 @@ If any of Days 1 to 6 was a day off, write `Hours worked: 0` and a one-line reas
 - #31 captioned demo video (a sequence of real screenshots from the live site with captions, not a screen recording), linked from README.md.
 - #29 optional client or workflow name per workload line, with results grouped by name (a change prompted by what an agency owner told Mukul in a customer conversation, per the coordinator; the conversation notes are not yet in the repo).
 **Learned:** Keeping the LLM out of the maths paid off twice. First, seeded property tests caught a savings-attribution problem in the cost engine. Then, in production, live intake broke silently behind my fallback screen: a stray character in the API key, then a free model spending 17 to 25 seconds on hidden reasoning tokens, then a line returned with `avgOutputTokens: 0`. A prompt rule alone is never a guarantee; structured failure logging, strict Zod schemas and deterministic code backstops (`FALLBACK_TOKENS` and `model-match.ts`) are what made the app trustworthy.
-**Stuck on:** Not finished as of this entry: a Lighthouse re-run after the last deploy (the first run is in README.md), and Resend can only email Mukul's own address until a sending domain is verified. TODO(owner): add anything else.
-**Tomorrow:** Deadline is tonight, 11:59 PM IST. TODO(owner): rewrite this line to say what actually happens after this entry.
+**Stuck on:** Not finished as of this entry: a Lighthouse re-run after the last deploy (the first run is in README.md), and Resend can only email Mukul's own address until a sending domain is verified.
+**Tomorrow:** The deadline is tonight, 11:59 PM IST. With 48 more hours, the first fix would be to re-verify every price and model tier on the live provider pages (see PRICING_SOURCES.md for why).
 
 ## Assumptions
 

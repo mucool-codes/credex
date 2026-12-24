@@ -1,6 +1,6 @@
 # Founder memo: Tokenwise
 
-> **DRAFT for Mukul to review and approve.** Written by Claude from the repository only. It claims no users, customers, interviews or traction because none exist yet. Anything marked `TODO(owner)` is for Mukul to fill in or delete. Two-minute read.
+> **DRAFT for Mukul to review and approve.** Written by Claude from the repository only. It claims no users, customers, interviews or traction because none exist yet. Two-minute read.
 
 ## Who it is for
 Founding engineers, first AI hires and CTOs at seed to Series A startups who pay an LLM API bill and have never checked whether it is too high. Secondary reader: the founder who gets the invoice and asks "is this normal?".
@@ -9,7 +9,7 @@ Founding engineers, first AI hires and CTOs at seed to Series A startups who pay
 Describe your workload in plain English or fill in a form. Tokenwise shows your current monthly spend, an optimised figure, and what each change contributes: cheaper model, routing, prompt caching, batch, committed capacity. Every figure comes from fixed formulas and a dated price list, and each line has a "How was this calculated?" section. AI is used only to turn plain English into form fields, and the tool works with AI off.
 
 ## What I learned from customers
-Four anonymous conversations with people who pay for LLM APIs are written up in CUSTOMER_CONVERSATIONS.md, with their own quotes. They spend about $40 to $2,000 a month, well below the $8,000 a month planning figure in UNIT_ECONOMICS.md, and one led to a product change (client or workflow names per line, PR #29). `TODO(owner)`: add your own one-line takeaway; do not add quotes that are not in that file.
+Four anonymous conversations with people who pay for LLM APIs are written up in CUSTOMER_CONVERSATIONS.md, with their own quotes. They spend about $40 to $2,000 a month, well below the $8,000 a month planning figure in UNIT_ECONOMICS.md, and one led to a product change (client or workflow names per line, PR #29). The sample is four people, so it is a warning about the planning figure, not a market measurement.
 
 ## Traction
 None. The app is live at https://credex-ecru-phi.vercel.app. There are no measured users, reports or leads, and this memo should say so until that changes.

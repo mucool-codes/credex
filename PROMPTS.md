@@ -2,7 +2,7 @@
 
 This file covers the one place an LLM is used: turning a plain-English description of usage into form lines (feature 2). All cost calculation and recommendations are deterministic code and never call a model.
 
-**Status, stated honestly:** as of 24 December 2026 the prompt has been run **three times** against a live model, `nvidia/nemotron-3.5-super-vl:free` on OpenRouter with `response_format: json_object` and reasoning switched off. The runs were made from a script by the deploy session (not typed in the app), using the real generated system prompt. Three inputs is a smoke test, not an evaluation: no accuracy figure is claimed. TODO(owner): run your own inputs and record at least one that breaks the prompt for RETRO.md question 3.
+**Status, stated honestly:** as of 24 December 2026 the prompt has been run **three times** against a live model, `nvidia/nemotron-3.5-super-vl:free` on OpenRouter with `response_format: json_object` and reasoning switched off. The runs were made from a script by the deploy session (not typed in the app), using the real generated system prompt. Three inputs is a smoke test, not an evaluation: no accuracy figure is claimed. Later live runs, including an input that broke the prompt (zero output tokens), are recorded below. The owner has not run their own inputs through the app.
 
 What happened on the way to those runs: live calls first failed with a 401 because the stored API key had a stray extra character at the front (a paste problem, not a code bug). With auth fixed, calls took 17 to 25 seconds and missed the timeout, because the free model was "thinking" before answering. Turning reasoning off (`reasoning: {enabled: false}`) brought the same prompt to 2 to 3 seconds with valid JSON each time.
 

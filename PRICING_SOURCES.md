@@ -56,6 +56,6 @@ Every price in `src/lib/pricing/registry.ts` (pricing version `2026-12-24.1`). A
 - Batch: the page's batch label is ambiguous and gives no percentage, so none is applied.
 - The page does not say which models are open-weight; that is my assumption from the model families.
 
-## Known gaps (TODO(owner) to re-check before submitting)
-- Only text prices were read. If a provider changes a price before submission, update the registry, bump `PRICING_VERSION`, and edit this file in the same commit.
-- Prices came through a page-reading tool that answers from a stored copy, with retrieval times between 2026-12-23 and 2026-12-24. Open each URL once yourself to confirm before submitting.
+## Known gaps
+- Prices were read through a page-reading tool that answers from a stored copy, with retrieval times between 2026-12-23 and 2026-12-24. They have **not** been rechecked on the live pages, so a price may differ from what a provider shows today.
+- Only text prices were read. If a provider changes a price, update the registry, bump `PRICING_VERSION`, and edit this file in the same commit.
