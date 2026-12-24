@@ -1,6 +1,6 @@
 # Customer conversations
 
-Four conversations with people who pay for LLM APIs. The brief asks for three; all four are included. Mukul spoke to each of them in person on 24 December 2026, for roughly 20 minutes each (his estimate). All four asked to stay anonymous because they are under NDAs at their companies, so they are labelled by role only, with no names or initials. Quotes are in the words Mukul recorded. The "Our reading" paragraphs are the project's own analysis, not something the person said.
+Four conversations with people who pay for LLM APIs. The brief asks for three; all four are included. Mukul spoke to each of them in person on 24 December 2026, for roughly 20 minutes each (their estimate). All four asked to stay anonymous because they are under NDAs at their companies, so they are labelled by role only, with no names or initials. Quotes are in the words Mukul recorded. The "Our reading" paragraphs are the project's own analysis, not something the person said.
 
 ## 1. Founder, AI startup
 

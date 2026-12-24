@@ -76,10 +76,11 @@ Hours for Days 1 to 6 are still to be supplied by Mukul. If any of Days 1 to 6 w
 - #15 bonus: what-if sliders on the results page.
 - #18 bonus: usage CSV import for OpenAI and Anthropic.
 - #20 bonus: password-protected admin dashboard for leads, reports and LLM spend.
+- #32 CUSTOMER_CONVERSATIONS.md: four anonymous conversations as recorded by Mukul, plus GTM and UNIT_ECONOMICS adjusted for small early spenders.
 - #31 captioned demo video (a sequence of real screenshots from the live site with captions, not a screen recording), linked from README.md.
 - #29 optional client or workflow name per workload line, with results grouped by name (a change prompted by what an agency owner told Mukul in a customer conversation, per the coordinator; the conversation notes are not yet in the repo).
 **Learned:** TODO(owner): your own words. Material that really happened and you may draw on: a seeded property test caught a bug in how savings were attributed to levers; the first tier placements were mostly by price and had to be rebuilt per task from linked sources (PR #8); the first live intake calls failed on a bad key and then on a slow reasoning model, and a live run returned 0 output tokens for one line.
-**Stuck on:** Not finished as of this entry: CUSTOMER_CONVERSATIONS.md (in progress), the provider-side $5/day limit on the LLM key (reported as set by the session that made the key; Mukul should confirm in the dashboard), and a Lighthouse re-run after the last deploy. TODO(owner): add anything else.
+**Stuck on:** Not finished as of this entry: the provider-side $5/day limit on the LLM key (reported as set by the session that made the key; Mukul should confirm in the dashboard), and a Lighthouse re-run after the last deploy. TODO(owner): add anything else.
 **Tomorrow:** Deadline is tonight, 11:59 PM IST. TODO(owner): rewrite this line to say what actually happens after this entry.
 
 ## Assumptions
