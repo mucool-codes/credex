@@ -1,6 +1,6 @@
 # Landing copy
 
-> `{{PRODUCT_NAME}}` is a placeholder for the product name.
+> "Tokenwise" is the working product name, not yet confirmed; search and replace to rename.
 
 ## Hero headline (8 words)
 Find out what your LLM bill should cost.

@@ -1,6 +1,6 @@
-# GTM: how {{PRODUCT_NAME}} gets its first 100 users
+# GTM: how Tokenwise gets its first 100 users
 
-> `{{PRODUCT_NAME}}` is a placeholder for the product name. All numbers below are targets or assumptions, not results. No users exist yet.
+> "Tokenwise" is the working product name, not yet confirmed; search and replace to rename. All numbers below are targets or assumptions, not results. No users exist yet.
 
 ## Exact target user
 **Founding engineer, first ML/AI engineer, or CTO at a seed-to-Series A startup (5 to 40 people)** with an LLM feature in production and an API bill of roughly $2k to $30k a month (assumption). They chose one model at launch and nobody has revisited it. Secondary user: the founder-CEO who gets the invoice and asks "is this normal?".
