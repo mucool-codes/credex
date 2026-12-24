@@ -9,7 +9,7 @@ flowchart LR
   V[Visitor browser] -->|1 plain-English text| I[POST /api/intake]
   I --> G{Guard: length, per-IP limit,<br/>key set, $5/day cap}
   G -->|any check fails| F[Manual-form fallback message]
-  G -->|all pass| L[OpenRouter LLM call<br/>15 s timeout, 1200 max tokens]
+  G -->|all pass| L[OpenRouter LLM call<br/>25 s timeout, 1200 max tokens, reasoning off]
   L --> Z{Zod schema<br/>validation}
   Z -->|invalid| F
   Z -->|valid| R[Editable form lines,<br/>inferred fields marked]
@@ -40,7 +40,7 @@ text -> /api/intake -> guard -> LLM -> Zod -> editable form -> engine -> results
 
 1. **Intake (optional).** The visitor types something like "we run a support bot on GPT-style models, about 200k chats a month". The browser posts the text to `POST /api/intake` (`src/app/api/intake/route.ts`). Nothing about the cost calculation depends on this step.
 2. **Guard.** `runIntake` (`src/lib/intake/run.ts`) checks in this order: the text is a non-empty string of at most 2,000 characters; the per-IP rate limit; the OpenRouter key and model are configured; `$0.05` can be reserved against today's `$5` cap in the database. Any failure returns `ok: false` plus a plain-language message, and the page shows the manual form.
-3. **LLM call.** `createOpenRouterCall` (`src/lib/intake/llm.ts`) sends the system prompt (`src/lib/intake/prompt.ts`, listed in PROMPTS.md) with `temperature: 0`, JSON output mode, a 15 second timeout and a 1,200 token output limit. Its only job is to turn text into structured lines. It does not price, rank or recommend anything.
+3. **LLM call.** `createOpenRouterCall` (`src/lib/intake/llm.ts`) sends the system prompt (`src/lib/intake/prompt.ts`, listed in PROMPTS.md) with `temperature: 0`, JSON output mode, reasoning switched off (on the free model in use it took 17 to 25 seconds per call and missed the timeout; off, calls took 2 to 4 seconds), a 25 second timeout and a 1,200 token output limit. Its only job is to turn text into structured lines. It does not price, rank or recommend anything.
 4. **Validation.** `parseIntakeReply` parses the reply and checks it with a strict Zod schema (`src/lib/intake/schema.ts`): no extra keys, numbers in range, model ids only from our pricing registry, enums for task type and quality. Anything else is discarded and treated as an LLM failure.
 5. **Review.** Valid lines become form lines. Fields the model guessed are marked "inferred" in the form. No cost is shown until the visitor presses Calculate, so they can fix every value first. The form is saved in `localStorage`, so it survives a reload.
 6. **Cost engine.** `calculateWorkload` (`src/lib/engine/engine.ts`) is pure arithmetic over the pricing registry (`src/lib/pricing/registry.ts`). It runs in the browser for the results page. For each line it applies the levers in a fixed order, each one measured on the cost the previous one left:
@@ -74,9 +74,9 @@ Cost, from the outside in:
 - **Daily spend cap, at the provider.** TODO(owner): set the credit or key spending limit on the OpenRouter key to $5/day (or a prepaid balance no larger than that) and write the setting here. The brief requires both layers; this one can only be set in the OpenRouter dashboard.
 - **Fail closed.** If the cap is hit, the database is unreachable, the key is missing or the limiter errors, intake returns the manual-form fallback (HTTP 200 with a message, or 429 for rate limits and 413 for oversize text), never an error page. The manual form and all calculations keep working.
 
-Latency: the LLM call has a hard 15 second timeout, after which the visitor sees the manual form. The engine is arithmetic over a few dozen registry rows, so it runs in the browser in well under a frame; there is no network wait for results. `/r/<id>` is one database read.
+Latency: the LLM call has a hard 25 second timeout, after which the visitor sees the manual form. The engine is arithmetic over a few dozen registry rows, so it runs in the browser in well under a frame; there is no network wait for results. `/r/<id>` is one database read.
 
-What is not yet known: the real cost and latency of an intake call, because the prompt has not been run against a live model (see PROMPTS.md). The $0.05 reservation is a deliberately high estimate (about 1.5K prompt tokens, 500 input tokens and 1.2K output tokens at a pessimistic $5 / $25 per 1M); it is settled to the real cost after each call.
+What is measured so far: the live intake runs recorded in PROMPTS.md (24 December, a smoke test and not an evaluation, on a free model) took 2.1 to 6.5 seconds each with reasoning off. Real cost per call has not been measured. The $0.05 reservation is a deliberately high estimate (about 1.5K prompt tokens, 500 input tokens and 1.2K output tokens at a pessimistic $5 / $25 per 1M); it is settled to the real cost the provider reports after each call. If the model is changed, re-measure cost and latency.
 
 ## What changes at 10,000 reports a day
 
@@ -89,6 +89,13 @@ What is not yet known: the real cost and latency of an intake call, because the 
 5. **Email.** Resend plan limits and sender reputation become the constraint. Move sending to a queue with retries, so a provider outage does not slow `/api/leads`, and keep `email_status` as the audit trail.
 6. **Abuse.** Per-IP limits are weak against many IPs. Add a challenge (for example Cloudflare Turnstile) before the lead form and the intake endpoint, and alert on a rising rate of `failed` or `skipped` sends.
 7. **Pricing data.** Prices change; at this scale a stale registry means wrong advice at volume. The registry is versioned (`PRICING_VERSION`) and every report records the version it used. Add a scheduled check of the official pricing pages that opens an issue when they move.
+
+## Features added after the first version
+
+- **What-if sliders** (`src/lib/what-if.ts`, `src/components/what-if.tsx`). Traffic, token size, cacheable share and batchable share can be moved on the results page. This only changes the input lines and runs the same deterministic engine again, in the browser, for three scenarios (conservative, expected, optimistic). No network call, no AI.
+- **Usage CSV import** (`src/lib/import/usage-csv.ts`). An OpenAI or Anthropic usage CSV is parsed in the browser (nothing is uploaded) into form lines for the user to review. Providers do not publish the header row of their dashboard exports, so columns are matched by aliases built from their documented usage API field names, and the page shows which column was used for what. Limits: 2 MB and 50,000 rows.
+- **Admin dashboard** (`/admin`, `src/lib/admin/auth.ts`, `src/app/api/admin/login/route.ts`). Shows leads, reports and LLM spend for the owner. It is off unless `ADMIN_DASHBOARD_SECRET` is set to 16 or more characters, so there is no default password and without the secret the page returns 404. The session cookie holds an HMAC of a fixed label, not the secret. This is the only place lead emails are shown, and it is not indexed.
+- **Real 404 for unknown reports.** The report page streams its data, so it would answer 200 even for a missing report. `src/proxy.ts` checks the id first and rewrites unknown ids to the not-found page with a real 404.
 
 ## Known limits
 

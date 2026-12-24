@@ -32,7 +32,9 @@ TODO(owner): re-run on the live URL after the last deploy, and once on a real sh
 
 1. **Describe your usage** with a form (several lines per workload: provider and model, requests per month, average input and output tokens, task type, quality requirement, repeated-prefix share, share that can wait 24 hours), or type a plain-English description and let an LLM fill the form for you to review. The form is saved in your browser and survives a reload.
 2. **See the savings.** Per line and in total: current monthly cost, optimised monthly cost, annual savings, why, the top three model options with their trade-offs, and a chart of what each lever (downgrade, routing, caching, batch, committed capacity) contributes.
-3. **Share or save the report.** A public link per report (no email or company on it, with a dynamic Open Graph image showing the savings) and an optional email with the link, asked for only after the results.
+3. **Try what-ifs.** Sliders on the results page change traffic, token size, cacheable share and batchable share and re-run the same engine for conservative, expected and optimistic cases.
+4. **Import usage.** An OpenAI or Anthropic usage CSV can be loaded into the form in the browser; nothing is uploaded, and you review the lines before any cost is shown.
+5. **Share or save the report.** A public link per report (no email or company on it, with a dynamic Open Graph image showing the savings) and an optional email with the link, asked for only after the results.
 
 The tool works with AI off: if the LLM is unavailable, over its budget or returns something invalid, you get the manual form and a message saying so.
 
@@ -55,7 +57,7 @@ Checks (the same ones CI runs):
 ```bash
 npm run lint
 npm run typecheck
-npm test            # 57 tests, see TESTS.md
+npm test            # 76 tests, see TESTS.md
 npm run build
 ```
 
@@ -102,6 +104,10 @@ Five trade-offs I made, and what each one cost.
 
 More detail: [PROMPTS.md](PROMPTS.md) (the intake prompt and schema), [PRICING_SOURCES.md](PRICING_SOURCES.md), [MODEL_TIERS.md](MODEL_TIERS.md), [TESTS.md](TESTS.md), [BUILD_LOG.md](BUILD_LOG.md), [RETRO.md](RETRO.md), [GTM.md](GTM.md), [UNIT_ECONOMICS.md](UNIT_ECONOMICS.md), [METRICS.md](METRICS.md), [LANDING_COPY.md](LANDING_COPY.md).
 
+## Bonus features
+
+All six required features come first; these were added after they worked in production: what-if sliders, usage CSV import, and a password-protected admin dashboard (`/admin`, off unless `ADMIN_DASHBOARD_SECRET` is set). FOUNDER_MEMO.md and LAUNCH_POST.md are drafts for the owner to review. Nothing half-working is included.
+
 ## Status
 
-What is live and what is not yet is tracked in [BUILD_LOG.md](BUILD_LOG.md). Items still waiting on the owner are marked `TODO(owner)` across the docs: the demo video, the live test of the intake prompt, `CUSTOMER_CONVERSATIONS.md` (real conversations only, not yet written) and the self-ratings in [RETRO.md](RETRO.md).
+What is live and what is not yet is tracked in [BUILD_LOG.md](BUILD_LOG.md). Items still waiting on the owner are marked `TODO(owner)` across the docs: the demo video, further live tests of the intake prompt on your own inputs, `CUSTOMER_CONVERSATIONS.md` (real conversations only, not yet written) and the self-ratings in [RETRO.md](RETRO.md).

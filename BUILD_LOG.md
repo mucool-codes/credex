@@ -12,63 +12,72 @@ This log is written to be true. Entries marked `TODO(owner)` are things only the
 
 ## Day 1 — 2026-12-18
 **Hours worked:** TODO(owner)
-**Shipped today:** Nothing committed. The brief was received this day.
+**Shipped today:** Nothing committed. The brief was received this day. Mukul says that over 18 to 23 December they were planning the project (no further detail was given).
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
 
 ## Day 2 — 2026-12-19
 **Hours worked:** TODO(owner)
-**Shipped today:** Nothing committed. The brief was shared with the AI assistant in the project chat, and the scope and ideas for the tool were discussed.
+**Shipped today:** Nothing committed. The brief was shared with the AI assistant in the project chat, and the scope and ideas for the tool were discussed. Mukul says that over 18 to 23 December they were planning the project (no further detail was given).
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
 
 ## Day 3 — 2026-12-20
 **Hours worked:** TODO(owner)
-**Shipped today:** TODO(owner): nothing was committed on this date.
+**Shipped today:** Nothing committed. Mukul says that over 18 to 23 December they were planning the project (no further detail was given).
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
 
 ## Day 4 — 2026-12-21
 **Hours worked:** TODO(owner)
-**Shipped today:** TODO(owner): nothing was committed on this date.
+**Shipped today:** Nothing committed. Mukul says that over 18 to 23 December they were planning the project (no further detail was given).
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
 
 ## Day 5 — 2026-12-22
 **Hours worked:** TODO(owner)
-**Shipped today:** TODO(owner): nothing was committed on this date.
+**Shipped today:** Nothing committed. Mukul says that over 18 to 23 December they were planning the project (no further detail was given).
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
 
 ## Day 6 — 2026-12-23
 **Hours worked:** TODO(owner)
-**Shipped today:** TODO(owner): nothing was committed on this date.
+**Shipped today:** Nothing committed. Mukul says that over 18 to 23 December they were planning the project (no further detail was given).
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
 
-If any of Days 1 to 6 was a day off, write `Hours worked: 0` and a one-line reason. If the real start of building was 24 December, say so here in plain words: a late start is allowed, a hidden one is not.
+Hours for Days 1 to 6 are still to be supplied by Mukul. If any of Days 1 to 6 was a day off, write `Hours worked: 0` and a one-line reason. If the real start of building was 24 December, say so here in plain words: a late start is allowed, a hidden one is not.
 
 ## Day 7 — 2026-12-24
 **Hours worked:** TODO(owner)
-**Shipped today:** The whole build, on `main`, as nine pull requests:
+**Shipped today:** The whole build, on `main`, as pull requests merged between 13:20 and 18:25 IST (numbers are GitHub's pull request numbers):
 - #1 scaffold: Next.js with strict TypeScript, Tailwind, Vitest, and CI (lint, type-check, test, build).
 - #3 pricing registry and the deterministic cost engine, with sourced prices (PRICING_SOURCES.md) and tests including a no-double-counting test and seeded property tests.
 - #2 drafts of GTM.md, UNIT_ECONOMICS.md, LANDING_COPY.md and METRICS.md.
 - #4 workload form (saved in the browser, several lines, presets) and the results page with the lever chart.
 - #5 per-IP rate limiter, the atomic $5/day LLM spend cap, and the database schema.
 - #7 lead capture after results, with a honeypot, size limits, and the report email through Resend.
-- #6 plain-English intake with schema validation and the manual-form fallback. It has only been tested against mocks; it has not been run against a live model yet.
+- #6 plain-English intake with schema validation and the manual-form fallback.
 - #8 model tiers rebuilt per task type from linked provider pages (MODEL_TIERS.md), and routing switched off for "must stay frontier" lines.
 - #9 public report pages at `/r/<id>`, with a dynamic Open Graph image and Twitter card tags, and no lead data on them.
-Then this docs PR: README.md, ARCHITECTURE.md, this log, a RETRO.md outline, and a test that fails if TESTS.md misses a test.
-**Learned:** TODO(owner): your own words. Material that really happened and you may draw on: a seeded property test caught a bug in how savings were attributed to levers; the first tier placements were mostly by price and had to be rebuilt per task from linked sources (PR #8).
-**Stuck on:** Not finished as of this entry: the deployed URL, screenshots, the demo video, a live run of the intake prompt, CUSTOMER_CONVERSATIONS.md (needs three real calls), the provider-side $5/day limit on the LLM key, and a Lighthouse run. TODO(owner): add anything else.
+- #10, #11 README, ARCHITECTURE, this log, a RETRO outline, a test that fails if TESTS.md misses a test, and the deployed URL (https://credex-ecru-phi.vercel.app).
+- #12 draft founder memo and launch post (drafts for Mukul to review).
+- #14, #16 fixes after the first deploy: a crash on the public report page, a real 404 for unknown reports, stacked model options on mobile, database access granted to the `service_role` in the migration, and database outages reported as 503.
+- #17, #21, #23, #24 fixes to get live intake working: log the cause of LLM failures, strip pasted quotes from the OpenRouter key and model values (a stray character in the stored key had caused 401 errors), raise the timeout to 25 seconds, and turn model reasoning off, which took calls from 17 to 25 seconds down to about 2 to 4 seconds.
+- #25, #27 PROMPTS.md now records the live intake runs and what went wrong, with before and after for the 0-token problem.
+- #26 fix: a line with requests but 0 tokens no longer reaches the form unnoticed (found in a live run, where the model returned 0 output tokens for one line).
+- #22 Lighthouse scores measured on the live URL, recorded in README.md.
+- #15 bonus: what-if sliders on the results page.
+- #18 bonus: usage CSV import for OpenAI and Anthropic.
+- #20 bonus: password-protected admin dashboard for leads, reports and LLM spend.
+**Learned:** TODO(owner): your own words. Material that really happened and you may draw on: a seeded property test caught a bug in how savings were attributed to levers; the first tier placements were mostly by price and had to be rebuilt per task from linked sources (PR #8); the first live intake calls failed on a bad key and then on a slow reasoning model, and a live run returned 0 output tokens for one line.
+**Stuck on:** Not finished as of this entry: the demo video, CUSTOMER_CONVERSATIONS.md and the client or workflow name per workload line (both in progress), the provider-side $5/day limit on the LLM key (not confirmed as set), and a Lighthouse re-run after the last deploy. TODO(owner): add anything else.
 **Tomorrow:** Deadline is tonight, 11:59 PM IST. TODO(owner): rewrite this line to say what actually happens after this entry.
 
 ## Assumptions
@@ -79,6 +88,7 @@ The brief allows no questions to Credex during the week, so these were decided w
 2. **Missing days are blank, not guessed.** Days 1 to 6 hold only facts known from the project record. Hours and what was learned are for the owner to supply.
 3. **Pricing is "current as of 24 December 2026".** Every price was read from the provider's official page on that date (PRICING_SOURCES.md). Gemini explicit-cache storage fees and long-context surcharges are not modelled.
 4. **Committed capacity** is a flat 20% off list on interactive traffic, only for lines over $1,000 a month, as the brief states.
-5. **LLM provider.** Intake goes through OpenRouter so one key and one spend limit cover whichever model is chosen. The model is not chosen yet (it should be picked after live tests).
+5. **LLM provider.** Intake goes through OpenRouter so one key and one spend limit cover whichever model is chosen. The model in use during the first live runs was a free OpenRouter model (`nvidia/nemotron-3.5-super-vl:free`, see PROMPTS.md); it can be changed with one env var.
 6. **Email.** Resend only delivers to the account owner until a domain is verified. Until then email sends are recorded as `failed` or `skipped` and the lead is still stored.
-7. **Reports are public by link only,** with no lead data in the table, so they can be shared without a login.
+7. **Bonus features** (what-if sliders, CSV import, admin dashboard) (PRs #15, #18, #20) were merged after the live intake fixes (PR #24), which was the last required feature to work against the real model.
+8. **Reports are public by link only,** with no lead data in the table, so they can be shared without a login.
