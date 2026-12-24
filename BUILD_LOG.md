@@ -82,9 +82,12 @@ If any of Days 1 to 6 was a day off, write `Hours worked: 0` and a one-line reas
 - #39 fix: the what-if scenario table stacks on phones; screenshots and Lighthouse scores refreshed.
 - #40 to #46 docs: DEVLOG, RETRO answers, the planning days and hours in this log, first person wording, and closing the open markers.
 - #47 redesign of the frontend (landing hero with a real sample report, restyled form, results, share and report pages, Open Graph image) using the colours and Hanken Grotesk type of Mukul's portfolio site, with CSS-only scroll animations that switch off for reduced motion. Engine, API routes, validation and limits were not changed. Mukul stopped the work to review the look and approved it before this merge.
+- #48 fix: the intake no longer says "you have used the AI helper a lot" when the limiter is merely unavailable (it now says the helper is unavailable, and still fails closed), and the intake limit went from 5 to 20 calls per IP per hour so a reviewer can try several examples; the $5/day cap is unchanged.
+- #49 fix: the sticky Calculate bar stays on one row on phones.
+- #50 README screenshots and Lighthouse scores refreshed for the redesign.
 - #29 optional client or workflow name per workload line, with results grouped by name (a change prompted by what an agency owner told Mukul in a customer conversation, per the coordinator).
 **Learned:** Keeping the LLM out of the maths paid off twice. First, seeded property tests caught a savings-attribution problem in the cost engine. Then, in production, live intake broke silently behind my fallback screen: a stray character in the API key, then a free model spending 17 to 25 seconds on hidden reasoning tokens, then a line returned with `avgOutputTokens: 0`. A prompt rule alone is never a guarantee; structured failure logging, strict Zod schemas and deterministic code backstops (`FALLBACK_TOKENS` and `model-match.ts`) are what made the app trustworthy.
-**Stuck on:** Not finished as of this entry: a Lighthouse re-run after the last deploy (the first run is in README.md), and Resend can only email Mukul's own address until a sending domain is verified.
+**Stuck on:** Not finished as of this entry: Resend can only email Mukul's own address until a sending domain is verified.
 **Tomorrow:** The deadline is tonight, 11:59 PM IST. With 48 more hours, the first fix would be to re-verify every price and model tier on the live provider pages (see PRICING_SOURCES.md for why).
 
 ## Assumptions
