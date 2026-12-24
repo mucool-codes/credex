@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { WorkloadForm } from "@/components/workload-form";
+import { IntakePanel } from "@/components/intake-panel";
 import { ResultsView } from "@/components/results-view";
 import { LeadForm } from "@/components/lead-form";
 import { calculateWorkload, type WorkloadResult } from "@/lib/engine";
@@ -52,6 +53,14 @@ export function Calculator() {
 
   return (
     <div className="space-y-12">
+      <IntakePanel
+        onExtracted={(l) => {
+          setLines(l);
+          setResult(null);
+          setErrors({});
+          setGeneral(undefined);
+        }}
+      />
       <WorkloadForm
         lines={lines}
         errors={errors}

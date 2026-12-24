@@ -28,5 +28,19 @@ Run everything with `npm test` (Vitest). Lint and type-check: `npm run lint`, `n
 ## Scaffold — `src/lib/utils.test.ts`
 Covers the `cn` class-name helper from the app setup.
 
-## Still to come (other pull requests)
-- LLM output validation tests (at least 2: valid output accepted; malformed, out-of-range or extra-field output rejected and triggers the manual fallback). These belong to the plain-English intake PR.
+## Plain-English intake — `src/lib/intake/intake.test.ts`
+All run against mocks; no live model is called. The prompt has not yet been run against a real model (see PROMPTS.md).
+
+| Group | Test | What it covers |
+|---|---|---|
+| LLM output validation | valid output accepted | JSON, also inside a code fence, parses into form lines |
+| LLM output validation | invalid output rejected | malformed JSON, extra fields, out-of-range numbers, unknown model ids, bad enums, empty lines |
+| LLM output validation | invalid output triggers fallback | returns `ok: false` with the manual-form message |
+| flow | editable lines with inferred marks | valid output becomes form lines that pass the engine schema; settles spend with provider cost |
+| flow | missing model | filled with a default and marked inferred |
+| flow | input bounds | empty, non-string and over-2000-character text rejected before the guard or LLM is touched |
+| flow | guard fails closed | rate limited, cap reached, guard error and missing key all fall back without calling the LLM |
+| flow | LLM failure | falls back and still settles the spend reservation |
+| OpenRouter client | off without key or model | returns null |
+| OpenRouter client | success and HTTP error | returns content and cost; non-OK status throws |
+

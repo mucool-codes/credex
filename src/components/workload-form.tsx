@@ -34,8 +34,13 @@ interface Props {
 }
 
 export function WorkloadForm({ lines, errors, generalError, onChange, onSubmit }: Props) {
+  // Editing a field confirms it, so its "Inferred" mark goes away.
   const update = (id: string, patch: Partial<FormLine>) =>
-    onChange(lines.map((l) => (l.id === id ? { ...l, ...patch } : l)));
+    onChange(
+      lines.map((l) =>
+        l.id === id ? { ...l, ...patch, inferred: l.inferred?.filter((f) => !(f in patch)) } : l,
+      ),
+    );
 
   return (
     <form
@@ -67,10 +72,15 @@ export function WorkloadForm({ lines, errors, generalError, onChange, onSubmit }
       {lines.map((line, i) => {
         const e = errors[line.id] ?? {};
         const f = (name: string) => `${line.id}-${name}`;
+        const mark = (name: string) =>
+          line.inferred?.includes(name) ? (
+            <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-900">Inferred: please check</span>
+          ) : null;
         const num = (name: keyof FormLine, label: string, hint?: string) => (
           <div>
             <label htmlFor={f(name)} className="mb-1 block text-sm font-medium">
               {label}
+              {mark(name)}
             </label>
             <input
               id={f(name)}
@@ -99,6 +109,7 @@ export function WorkloadForm({ lines, errors, generalError, onChange, onSubmit }
               <div className="lg:col-span-2">
                 <label htmlFor={f("model")} className="mb-1 block text-sm font-medium">
                   Provider and model
+                  {mark("modelId")}
                 </label>
                 <select
                   id={f("model")}
@@ -123,6 +134,7 @@ export function WorkloadForm({ lines, errors, generalError, onChange, onSubmit }
               <div>
                 <label htmlFor={f("task")} className="mb-1 block text-sm font-medium">
                   Task type
+                  {mark("taskType")}
                 </label>
                 <select
                   id={f("task")}
@@ -140,6 +152,7 @@ export function WorkloadForm({ lines, errors, generalError, onChange, onSubmit }
               <div>
                 <label htmlFor={f("quality")} className="mb-1 block text-sm font-medium">
                   Quality requirement
+                  {mark("quality")}
                 </label>
                 <select
                   id={f("quality")}
