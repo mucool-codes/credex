@@ -153,3 +153,18 @@ describe("key diagnostics", () => {
     expect((init[1].headers as Record<string, string>).Authorization).toBe("Bearer sk-or-v1-abc123");
   });
 });
+
+describe("body read diagnostics", () => {
+  it("tells a non-JSON body apart from a timeout, without logging content", async () => {
+    const html = vi.fn(async () => new Response("<html>gateway</html>", { headers: { "content-type": "text/html" } }));
+    const c1 = createOpenRouterCall({ OPENROUTER_API_KEY: "k", OPENROUTER_MODEL: "m" }, html as unknown as typeof fetch)!;
+    const e1 = (await c1("s", "u").catch((e: Error) => e)) as Error;
+    expect(e1.message).toContain("not JSON");
+    expect(e1.message).toContain("text/html");
+    expect(e1.message).not.toContain("gateway");
+    const slow = vi.fn(async () => ({ ok: true, headers: new Headers(), text: async () => { throw new DOMException("timed out", "TimeoutError"); } }) as unknown as Response);
+    const c2 = createOpenRouterCall({ OPENROUTER_API_KEY: "k", OPENROUTER_MODEL: "m" }, slow as unknown as typeof fetch)!;
+    const e2 = (await c2("s", "u").catch((e: Error) => e)) as Error;
+    expect(e2.message).toContain("timed out");
+  });
+});
