@@ -77,7 +77,7 @@ If any of Days 1 to 6 was a day off, write `Hours worked: 0` and a one-line reas
 - #18 bonus: usage CSV import for OpenAI and Anthropic.
 - #20 bonus: password-protected admin dashboard for leads, reports and LLM spend.
 - #32 CUSTOMER_CONVERSATIONS.md: four anonymous conversations as recorded by Mukul, plus GTM and UNIT_ECONOMICS adjusted for small early spenders.
-- #31 captioned demo video (a sequence of real screenshots from the live site with captions, not a screen recording), linked from README.md.
+- #31 captioned demo video (first version was a sequence of real screenshots with captions; re-recorded later on 24 Dec as a real screen recording of the redesigned site in PR #52), linked from README.md.
 - #35, #37 fix: the model in the form is chosen by code from the name the user wrote, not by the LLM, and older names such as GPT-4 map to the same provider and class (marked inferred); a live check is recorded in PROMPTS.md.
 - #39 fix: the what-if scenario table stacks on phones; screenshots and Lighthouse scores refreshed.
 - #40 to #46 docs: DEVLOG, RETRO answers, the planning days and hours in this log, first person wording, and closing the open markers.
