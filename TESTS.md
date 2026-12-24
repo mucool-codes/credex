@@ -57,6 +57,7 @@ All run against mocks. The prompt has not yet been run against a live model (see
 | OpenRouter diagnostics | surfaces the provider's status and message, and never the key | A 400 body ends up in the error text for server logs; the key does not. |
 | OpenRouter diagnostics | trims whitespace from env values so a pasted newline cannot break the header | A trailing newline in the key or model no longer makes fetch throw. |
 | key diagnostics | reports the shape of a rejected key without revealing it, and strips pasted quotes | A 401 logs key length, prefix check and odd characters, never the key; surrounding quotes are removed. |
+| body read diagnostics | tells a non-JSON body apart from a timeout, without logging content | A timeout during the body read is reported as a timeout; other bad bodies log content-type, length and first character only. |
 
 ## Live spot-check: `src/lib/spotcheck/spotcheck.test.ts`
 
@@ -71,7 +72,6 @@ All run against mocks; no test calls OpenRouter. The spot-check is a bonus featu
 | spot-check never calls a model that has no known slug | Unmapped models are never called or reserved. |
 | spot-check maps a 402 to no_credits, rejects an answer served by a different model, and never sends the key anywhere but the header | OpenRouter client behaviour: no credits, model mismatch, no fallbacks. |
 | spot-check reads slug overrides from the env value and ignores malformed ones | Slug mapping from `SPOTCHECK_SLUGS`. |
-
 ## Rate limits and the daily spend cap: `src/lib/limits/limits.test.ts`
 
 | Test title | What it covers |

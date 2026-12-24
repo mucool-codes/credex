@@ -18,14 +18,15 @@ Captured from a local production build of this commit (the shared report uses a 
 
 ## Lighthouse
 
-Lighthouse 13 default mobile run (simulated slow 4G, mid-range phone) against a **local production build** (`next build && next start`) on 2026-12-24. The shared report was measured with a stand-in database that returns one stored report. These are local numbers, not the deployed URL.
+Lighthouse 13 default mobile run (simulated slow 4G, mid-range phone), 2026-12-24.
 
 | Page | Performance | Accessibility | Best Practices |
 |---|---|---|---|
-| `/` (form and calculator) | 94 | 100 | 100 |
-| `/r/<id>` (shared report) | 98 | 100 | 100 |
+| Live URL `/` (https://credex-ecru-phi.vercel.app) | 98 | 100 | 100 |
+| Local production build `/` | 94 | 100 | 100 |
+| Local production build `/r/<id>` (stand-in database) | 98 | 100 | 100 |
 
-TODO(owner): run Lighthouse once on the live Vercel URL before submitting and replace or add to this table. Local runs have no CDN or network latency, so the live Performance score can differ.
+TODO(owner): re-run on the live URL after the last deploy, and once on a real shared report link, before submitting.
 
 ## What it does
 
