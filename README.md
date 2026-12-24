@@ -57,7 +57,7 @@ Checks (the same ones CI runs):
 ```bash
 npm run lint
 npm run typecheck
-npm test            # 78 tests, see TESTS.md
+npm test            # 82 tests in 14 files, see TESTS.md
 npm run build
 ```
 
