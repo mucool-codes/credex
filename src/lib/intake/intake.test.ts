@@ -139,6 +139,14 @@ describe("OpenRouter diagnostics", () => {
     expect((init[1].headers as Record<string, string>).Authorization).toBe("Bearer k");
     expect(JSON.parse(init[1].body as string).model).toBe("m");
   });
+
+  it("asks the provider to skip reasoning, because extraction does not need it and reasoning made free models miss the timeout", async () => {
+    const f = vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: "{}" } }] })));
+    const call = createOpenRouterCall({ OPENROUTER_API_KEY: "k", OPENROUTER_MODEL: "m" }, f as unknown as typeof fetch)!;
+    await call("s", "u");
+    const init = f.mock.calls[0] as unknown as [string, RequestInit];
+    expect(JSON.parse(init[1].body as string).reasoning).toEqual({ enabled: false });
+  });
 });
 
 describe("key diagnostics", () => {

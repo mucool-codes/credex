@@ -54,6 +54,9 @@ export function createOpenRouterCall(env: { OPENROUTER_API_KEY?: string; OPENROU
           temperature: 0,
           max_tokens: LLM_MAX_OUTPUT_TOKENS,
           response_format: { type: "json_object" },
+          // Extraction needs no chain of thought. On the free Nemotron model, leaving reasoning on took 17-25s per call
+          // (past the timeout); with it off the same prompt answers in 2-3s (measured, see PROMPTS.md).
+          reasoning: { enabled: false },
           usage: { include: true },
         }),
         signal: AbortSignal.timeout(LLM_TIMEOUT_MS),
