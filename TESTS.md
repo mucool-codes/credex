@@ -56,11 +56,7 @@ All run against mocks. The prompt has not yet been run against a live model (see
 | OpenRouter client | returns content and provider cost, and maps HTTP errors to a thrown error | Success and non-OK status. |
 | OpenRouter diagnostics | surfaces the provider's status and message, and never the key | A 400 body ends up in the error text for server logs; the key does not. |
 | OpenRouter diagnostics | trims whitespace from env values so a pasted newline cannot break the header | A trailing newline in the key or model no longer makes fetch throw. |
-<<<<<<< HEAD
-=======
 | OpenRouter diagnostics | asks the provider to skip reasoning, because extraction does not need it and reasoning made free models miss the timeout | The request body carries `reasoning: {enabled: false}`; measured 2-3s instead of 17-25s on the free Nemotron model. |
-
->>>>>>> origin/main
 | key diagnostics | reports the shape of a rejected key without revealing it, and strips pasted quotes | A 401 logs key length, prefix check and odd characters, never the key; surrounding quotes are removed. |
 | body read diagnostics | tells a non-JSON body apart from a timeout, without logging content | A timeout during the body read is reported as a timeout; other bad bodies log content-type, length and first character only. |
 
