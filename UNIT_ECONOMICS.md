@@ -3,7 +3,7 @@
 > Every figure marked (A) is an assumption to be replaced with measured data. The 20% committed-capacity discount comes from the assignment brief. No customers or conversion data exist yet.
 
 ## What a converted customer is worth
-- Typical converted customer: **$8,000/month at list price** (A), moved onto Meterline committed capacity. The four conversations in `CUSTOMER_CONVERSATIONS.md` all spend far less ($40 to $2,000 a month), so treat $8,000 as optimistic for early users; it describes the customer we want, not one we have met.
+- Typical converted customer: **$8,000/month at list price** (A), moved onto Meterline committed capacity. The four conversations in `CUSTOMER_CONVERSATIONS.md` all spend far less ($40 to $2,000 a month), so treat $8,000 as optimistic for early users; it describes the customer I want, not one I have met.
 - Customer pays list less 20%: **$6,400/month revenue**, i.e. **$76,800 ACV**.
 - Meterline's wholesale cost: 28% off list (A), so $5,760/month. Gross profit $640/month, **$7,680/year (10% gross margin on revenue)**.
 - Expected life 24 months (A): **LTV (gross profit) ≈ $15,360**.

@@ -21,10 +21,10 @@ Searches: "reduce OpenAI bill", "LLM cost calculator", "gpt vs claude cost per r
 - Newsletters to pitch: TLDR AI, Ben's Bites, Latent Space (submission rules unchecked; confirm before pitching).
 
 ## Why existing tools do not already cover this
-Checked in docs, 2026-12-24: LiteLLM's cost-tracking page covers spend per key, user, team and budgets, but does not recommend cheaper models or compute caching/batch savings ([docs](https://docs.litellm.ai/docs/proxy/cost_tracking)). Helicone's gateway needs you to re-point your base URL before it shows anything ([docs](https://docs.helicone.ai/)). OpenRouter's pricing page states provider pass-through pricing; its routing needs an account. Gaps we target:
+Checked in docs, 2026-12-24: LiteLLM's cost-tracking page covers spend per key, user, team and budgets, but does not recommend cheaper models or compute caching/batch savings ([docs](https://docs.litellm.ai/docs/proxy/cost_tracking)). Helicone's gateway needs you to re-point your base URL before it shows anything ([docs](https://docs.helicone.ai/)). OpenRouter's pricing page states provider pass-through pricing; its routing needs an account. Gaps I target:
 1. **Zero integration:** estimate savings before changing any code.
 2. **Lever maths:** caching, batch, routing and downgrade combined without double counting, order shown.
-3. **Honest "do nothing":** under $50/month we say so.
+3. **Honest "do nothing":** under $50/month the tool says so.
 
 ## First 100 users in 30 days, no paid budget
 "User" means a completed report. Targets:
@@ -45,4 +45,4 @@ Meterline runs a routing gateway, so once it has opted-in customers it can publi
 - 300 unique visitors, 100+ reports started, 60+ completed.
 - 15%+ of completed reports leave an email.
 - 5% of reports show $1,000+/month savings.
-- 1 call booked. Zero would tell us the offer or audience is wrong.
+- 1 call booked. Zero would tell me the offer or audience is wrong.

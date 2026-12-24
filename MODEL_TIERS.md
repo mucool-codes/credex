@@ -20,12 +20,12 @@ Tiers decide which model changes the engine may recommend. They are set **per ta
 | RAG / Q&A | mid | small | Faithfulness to retrieved context matters. |
 | Agentic / multi-step | mid | mid | Errors compound across steps. |
 
-The floors are our judgment, not sourced. Routing shares per task (`src/lib/engine/assumptions.ts`) are assumptions too.
+The floors are my judgment, not sourced. Routing shares per task (`src/lib/engine/assumptions.ts`) are assumptions too.
 
 ## Sourced placements
-"Inferred" in the last column marks where we read beyond the page's words. Pages marked as stored copies were read through a page reader that returns cached copies; re-open each link before submitting.
+"Inferred" in the last column marks where the reading goes beyond the page's words. Pages marked as stored copies were read through a page reader that returns cached copies; re-open each link before submitting.
 
-| Model | Tier | Tasks | Source | What the source says, and what we inferred |
+| Model | Tier | Tasks | Source | What the source says, and what was inferred |
 |---|---|---|---|---|
 | anthropic/fable-5.2 | flagship | all six | https://platform.claude.com/docs/en/about-claude/models/overview | Anthropic: "For demanding reasoning and long-horizon agentic work". Inferred: the family's top model is flagship for every task. |
 | anthropic/opus-5.6 | flagship | code_generation, agentic, rag_qa, summarisation | https://platform.claude.com/docs/en/about-claude/models/overview | Anthropic: "For long-running agentic coding and knowledge work". Inferred: knowledge work covers RAG Q&A and summarisation. Not placed for chat or classification. |
@@ -50,4 +50,4 @@ The floors are our judgment, not sourced. Routing shares per task (`src/lib/engi
 - Google's public models page (stored copy dated 2026-11-02) did not list Gemini 4 Carbon; the Carbon placement rests on its DeepMind model card.
 
 ## Provider coverage against the brief
-The brief asks for flagship, mid and small per provider. By evidence: Anthropic, OpenAI, Google and Mistral have all three for at least one task. Groq has only a mid model with a placement. DeepSeek and Together have none placed, so they appear in the form but are never suggested. We prefer this to inventing tiers.
+The brief asks for flagship, mid and small per provider. By evidence: Anthropic, OpenAI, Google and Mistral have all three for at least one task. Groq has only a mid model with a placement. DeepSeek and Together have none placed, so they appear in the form but are never suggested. I prefer this to inventing tiers.
