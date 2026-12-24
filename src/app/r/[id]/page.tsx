@@ -57,7 +57,7 @@ async function Report({ params }: Props) {
           </Link>
         </p>
         <ResultsView result={report.result} />
-        <LeadForm getReportId={async () => report.id} />
+        <LeadForm reportId={report.id} />
       </main>
     </>
   );
