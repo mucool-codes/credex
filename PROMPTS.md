@@ -8,7 +8,7 @@ What happened on the way to those runs: live calls first failed with a 401 becau
 
 ## Where it runs
 
-`POST /api/intake` (server only, `src/app/api/intake/route.ts`) calls OpenRouter's chat completions API with `temperature: 0`, `response_format: json_object`, `max_tokens: 1200` and a 25 second timeout, `reasoning: {enabled: false}`. The model is chosen by the `OPENROUTER_MODEL` env var; with no key or model set the endpoint answers with the manual-form fallback. Prompt text lives in `src/lib/intake/prompt.ts`; the model list inside it is generated from the pricing registry, so the prompt can never offer a model we cannot price.
+`POST /api/intake` (server only, `src/app/api/intake/route.ts`) calls OpenRouter's chat completions API with `temperature: 0`, `response_format: json_object`, `max_tokens: 1200` and a 25 second timeout, `reasoning: {enabled: false}`. The model is chosen by the `OPENROUTER_MODEL` env var; with no key or model set the endpoint answers with the manual-form fallback. Prompt text lives in `src/lib/intake/prompt.ts`; the model list inside it is generated from the pricing registry, so the prompt can never offer a model the registry cannot price.
 
 ## Order of checks before any model call
 
@@ -90,7 +90,7 @@ Defined in code with Zod (`src/lib/intake/schema.ts`), strict mode:
 | `repeatedPrefixPct`, `batchablePct` | finite number, 0 to 100 |
 | `inferred` | array of field names the model guessed; unknown names rejected |
 
-Extra keys, wrong types, out-of-range numbers, unknown model ids and empty line lists are all rejected, and rejection triggers the manual-form fallback. A single code fence around the JSON is tolerated; nothing else is repaired. One deliberate exception after validation: if a line has requests but 0 input or output tokens, `src/lib/intake/to-form.ts` replaces the 0 with a rough per-task default (our own assumption, not a benchmark) and marks the field inferred, because a 0 would make the line look free.
+Extra keys, wrong types, out-of-range numbers, unknown model ids and empty line lists are all rejected, and rejection triggers the manual-form fallback. A single code fence around the JSON is tolerated; nothing else is repaired. One deliberate exception after validation: if a line has requests but 0 input or output tokens, `src/lib/intake/to-form.ts` replaces the 0 with a rough per-task default (my own assumption, not a benchmark) and marks the field inferred, because a 0 would make the line look free.
 
 ## Why it is written this way
 
@@ -116,7 +116,7 @@ Measured by the deploy session on 24 December 2026 (three runs, model above, rea
 
 ## Varied inputs, run directly against the model (24 December 2026)
 
-Six more inputs were sent straight to OpenRouter with the exact system prompt generated from `main` after PR 26, same model and request body (reasoning off), 2.2 to 3.6 seconds each. These show raw model output; the code backstop was not applied and the live site's limit of 5 intake calls per IP per hour kept us from running them through the app. Run by the deploy session; not an evaluation.
+Six more inputs were sent straight to OpenRouter with the exact system prompt generated from `main` after PR 26, same model and request body (reasoning off), 2.2 to 3.6 seconds each. These show raw model output; the code backstop was not applied and the live site's limit of 5 intake calls per IP per hour kept the deploy session from running them through the app. Run by the deploy session; not an evaluation.
 
 | # | Input (short) | What came back |
 |---|---|---|
@@ -139,4 +139,4 @@ After the model was moved from the LLM's pick to code (`model-match.ts`), three 
 | "Our chatbot runs on GPT-5, about 20,000 chats a month, around 1,500 tokens in and 300 out." | `openai/gpt-6.3-astra`, 20,000 requests, 1,500 / 300 | yes |
 | "We tag short reviews with gpt-4o-mini, roughly 500k requests a month." | `openai/gpt-6-luna` (OpenAI small), 500,000 requests, 200 in / 30 out (tokens estimated, marked inferred) | yes |
 
-This is a smoke test of three inputs, not a measure of how often the mapping is right. The class given to an old name (for example "GPT-4" read as flagship) is our own judgement, which is why the form always shows it as inferred.
+This is a smoke test of three inputs, not a measure of how often the mapping is right. The class given to an old name (for example "GPT-4" read as flagship) is my own judgement, which is why the form always shows it as inferred.

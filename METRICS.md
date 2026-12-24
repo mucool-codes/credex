@@ -21,6 +21,6 @@ Event log, server side, with UTM source and no personal data in event payloads:
 This answers three questions on day one: which channel brings completed reports, where users drop out, and how often AI intake fails.
 
 ## The number that would change direction
-- **Less than 2% of the first 500 completed reports reach $1,000/month in savings.** The audience is too small-spend, so we pivot targeting towards higher-spend teams or stop treating this as a Meterline lead source.
-- Alternatively, **under 8% report-to-email rate**: the report is not trusted or the ask is wrong, so we fix trust (sources, explanations) before buying traffic.
-- If calls are booked but none close in 90 days, the savings figure is not convincing buyers, so we change the sales offer, not the traffic.
+- **Less than 2% of the first 500 completed reports reach $1,000/month in savings.** The audience is too small-spend, so I pivot targeting towards higher-spend teams or stop treating this as a Meterline lead source.
+- Alternatively, **under 8% report-to-email rate**: the report is not trusted or the ask is wrong, so I fix trust (sources, explanations) before buying traffic.
+- If calls are booked but none close in 90 days, the savings figure is not convincing buyers, so I change the sales offer, not the traffic.

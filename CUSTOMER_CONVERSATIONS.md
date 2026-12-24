@@ -1,6 +1,6 @@
 # Customer conversations
 
-Four conversations with people who pay for LLM APIs. The brief asks for three; all four are included. Mukul spoke to each of them in person on 24 December 2026, for roughly 20 minutes each (their estimate). All four asked to stay anonymous because they are under NDAs at their companies, so they are labelled by role only, with no names or initials. Quotes are in the words Mukul recorded. The "Our reading" paragraphs are the project's own analysis, not something the person said.
+Four conversations with people who pay for LLM APIs. The brief asks for three; all four are included. Mukul spoke to each of them in person on 24 December 2026, for roughly 20 minutes each (their estimate). All four asked to stay anonymous because they are under NDAs at their companies, so they are labelled by role only, with no names or initials. Quotes are in the words Mukul recorded. The "My reading" paragraphs are my own analysis (drafted with Claude, my AI coding tool), not something the person said.
 
 ## 1. Founder, AI startup
 
@@ -15,7 +15,7 @@ They chose GPT-4 for output quality and have not experimented much with cheaper 
 
 **Most surprising thing:** they were already working on prompts but had never systematically compared model costs and performance.
 
-**What it changed in the product:** nothing new was built. Their points match features that already existed: ranked cheaper options per line, and a trade-off sentence on each option, which is where the quality worry is addressed. Our reading: the quality worry is the real blocker, so the results page should keep saying plainly that a switch needs testing on their own prompts before it is trusted.
+**What it changed in the product:** nothing new was built. Their points match features that already existed: ranked cheaper options per line, and a trade-off sentence on each option, which is where the quality worry is addressed. My reading: the quality worry is the real blocker, so the results page should keep saying plainly that a switch needs testing on their own prompts before it is trusted.
 
 ## 2. Freelance AI developer
 
@@ -30,7 +30,7 @@ They choose models by performance and documentation, use smaller models for simp
 
 **Most surprising thing:** despite caring about API costs, they were not interested in paying for another subscription.
 
-**What it changed in the product:** nothing new was built. It supports choices already made: the tool is free with no login, and a result under $50 a month gets an honest "not much to save" message instead of an invented number. Our reading: at $40–$80 a month the saving is small in dollars, so this user is a source of word of mouth, not revenue.
+**What it changed in the product:** nothing new was built. It supports choices already made: the tool is free with no login, and a result under $50 a month gets an honest "not much to save" message instead of an invented number. My reading: at $40–$80 a month the saving is small in dollars, so this user is a source of word of mouth, not revenue.
 
 ## 3. Owner, AI agency
 
@@ -60,8 +60,8 @@ They chose their models for speed, reliability and output quality. They have tri
 
 **Most surprising thing:** they preferred automatic cost optimisation over another analytics dashboard.
 
-**What it changed in the product:** nothing new was built. The routing lever, which assumes a stated share of simple requests can go to a cheaper model, already existed, and quality floors per task type already stop it going below a sourced tier. Our reading: the ask is for automation, which this free report does not do; it only tells them what routing could save. That gap is a reason a paid service like Meterline's is the natural next step.
+**What it changed in the product:** nothing new was built. The routing lever, which assumes a stated share of simple requests can go to a cheaper model, already existed, and quality floors per task type already stop it going below a sourced tier. My reading: the ask is for automation, which this free report does not do; it only tells them what routing could save. That gap is a reason a paid service like Meterline's is the natural next step.
 
-## What these four tell us about the market
+## What these four tell me about the market
 
-Their monthly spend ranges from about $40 to $2,000. That is far below the $8,000 a month typical customer assumed in `UNIT_ECONOMICS.md`, and below the $2,000+ band in `GTM.md`. Four people reached personally is not a sample of the market, so we treat this as a warning about the assumption, not proof against it. See those two files for the changes made.
+Their monthly spend ranges from about $40 to $2,000. That is far below the $8,000 a month typical customer assumed in `UNIT_ECONOMICS.md`, and below the $2,000+ band in `GTM.md`. Four people reached personally is not a sample of the market, so I treat this as a warning about the assumption, not proof against it. See those two files for the changes made.

@@ -33,7 +33,7 @@ Every price in `src/lib/pricing/registry.ts` (pricing version `2026-12-24.1`). A
 - Mistral 5 Nano: input $0.105 / output $0.30 per 1M tokens — https://docs.mistral.ai/inference/pricing — checked 2026-12-24
 - Cached input: Large 4 $0.07, 5 Flash $0.025, 5 Nano $0.0125 per 1M tokens — https://docs.mistral.ai/inference/pricing — checked 2026-12-24
 - Batch: 50% discount versus standard pricing — https://docs.mistral.ai/capabilities/batch/ — checked 2026-12-24
-- Conflict noted: https://docs.mistral.ai/models/pricing showed older models (Large 3 at $0.50 / $1.50) with no retrieval date. We used the newer page, which was retrieved 2026-12-23.
+- Conflict noted: https://docs.mistral.ai/models/pricing showed older models (Large 3 at $0.50 / $1.50) with no retrieval date. The newer page was used; it was retrieved 2026-12-23.
 
 ## DeepSeek
 - DeepSeek V4 Pro (peak rate): input cache miss $1.32 / output $3.96 per 1M tokens — https://api-docs.deepseek.com/quick_start/pricing — checked 2026-12-24
@@ -54,7 +54,7 @@ Every price in `src/lib/pricing/registry.ts` (pricing version `2026-12-24.1`). A
 - GLM-5.3: input $1.26 / output $3.96 per 1M tokens, cached input $0.234 — https://www.together.ai/pricing — checked 2026-12-24
 - Qwen3.5 9B: input $0.17 / output $0.25 per 1M tokens, no cached price listed — https://www.together.ai/pricing — checked 2026-12-24
 - Batch: the page's batch label is ambiguous and gives no percentage, so none is applied.
-- The page does not say which models are open-weight; that is our assumption from the model families.
+- The page does not say which models are open-weight; that is my assumption from the model families.
 
 ## Known gaps (TODO(owner) to re-check before submitting)
 - Only text prices were read. If a provider changes a price before submission, update the registry, bump `PRICING_VERSION`, and edit this file in the same commit.
