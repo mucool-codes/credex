@@ -5,6 +5,7 @@ import { WorkloadForm } from "@/components/workload-form";
 import { IntakePanel } from "@/components/intake-panel";
 import { ResultsView } from "@/components/results-view";
 import { LeadForm } from "@/components/lead-form";
+import { WhatIf } from "@/components/what-if";
 import { ShareBar } from "@/components/share-bar";
 import { calculateWorkload, type WorkloadLine, type WorkloadResult } from "@/lib/engine";
 import { blankLine, loadSaved, parseFormLines, STORAGE_KEY, type FormLine, type LineErrors } from "@/lib/form/form-lines";
@@ -100,6 +101,7 @@ export function Calculator() {
         {result && (
           <div className="space-y-10">
             <ResultsView result={result} />
+            <WhatIf lines={calculated} />
             <ShareBar getReportId={getReportId} />
             <LeadForm getReportId={getReportId} />
           </div>
