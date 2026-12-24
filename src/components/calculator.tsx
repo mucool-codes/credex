@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { WorkloadForm } from "@/components/workload-form";
 import { ResultsView } from "@/components/results-view";
+import { LeadForm } from "@/components/lead-form";
 import { calculateWorkload, type WorkloadResult } from "@/lib/engine";
 import { blankLine, loadSaved, parseFormLines, STORAGE_KEY, type FormLine, type LineErrors } from "@/lib/form/form-lines";
 
@@ -62,7 +63,12 @@ export function Calculator() {
         onSubmit={submit}
       />
       <div ref={resultsRef} tabIndex={-1} className="scroll-mt-6 outline-none">
-        {result && <ResultsView result={result} />}
+        {result && (
+          <div className="space-y-10">
+            <ResultsView result={result} />
+            <LeadForm />
+          </div>
+        )}
       </div>
     </div>
   );
