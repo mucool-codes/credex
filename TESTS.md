@@ -60,6 +60,8 @@ All run against mocks. The prompt has not yet been run against a live model (see
 
 | key diagnostics | reports the shape of a rejected key without revealing it, and strips pasted quotes | A 401 logs key length, prefix check and odd characters, never the key; surrounding quotes are removed. |
 | body read diagnostics | tells a non-JSON body apart from a timeout, without logging content | A timeout during the body read is reported as a timeout; other bad bodies log content-type, length and first character only. |
+| zero-token estimates | replaces a 0 token estimate on a line with requests by a visible, inferred default | The real live case: 0 output tokens for a long-document summarisation line gets a task-type default and is marked inferred. |
+| zero-token estimates | marks the field inferred even when the model forgot to, and leaves a no-usage line alone | Backstop does not depend on the model's honesty; a line with 0 requests is not touched. |
 ## Rate limits and the daily spend cap: `src/lib/limits/limits.test.ts`
 
 | Test title | What it covers |
