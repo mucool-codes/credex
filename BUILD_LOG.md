@@ -55,8 +55,8 @@ This log is written to be true. Where a field says "Not recorded at the time.", 
 If any of Days 1 to 6 was a day off, write `Hours worked: 0` and a one-line reason. If the real start of building was 24 December, say so here in plain words: a late start is allowed, a hidden one is not.
 
 ## Day 7 — 2026-12-24
-**Hours worked:** 10 (10:00 to 20:00, Mukul's figure; written before 20:00, so this is the planned end and is to be confirmed in the last docs update)
-**Shipped today:** The whole build, on `main`, as pull requests merged between 13:20 and 18:25 IST (numbers are GitHub's pull request numbers):
+**Hours worked:** 10 (10:00 to 20:00, Mukul's figure)
+**Shipped today:** The whole build, on `main`, as pull requests merged between 13:20 and 20:18 IST (numbers are GitHub's pull request numbers):
 - #1 scaffold: Next.js with strict TypeScript, Tailwind, Vitest, and CI (lint, type-check, test, build).
 - #3 pricing registry and the deterministic cost engine, with sourced prices (PRICING_SOURCES.md) and tests including a no-double-counting test and seeded property tests.
 - #2 drafts of GTM.md, UNIT_ECONOMICS.md, LANDING_COPY.md and METRICS.md.
@@ -78,7 +78,11 @@ If any of Days 1 to 6 was a day off, write `Hours worked: 0` and a one-line reas
 - #20 bonus: password-protected admin dashboard for leads, reports and LLM spend.
 - #32 CUSTOMER_CONVERSATIONS.md: four anonymous conversations as recorded by Mukul, plus GTM and UNIT_ECONOMICS adjusted for small early spenders.
 - #31 captioned demo video (a sequence of real screenshots from the live site with captions, not a screen recording), linked from README.md.
-- #29 optional client or workflow name per workload line, with results grouped by name (a change prompted by what an agency owner told Mukul in a customer conversation, per the coordinator; the conversation notes are not yet in the repo).
+- #35, #37 fix: the model in the form is chosen by code from the name the user wrote, not by the LLM, and older names such as GPT-4 map to the same provider and class (marked inferred); a live check is recorded in PROMPTS.md.
+- #39 fix: the what-if scenario table stacks on phones; screenshots and Lighthouse scores refreshed.
+- #40 to #46 docs: DEVLOG, RETRO answers, the planning days and hours in this log, first person wording, and closing the open markers.
+- #47 redesign of the frontend (landing hero with a real sample report, restyled form, results, share and report pages, Open Graph image) using the colours and Hanken Grotesk type of Mukul's portfolio site, with CSS-only scroll animations that switch off for reduced motion. Engine, API routes, validation and limits were not changed. Mukul stopped the work to review the look and approved it before this merge.
+- #29 optional client or workflow name per workload line, with results grouped by name (a change prompted by what an agency owner told Mukul in a customer conversation, per the coordinator).
 **Learned:** Keeping the LLM out of the maths paid off twice. First, seeded property tests caught a savings-attribution problem in the cost engine. Then, in production, live intake broke silently behind my fallback screen: a stray character in the API key, then a free model spending 17 to 25 seconds on hidden reasoning tokens, then a line returned with `avgOutputTokens: 0`. A prompt rule alone is never a guarantee; structured failure logging, strict Zod schemas and deterministic code backstops (`FALLBACK_TOKENS` and `model-match.ts`) are what made the app trustworthy.
 **Stuck on:** Not finished as of this entry: a Lighthouse re-run after the last deploy (the first run is in README.md), and Resend can only email Mukul's own address until a sending domain is verified.
 **Tomorrow:** The deadline is tonight, 11:59 PM IST. With 48 more hours, the first fix would be to re-verify every price and model tier on the live provider pages (see PRICING_SOURCES.md for why).
