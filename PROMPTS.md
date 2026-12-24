@@ -2,11 +2,11 @@
 
 This file covers the one place an LLM is used: turning a plain-English description of usage into form lines (feature 2). All cost calculation and recommendations are deterministic code and never call a model.
 
-**Status, stated honestly:** as of 24 December 2026 this prompt has **not been run against a live model**. No OpenRouter key existed when it was written, so the code was tested only against mocked replies (see `src/lib/intake/intake.test.ts`). The "What did not work" section below is therefore empty on purpose and will be filled in from real runs. TODO(owner): after the first live runs, record the model used, real outputs, and at least one input that broke the prompt (RETRO.md question 3 needs this).
+**Status, stated honestly:** as of 24 December 2026 this prompt has **not yet produced a usable live answer**. The first live call (model `nvidia/nemotron-3.5-super-vl:free`, a free model) took about 17 seconds and hit the then 15 second timeout while the reply body was still being read, so nothing was ever validated. The timeout is now 25 seconds. Before that, live calls failed with a 401 because the stored API key had a stray extra character at the start (a paste problem, not a code bug). No OpenRouter key existed when it was written, so the code was tested only against mocked replies (see `src/lib/intake/intake.test.ts`). The "What did not work" section below is therefore empty on purpose and will be filled in from real runs. TODO(owner): after the first live runs, record the model used, real outputs, and at least one input that broke the prompt (RETRO.md question 3 needs this).
 
 ## Where it runs
 
-`POST /api/intake` (server only, `src/app/api/intake/route.ts`) calls OpenRouter's chat completions API with `temperature: 0`, `response_format: json_object`, `max_tokens: 1200` and a 15 second timeout. The model is chosen by the `OPENROUTER_MODEL` env var; with no key or model set the endpoint answers with the manual-form fallback. Prompt text lives in `src/lib/intake/prompt.ts`; the model list inside it is generated from the pricing registry, so the prompt can never offer a model we cannot price.
+`POST /api/intake` (server only, `src/app/api/intake/route.ts`) calls OpenRouter's chat completions API with `temperature: 0`, `response_format: json_object`, `max_tokens: 1200` and a 25 second timeout. The model is chosen by the `OPENROUTER_MODEL` env var; with no key or model set the endpoint answers with the manual-form fallback. Prompt text lives in `src/lib/intake/prompt.ts`; the model list inside it is generated from the pricing registry, so the prompt can never offer a model we cannot price.
 
 ## Order of checks before any model call
 
