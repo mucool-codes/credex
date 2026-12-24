@@ -207,12 +207,12 @@ export function WorkloadForm({ lines, errors, generalError, onChange, onSubmit }
           {generalError}
         </p>
       )}
-      <div className="card sticky bottom-3 z-30 flex flex-wrap items-center gap-3 !rounded-full p-2 pl-3">
-        <Button type="button" variant="outline" disabled={lines.length >= 50} onClick={() => onChange([...lines, blankLine()])}>
+      <div className="card sticky bottom-3 z-30 flex items-center gap-2 !rounded-3xl p-2 sm:gap-3 sm:!rounded-full sm:pl-3">
+        <Button type="button" variant="outline" className="shrink-0" disabled={lines.length >= 50} onClick={() => onChange([...lines, blankLine()])}>
           <Plus className="size-4" aria-hidden="true" /> Add line
         </Button>
         <p className="hidden flex-1 text-xs text-muted-foreground md:block">Your inputs are saved in this browser only.</p>
-        <Button type="submit" size="lg" className="ml-auto">
+        <Button type="submit" size="lg" className="flex-1 md:ml-auto md:flex-none">
           Calculate my savings
         </Button>
       </div>

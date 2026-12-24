@@ -6,7 +6,7 @@ import { buildSystemPrompt, buildUserPrompt } from "./prompt";
 import { intakeOutputSchema, type IntakeOutput } from "./schema";
 import { intakeToFormLines } from "./to-form";
 
-export type IntakeFailure = "empty" | "too_long" | "rate_limited" | "cap_reached" | "not_configured" | "llm_error" | "invalid_output";
+export type IntakeFailure = "empty" | "too_long" | "rate_limited" | "limiter_unavailable" | "cap_reached" | "not_configured" | "llm_error" | "invalid_output";
 
 export type IntakeResult = { ok: true; lines: FormLine[] } | { ok: false; reason: IntakeFailure; message: string; retryAfterSec?: number };
 
@@ -16,6 +16,7 @@ const MESSAGES: Record<IntakeFailure, string> = {
   empty: "Describe your usage in a sentence or two first.",
   too_long: `That is too long. Keep it under ${MAX_INTAKE_CHARS} characters, or fill in the form by hand.`,
   rate_limited: `You have used the AI helper a lot in a short time. ${MANUAL}`,
+  limiter_unavailable: `The AI helper is unavailable right now. ${MANUAL}`,
   cap_reached: `The AI helper has reached its daily limit. ${MANUAL}`,
   not_configured: `The AI helper is switched off right now. ${MANUAL}`,
   llm_error: `The AI helper did not answer in time. ${MANUAL}`,
@@ -55,7 +56,10 @@ export async function runIntake(text: unknown, ip: string, deps: IntakeDeps): Pr
 
   try {
     const rl = await deps.guard.checkRateLimit("intake", ip);
-    if (!rl.allowed) return fail("rate_limited", rl.retryAfterSec);
+    if (!rl.allowed) {
+      // Fail closed either way, but tell the visitor the truth: an outage is not their fault.
+      return rl.reason === "unavailable" ? fail("limiter_unavailable") : fail("rate_limited", rl.retryAfterSec);
+    }
     if (!deps.llm) return fail("not_configured");
     const spend = await deps.guard.reserveLlmSpend(ESTIMATED_CALL_USD);
     if (!spend.allowed || !spend.reservationId) return fail("cap_reached");

@@ -96,6 +96,18 @@ describe("intake flow", () => {
     expect(llm).not.toHaveBeenCalled();
   });
 
+  it("says the helper is unavailable, not that the visitor used it too much, when the limiter has no store", async () => {
+    const llm = vi.fn(async () => ({ content: validReply }));
+    const guard = { ...allowAll(), checkRateLimit: async () => ({ allowed: false, retryAfterSec: 60, reason: "unavailable" as const }) };
+    const r = await runIntake("x", "ip", { guard, llm });
+    expect(r).toMatchObject({ ok: false, reason: "limiter_unavailable" });
+    if (!r.ok) {
+      expect(r.message).toMatch(/unavailable right now/);
+      expect(r.message).not.toMatch(/used the AI helper a lot/);
+    }
+    expect(llm).not.toHaveBeenCalled(); // still fails closed
+  });
+
   it("falls back and still settles the reservation when the LLM call fails", async () => {
     const guard = allowAll();
     const llm: LlmCall = async () => {

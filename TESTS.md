@@ -60,6 +60,7 @@ All run against mocks. The prompt has not yet been run against a live model (see
 | intake flow | marks a missing model as inferred and fills a default | A missing model gets a default and an inferred mark. |
 | intake flow | rejects empty and over-long input before touching the guard or the LLM | Server-side 2000-character bound. |
 | intake flow | falls back, without calling the LLM, when rate limited, capped, unconfigured, or the guard errors | Fail-closed behaviour. |
+| intake flow | says the helper is unavailable, not that the visitor used it too much, when the limiter has no store | A limiter outage shows "unavailable right now" and still fails closed: the LLM is not called. |
 | intake flow | falls back and still settles the reservation when the LLM call fails | The spend reservation is always settled. |
 | OpenRouter client | is off without a key or model | Returns null, so intake falls back. |
 | OpenRouter client | returns content and provider cost, and maps HTTP errors to a thrown error | Success and non-OK status. |

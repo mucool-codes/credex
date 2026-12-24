@@ -8,7 +8,7 @@ Tokenwise is a free web tool that takes a description of how a team uses LLM API
 
 ## Screenshots
 
-Captured from a local production build (the shared report uses a stand-in database), at 1280 px and 390 px wide.
+Captured from the live site on 2026-12-24, after the frontend redesign, at 1280 px and 390 px wide. The shared report is a real report made from the example "Customer support chatbot" workload.
 
 | | Desktop | Mobile |
 |---|---|---|
@@ -18,14 +18,14 @@ Captured from a local production build (the shared report uses a stand-in databa
 
 ## Lighthouse
 
-Lighthouse 13, default mobile run (simulated slow 4G, mid-range phone), 2026-12-24, after the sliders, CSV import, name field and admin dashboard shipped.
+Lighthouse 13, default mobile run (simulated slow 4G, mid-range phone), 2026-12-24, after the frontend redesign (new palette, Hanken Grotesk, CSS scroll animations) and the earlier sliders, CSV import, name field and admin dashboard.
 
 | Page | Performance | Accessibility | Best Practices |
 |---|---|---|---|
-| Live URL `/` (https://credex-ecru-phi.vercel.app) | 96 | 100 | 100 |
-| Local production build `/r/<id>` (shared report, stand-in database) | 96 | 100 | 100 |
+| Live URL `/` (https://credex-ecru-phi.vercel.app), two runs | 94 and 95 | 100 | 100 |
+| Live shared report `/r/<id>` (made from the example workload) | 99 | 100 | 100 |
 
-The results view appears after you press Calculate, so Lighthouse cannot load it directly; I checked it by hand at 390 px (no horizontal overflow, tables stack into readable blocks). The shared report was measured locally because reports are created from the live form and I did not want to add test rows to the production database.
+The results view appears after you press Calculate, so Lighthouse cannot load it directly; I checked it by hand at 390 px (no horizontal overflow, tables stack into readable blocks). The shared report row is a live report I created from the example workload while testing the redesigned flow; it holds workload numbers only.
 
 ## What it does
 
