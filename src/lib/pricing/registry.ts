@@ -15,6 +15,7 @@ export const PROVIDERS: ProviderInfo[] = [
   { id: "google", name: "Google (Gemini)", pricingUrl: "https://aistudio.google.com/docs/pricing", checkedOn: CHECKED },
   { id: "mistral", name: "Mistral", pricingUrl: "https://docs.mistral.ai/inference/pricing", checkedOn: CHECKED },
   { id: "deepseek", name: "DeepSeek", pricingUrl: "https://api-docs.deepseek.com/quick_start/pricing", checkedOn: CHECKED },
+  { id: "together", name: "Together AI (hosted open-weight)", pricingUrl: "https://www.together.ai/pricing", checkedOn: CHECKED },
   { id: "groq", name: "Groq (hosted open-weight)", pricingUrl: "https://console.groq.com/docs/models", checkedOn: CHECKED },
 ];
 
@@ -36,18 +37,23 @@ export const MODELS: ModelPrice[] = [
   { id: "google/gemini-3.8-flash", provider: "google", name: "Gemini 3.8 Flash", tier: "mid", inputPer1M: 0.75, outputPer1M: 3.75, cacheReadPer1M: 0.075, cacheWritePer1M: null, batchDiscount: 0.5, notes: "Price doubles on 1 Jan 2027 (to $1.50 / $7.50) per Google's pricing page." },
   { id: "google/gemini-3.5-flash-lite", provider: "google", name: "Gemini 3.5 Flash-Lite", tier: "small", inputPer1M: 0.3, outputPer1M: 2.5, cacheReadPer1M: 0.03, cacheWritePer1M: null, batchDiscount: 0.5 },
 
-  // ---- Mistral. No verified batch discount. ----
-  { id: "mistral/large-4", provider: "mistral", name: "Mistral Large 4", tier: "flagship", inputPer1M: 0.7, outputPer1M: 2.1, cacheReadPer1M: 0.07, cacheWritePer1M: null, batchDiscount: null },
-  { id: "mistral/5-flash", provider: "mistral", name: "Mistral 5 Flash", tier: "mid", inputPer1M: 0.21, outputPer1M: 0.6, cacheReadPer1M: 0.025, cacheWritePer1M: null, batchDiscount: null },
-  { id: "mistral/5-nano", provider: "mistral", name: "Mistral 5 Nano", tier: "small", inputPer1M: 0.105, outputPer1M: 0.3, cacheReadPer1M: 0.0125, cacheWritePer1M: null, batchDiscount: null },
+  // ---- Mistral. Batch 50% off per docs.mistral.ai/capabilities/batch (page gives the discount, not per-model rates). ----
+  { id: "mistral/large-4", provider: "mistral", name: "Mistral Large 4", tier: "flagship", inputPer1M: 0.7, outputPer1M: 2.1, cacheReadPer1M: 0.07, cacheWritePer1M: null, batchDiscount: 0.5 },
+  { id: "mistral/5-flash", provider: "mistral", name: "Mistral 5 Flash", tier: "mid", inputPer1M: 0.21, outputPer1M: 0.6, cacheReadPer1M: 0.025, cacheWritePer1M: null, batchDiscount: 0.5 },
+  { id: "mistral/5-nano", provider: "mistral", name: "Mistral 5 Nano", tier: "small", inputPer1M: 0.105, outputPer1M: 0.3, cacheReadPer1M: 0.0125, cacheWritePer1M: null, batchDiscount: 0.5 },
 
   // ---- DeepSeek. Peak-hour rates used (off-peak is exactly half). No verified batch API. ----
   { id: "deepseek/v4-pro", provider: "deepseek", name: "DeepSeek V4 Pro", tier: "flagship", inputPer1M: 1.32, outputPer1M: 3.96, cacheReadPer1M: 0.044, cacheWritePer1M: null, batchDiscount: null, notes: "Peak rate. Off-peak (outside 01-04 and 06-10 UTC, Mon-Fri) is half." },
   { id: "deepseek/v4.1-flash", provider: "deepseek", name: "DeepSeek V4.1 Flash", tier: "small", inputPer1M: 0.3, outputPer1M: 1.2, cacheReadPer1M: 0.006, cacheWritePer1M: null, batchDiscount: null, notes: "Peak rate. Off-peak is half." },
 
-  // ---- Hosted open-weight on Groq. Cache and batch discounts not verified, so none applied. ----
-  { id: "groq/gpt-oss-120b", provider: "groq", name: "GPT-OSS 120B (Groq)", tier: "mid", inputPer1M: 0.33, outputPer1M: 0.71, cacheReadPer1M: null, cacheWritePer1M: null, batchDiscount: null },
-  { id: "groq/gpt-oss-20b", provider: "groq", name: "GPT-OSS 20B (Groq)", tier: "small", inputPer1M: 0.17, outputPer1M: 0.36, cacheReadPer1M: null, cacheWritePer1M: null, batchDiscount: null },
+  // ---- Hosted open-weight on Groq. Batch 50% off (console.groq.com/docs/batch). No cache price verified. ----
+  { id: "groq/gpt-oss-120b", provider: "groq", name: "GPT-OSS 120B (Groq)", tier: "mid", inputPer1M: 0.33, outputPer1M: 0.71, cacheReadPer1M: null, cacheWritePer1M: null, batchDiscount: 0.5 },
+  { id: "groq/gpt-oss-20b", provider: "groq", name: "GPT-OSS 20B (Groq)", tier: "small", inputPer1M: 0.17, outputPer1M: 0.36, cacheReadPer1M: null, cacheWritePer1M: null, batchDiscount: 0.5 },
+
+  // ---- Together AI, hosted open-weight. Page does not state which are open-weight or give a batch discount; batch left out. ----
+  { id: "together/kimi-k3", provider: "together", name: "Kimi K3 (Together)", tier: "flagship", inputPer1M: 3, outputPer1M: 15, cacheReadPer1M: 0.3, cacheWritePer1M: null, batchDiscount: null },
+  { id: "together/glm-5.3", provider: "together", name: "GLM-5.3 (Together)", tier: "mid", inputPer1M: 1.26, outputPer1M: 3.96, cacheReadPer1M: 0.234, cacheWritePer1M: null, batchDiscount: null },
+  { id: "together/qwen3.5-9b", provider: "together", name: "Qwen3.5 9B (Together)", tier: "small", inputPer1M: 0.17, outputPer1M: 0.25, cacheReadPer1M: null, cacheWritePer1M: null, batchDiscount: null },
 ];
 
 export const REGISTRY: PricingRegistry = {
