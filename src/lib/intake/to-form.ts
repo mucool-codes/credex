@@ -6,6 +6,20 @@ import type { IntakeOutput } from "./schema";
 const DEFAULT_MODEL_ID = (MODELS.find((m) => m.tier === "mid") ?? MODELS[0]).id;
 
 /**
+ * Fallback token estimates by task type, used only when the model returns 0 tokens for a line that has
+ * requests. These are our own rough assumptions, not benchmarks. A zero would make that line cost nothing
+ * and silently understate the bill, so we replace it with a visible estimate and mark the field inferred.
+ */
+export const FALLBACK_TOKENS: Record<IntakeOutput["lines"][number]["taskType"], { input: number; output: number }> = {
+  chat: { input: 1000, output: 300 },
+  classification_extraction: { input: 300, output: 20 },
+  summarisation: { input: 3000, output: 400 },
+  code_generation: { input: 1500, output: 600 },
+  rag_qa: { input: 2500, output: 250 },
+  agentic: { input: 3000, output: 800 },
+};
+
+/**
  * Turn validated intake output into editable form lines. Nothing is calculated here:
  * the user reviews and edits the lines, and costs are only computed when they press the button.
  * A missing model is filled with a default and always marked inferred.
@@ -14,12 +28,24 @@ export function intakeToFormLines(out: IntakeOutput): FormLine[] {
   return out.lines.map((l) => {
     const inferred = new Set<string>(l.inferred);
     if (l.modelId === null) inferred.add("modelId");
+    let inTok = l.avgInputTokens;
+    let outTok = l.avgOutputTokens;
+    if (l.requestsPerMonth > 0) {
+      if (inTok === 0) {
+        inTok = FALLBACK_TOKENS[l.taskType].input;
+        inferred.add("avgInputTokens");
+      }
+      if (outTok === 0) {
+        outTok = FALLBACK_TOKENS[l.taskType].output;
+        inferred.add("avgOutputTokens");
+      }
+    }
     return {
       id: newLineId(),
       modelId: l.modelId ?? DEFAULT_MODEL_ID,
       requestsPerMonth: String(l.requestsPerMonth),
-      avgInputTokens: String(l.avgInputTokens),
-      avgOutputTokens: String(l.avgOutputTokens),
+      avgInputTokens: String(inTok),
+      avgOutputTokens: String(outTok),
       taskType: l.taskType,
       quality: l.quality,
       repeatedPrefixPct: String(l.repeatedPrefixPct),

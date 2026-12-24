@@ -59,6 +59,8 @@ All run against mocks. The prompt has not yet been run against a live model (see
 | OpenRouter diagnostics | asks the provider to skip reasoning, because extraction does not need it and reasoning made free models miss the timeout | The request body carries `reasoning: {enabled: false}`; measured 2-3s instead of 17-25s on the free Nemotron model. |
 | key diagnostics | reports the shape of a rejected key without revealing it, and strips pasted quotes | A 401 logs key length, prefix check and odd characters, never the key; surrounding quotes are removed. |
 | body read diagnostics | tells a non-JSON body apart from a timeout, without logging content | A timeout during the body read is reported as a timeout; other bad bodies log content-type, length and first character only. |
+| zero-token estimates | replaces a 0 token estimate on a line with requests by a visible, inferred default | The real live case: 0 output tokens for a long-document summarisation line gets a task-type default and is marked inferred. |
+| zero-token estimates | marks the field inferred even when the model forgot to, and leaves a no-usage line alone | Backstop does not depend on the model's honesty; a line with 0 requests is not touched. |
 
 ## Live spot-check: `src/lib/spotcheck/spotcheck.test.ts`
 
@@ -73,6 +75,7 @@ All run against mocks; no test calls OpenRouter. The spot-check is a bonus featu
 | spot-check never calls a model that has no known slug | Unmapped models are never called or reserved. |
 | spot-check maps a 402 to no_credits, rejects an answer served by a different model, and never sends the key anywhere but the header | OpenRouter client behaviour: no credits, model mismatch, no fallbacks. |
 | spot-check reads slug overrides from the env value and ignores malformed ones | Slug mapping from `SPOTCHECK_SLUGS`. |
+
 ## Rate limits and the daily spend cap: `src/lib/limits/limits.test.ts`
 
 | Test title | What it covers |
