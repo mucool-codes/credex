@@ -11,51 +11,51 @@ This log is written to be true. Entries marked `TODO(owner)` are things only the
 **Day numbering (an assumption, see below):** Day 1 is the day the brief arrived, 18 December. Days 1 to 6 are 18 to 23 December. 24 December is the deadline day and is logged as Day 7 so that no real day is left out.
 
 ## Day 1 — 2026-12-18
-**Hours worked:** TODO(owner)
+**Hours worked:** 2 (22:00 to 24:00, Mukul's figure)
 **Shipped today:** Nothing committed. The brief was received this day.
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
 
 ## Day 2 — 2026-12-19
-**Hours worked:** TODO(owner)
+**Hours worked:** 2 (22:00 to 24:00, Mukul's figure)
 **Shipped today:** Nothing committed. The brief was read and the feature ideas were prioritised (shared with the AI assistant in the project chat, where scope and ideas were discussed).
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
 
 ## Day 3 — 2026-12-20
-**Hours worked:** TODO(owner)
+**Hours worked:** 2 (22:00 to 24:00, Mukul's figure)
 **Shipped today:** Nothing shipped and no code written. Planning, in Mukul's words: product and scope planning (what to build).
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
 
 ## Day 4 — 2026-12-21
-**Hours worked:** TODO(owner)
+**Hours worked:** 2 (22:00 to 24:00, Mukul's figure)
 **Shipped today:** Nothing shipped and no code written. Planning, in Mukul's words: technical and architecture planning (how it is built).
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
 
 ## Day 5 — 2026-12-22
-**Hours worked:** TODO(owner)
+**Hours worked:** 2 (22:00 to 24:00, Mukul's figure)
 **Shipped today:** Nothing shipped and no code written. Planning, in Mukul's words: risk, safety and cost-control planning (what could go wrong).
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
 
 ## Day 6 — 2026-12-23
-**Hours worked:** TODO(owner)
-**Shipped today:** Nothing committed. TODO(owner): what was done on this day (Mukul has described only three planning topics, for the 20th, 21st and 22nd).
+**Hours worked:** 2 (22:00 to 24:00, Mukul's figure)
+**Shipped today:** Nothing shipped and no code written. Planning, in Mukul's words: risk, safety and cost-control planning (what could go wrong), continued from the 22nd.
 **Learned:** TODO(owner)
 **Stuck on:** TODO(owner)
 **Tomorrow:** TODO(owner)
 
-Hours for Days 1 to 6 are still to be supplied by Mukul. If any of Days 1 to 6 was a day off, write `Hours worked: 0` and a one-line reason. If the real start of building was 24 December, say so here in plain words: a late start is allowed, a hidden one is not.
+If any of Days 1 to 6 was a day off, write `Hours worked: 0` and a one-line reason. If the real start of building was 24 December, say so here in plain words: a late start is allowed, a hidden one is not.
 
 ## Day 7 — 2026-12-24
-**Hours worked:** TODO(owner)
+**Hours worked:** 10 (10:00 to 20:00, Mukul's figure; written before 20:00, so this is the planned end and is to be confirmed in the last docs update)
 **Shipped today:** The whole build, on `main`, as pull requests merged between 13:20 and 18:25 IST (numbers are GitHub's pull request numbers):
 - #1 scaffold: Next.js with strict TypeScript, Tailwind, Vitest, and CI (lint, type-check, test, build).
 - #3 pricing registry and the deterministic cost engine, with sourced prices (PRICING_SOURCES.md) and tests including a no-double-counting test and seeded property tests.
