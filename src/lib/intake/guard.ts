@@ -6,7 +6,7 @@ import { checkRateLimit, reserveLlmSpend, settleLlmSpend } from "@/lib/limits";
  * means denial and intake falls back to the manual form.
  */
 export interface IntakeGuard {
-  checkRateLimit(scope: "intake" | "lead", ip: string): Promise<{ allowed: boolean; retryAfterSec?: number }>;
+  checkRateLimit(scope: "intake" | "lead" | "spotcheck", ip: string): Promise<{ allowed: boolean; retryAfterSec?: number }>;
   /** Atomically reserve estimated spend against the daily cap. Denied when the cap would be exceeded. */
   reserveLlmSpend(estimatedUsd: number): Promise<{ allowed: boolean; reservationId?: string }>;
   settleLlmSpend(reservationId: string, actualUsd: number): Promise<void>;

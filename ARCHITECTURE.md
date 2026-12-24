@@ -95,3 +95,11 @@ What is not yet known: the real cost and latency of an intake call, because the 
 - Prices are list prices for short prompts. Gemini explicit-cache storage fees and long-context surcharges are not modelled (said on the results page).
 - Savings from model switches depend on quality that only the user can test on their own prompts. Model placements are per task and sourced (MODEL_TIERS.md), but a placement is not a quality guarantee.
 - The in-memory limit store used in local development and tests is per process. Production uses Supabase.
+
+## Bonus: live spot-check (`/api/spotcheck`)
+
+Optional, outside the cost path. A visitor pastes one prompt (max 1,500 characters) and sees the current model's answer beside the recommended model's, from the line with the biggest saving. It never changes any cost number and the LLM is still not used in the engine or recommendations.
+
+- **Same guard as intake.** Per-IP limit (3 per hour, scope `spotcheck`) through the same limiter, and the same $5/day counter: before any call we reserve the worst-case cost of both calls from the registry prices (half a token per prompt character plus the full 400-token output allowance), then settle to the provider's reported cost. Cap hit, limiter error or database error returns a message, never an error page.
+- **Never pass off one model as another.** Calls go server-side through OpenRouter with fallbacks off; if the provider says it served a different model, the answer is dropped. A model that cannot answer (no credits, no known slug, timeout) is shown as "unavailable" in its own column. Slugs for models we cannot name with confidence come from the `SPOTCHECK_SLUGS` env var (`{"registry-id": "openrouter/slug"}`); unmapped models are not called.
+- **Privacy.** The page tells visitors the prompt is sent to the model providers. The prompt and the answers are not stored or logged.
