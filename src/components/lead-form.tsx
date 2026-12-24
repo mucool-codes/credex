@@ -16,6 +16,8 @@ const field =
 /**
  * Asked only after results are shown. Email is required; company, role and spend band are optional.
  * `getReportId` lets the parent create the shareable report lazily so the email can link to it.
+ * `reportId` is for server-rendered pages that already know the id (a function cannot cross the
+ * server/client boundary, so the public report page passes the id itself).
  */
 export function LeadForm({ getReportId, reportId: knownReportId }: { getReportId?: () => Promise<string | null>; reportId?: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
