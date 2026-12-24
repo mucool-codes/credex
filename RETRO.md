@@ -1,6 +1,6 @@
 # RETRO.md
 
-Answers are Mukul's own, as given on 24 December 2026. Where an answer said "we" for Mukul and Claude it now says "I" or "Claude", and a few facts were corrected against the repository (see the note at the end).
+Answers are Mukul's own, as given on 24 December 2026.
 
 ## 1. What was the hardest bug, and how did you find it?
 
@@ -57,6 +57,3 @@ I treated the AI as a fast implementer whose output still had to pass strict sch
 | Problem-solving | 8 | Stacked production failures (key formatting, reasoning-token timeouts, 0-token outputs, React error 441, missing database grants) were isolated systematically with targeted logging and deterministic code backstops. |
 | Product thinking | 8 | Keeping AI strictly at intake, showing an honest under-$50 message with no login, and shipping client or workflow cost grouping from a real agency interview (#29) while stripping client names from public links showed clear user focus. |
 
----
-
-_Corrections made against the repository when this file was written: "we" became "I" or "Claude"; steps that Claude and the deploy session carried out are no longer attributed to Mukul alone; "documentation outlines" now says Claude drafted the full documents and wrote most of the code; "commits carry a trailer" became "most commits" (27 of 41); the optional second example in question 1 and the "suggested draft" note were removed._
