@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { WorkloadForm } from "@/components/workload-form";
 import { ResultsView } from "@/components/results-view";
 import { LeadForm } from "@/components/lead-form";
-import { calculateWorkload, type WorkloadResult } from "@/lib/engine";
+import { ShareBar } from "@/components/share-bar";
+import { calculateWorkload, type WorkloadLine, type WorkloadResult } from "@/lib/engine";
 import { blankLine, loadSaved, parseFormLines, STORAGE_KEY, type FormLine, type LineErrors } from "@/lib/form/form-lines";
 
 export function Calculator() {
@@ -13,6 +14,9 @@ export function Calculator() {
   const [general, setGeneral] = useState<string>();
   const [result, setResult] = useState<WorkloadResult | null>(null);
   const [loaded, setLoaded] = useState(false);
+  // The public report is created once per result, the first time it is needed (share or email).
+  const reportRef = useRef<{ lines: WorkloadLine[]; promise: Promise<string | null> } | null>(null);
+  const [calculated, setCalculated] = useState<WorkloadLine[]>([]);
   const resultsRef = useRef<HTMLDivElement>(null);
 
   // Restore saved form after mount (localStorage does not exist during server render).
@@ -32,6 +36,25 @@ export function Calculator() {
     }
   }, [lines, loaded]);
 
+  function getReportId(): Promise<string | null> {
+    if (!reportRef.current || reportRef.current.lines !== calculated) {
+      const promise = fetch("/api/reports", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lines: calculated }),
+      })
+        .then(async (res) => ((await res.json()) as { ok?: boolean; id?: string }))
+        .then((d) => (d.ok && d.id ? d.id : null))
+        .catch(() => null);
+      reportRef.current = { lines: calculated, promise };
+      // Do not cache a failure: the next click should try again.
+      void promise.then((id) => {
+        if (id === null) reportRef.current = null;
+      });
+    }
+    return reportRef.current.promise;
+  }
+
   function submit() {
     const parsed = parseFormLines(lines);
     if (!parsed.ok) {
@@ -44,6 +67,8 @@ export function Calculator() {
     setGeneral(undefined);
     try {
       setResult(calculateWorkload(parsed.lines));
+      setCalculated(parsed.lines);
+      reportRef.current = null;
       requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     } catch {
       setGeneral("Something went wrong while calculating. Please check your inputs and try again.");
@@ -66,7 +91,8 @@ export function Calculator() {
         {result && (
           <div className="space-y-10">
             <ResultsView result={result} />
-            <LeadForm />
+            <ShareBar getReportId={getReportId} />
+            <LeadForm getReportId={getReportId} />
           </div>
         )}
       </div>

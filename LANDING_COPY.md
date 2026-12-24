@@ -30,7 +30,7 @@ Post-results CTAs:
 ## FAQ
 
 **1. Is my data stored?**
-Your report (models, volumes, token counts, savings) is stored so the share link works. Your email, company name, role and spend band are stored separately and are never shown on public report pages or in link previews. Your plain-English description is sent to an LLM provider only to extract the form fields; we do not keep the raw text. Reports are public to anyone with the link, so do not enter anything confidential. <!-- TODO(owner): confirm each sentence matches the shipped implementation before launch. -->
+Your report (models, volumes, token counts, savings) is stored only when you create a share link or ask for the email, so the link works. Your email, company name, role and spend band are stored separately and are never shown on public report pages or in link previews, and your email is used only to send the report through our email provider. Your plain-English description is sent to an LLM provider only to extract the form fields; we do not keep the raw text. Reports are public to anyone with the link, so do not enter anything confidential.
 
 **2. How accurate is this?**
 Costs are calculated from published list prices, each linked to its official source with the date we checked it. They are estimates, not invoices: your real bill depends on actual token counts, cache hit rates and negotiated discounts. Quality tiers are judgment backed by public benchmarks, not a guarantee for your task. Test any suggested model on your own data before migrating.
