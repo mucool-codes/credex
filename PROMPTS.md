@@ -128,3 +128,15 @@ Six more inputs were sent straight to OpenRouter with the exact system prompt ge
 | 6 | No usage at all ("I like pizza and my cat is called Biscuit.") | `modelId` null, 0 requests, 0 tokens, all eight fields inferred; the backstop leaves it alone because there are no requests |
 
 All six parsed and passed the schema. No invented model id or task type appeared. The only flaw seen was the over-cautious "inferred" mark in input 4, which is harmless (it asks the user to check a correct number).
+
+## Older and unlisted model names, live check (24 December 2026)
+
+After the model was moved from the LLM's pick to code (`model-match.ts`), three inputs were run on the live site by the deploy session (3 to 5 seconds each):
+
+| Input (short) | Form line | Model marked inferred |
+|---|---|---|
+| "We use GPT-4-class models for a support bot, about 40,000 chats a month, roughly 3,000 tokens in and 400 out" (the brief's wording) | `openai/gpt-6.3-astra` (OpenAI flagship), 40,000 requests, 3,000 in / 400 out | yes |
+| "Our chatbot runs on GPT-5, about 20,000 chats a month, around 1,500 tokens in and 300 out." | `openai/gpt-6.3-astra`, 20,000 requests, 1,500 / 300 | yes |
+| "We tag short reviews with gpt-4o-mini, roughly 500k requests a month." | `openai/gpt-6-luna` (OpenAI small), 500,000 requests, 200 in / 30 out (tokens estimated, marked inferred) | yes |
+
+This is a smoke test of three inputs, not a measure of how often the mapping is right. The class given to an old name (for example "GPT-4" read as flagship) is our own judgement, which is why the form always shows it as inferred.
