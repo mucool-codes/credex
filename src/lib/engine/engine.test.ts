@@ -141,6 +141,35 @@ describe("cost engine: properties (seeded random)", () => {
   });
 });
 
+describe("cost engine: sourced per-task tiers", () => {
+  const recs = (o: Partial<WorkloadLine>) => one(o).options.map((x) => x.modelId);
+  it("'must stay frontier' never routes traffic to a lower tier", () => {
+    const l = one({ modelId: "anthropic/fable-5.2", quality: "frontier", taskType: "agentic", requestsPerMonth: 5_000_000 });
+    expect(l.routing).toBeNull();
+    expect(l.levers.find((x) => x.lever === "routing")!.monthlySavings).toBe(0);
+    expect(l.levers.find((x) => x.lever === "routing")!.explanation).toMatch(/frontier/);
+  });
+  it("routing still applies to a 'good enough' line that stays on its model", () => {
+    const l = one({ modelId: "anthropic/opus-5.6", quality: "good_enough", taskType: "agentic" });
+    if (l.verdict !== "switch") expect(l.routing).not.toBeNull();
+  });
+  it("'must stay frontier' only offers same-provider models (no cross-vendor equivalence claimed)", () => {
+    for (const id of recs({ modelId: "anthropic/opus-5.6", quality: "frontier", taskType: "code_generation" })) expect(id.startsWith("anthropic/")).toBe(true);
+  });
+  it("a model with no sourced placement for a task is never recommended", () => {
+    // Haiku is sourced for classification only; DeepSeek, Together and GPT-OSS 20B have no placements.
+    const chat = recs({ quality: "cheapest", taskType: "chat" });
+    expect(chat).not.toContain("anthropic/haiku-5.5");
+    for (const task of ["chat", "classification_extraction", "summarisation", "code_generation", "rag_qa", "agentic"] as const)
+      for (const id of recs({ quality: "cheapest", taskType: task }))
+        expect(/^(deepseek|together)\//.test(id) || id === "groq/gpt-oss-20b").toBe(false);
+  });
+  it("tiers differ by task type: Haiku qualifies for classification but not for code", () => {
+    expect(recs({ modelId: "anthropic/fable-5.2", quality: "cheapest", taskType: "classification_extraction" })).toContain("anthropic/haiku-5.5");
+    expect(recs({ modelId: "anthropic/fable-5.2", quality: "cheapest", taskType: "code_generation" })).not.toContain("anthropic/haiku-5.5");
+  });
+});
+
 describe("cost engine: messaging, scenarios and input safety", () => {
   it("tiny workloads get the honest under-$50 message", () => {
     expect(calculateWorkload([line({ requestsPerMonth: 100 })]).messaging).toBe("under_50");

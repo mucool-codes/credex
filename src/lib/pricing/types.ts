@@ -1,3 +1,4 @@
+import type { Placement } from "./placements";
 export type ProviderId =
   | "openai"
   | "anthropic"
@@ -42,6 +43,8 @@ export interface ProviderInfo {
 }
 
 export interface PricingRegistry {
+  /** Sourced per-task tier placements. */
+  placements: Placement[];
   /** Saved with every report so old results stay reproducible. */
   version: string;
   providers: ProviderInfo[];
