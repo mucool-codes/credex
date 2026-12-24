@@ -2,7 +2,7 @@
 
 Tokenwise is a free web tool that takes a description of how a team uses LLM APIs and shows, in dollars, how much they could save and which changes to make first. It is built for engineers and founders who pay an LLM bill and want to know if it is too high, and it is made by Meterline, the fictional company in the assignment brief that helps teams cut LLM spend.
 
-- **Deployed URL:** TODO(owner): add the live Vercel URL once the first production deploy is done. No login is needed.
+- **Deployed URL:** https://credex-ecru-phi.vercel.app (no login needed)
 - **Demo video:** TODO(owner): record the demo and add the link here after the final deploy.
 - **Source of every price:** [PRICING_SOURCES.md](PRICING_SOURCES.md). Nothing in the tool is a price from memory.
 
