@@ -176,3 +176,31 @@ describe("body read diagnostics", () => {
     expect(e2.message).toContain("timed out");
   });
 });
+
+describe("zero-token estimates", () => {
+  it("replaces a 0 token estimate on a line with requests by a visible, inferred default", async () => {
+    // Real case: the live model returned avgOutputTokens 0 for "5,000 long documents summarised overnight".
+    const reply = JSON.stringify({
+      lines: [
+        { ...validLine, modelId: "anthropic/sonnet-5.6", requestsPerMonth: 5000, avgInputTokens: 20000, avgOutputTokens: 0, taskType: "summarisation", batchablePct: 100, inferred: ["avgOutputTokens"] },
+      ],
+    });
+    const r = await runIntake("summarise 5,000 long docs overnight", "ip", { guard: allowAll(), llm: llmReturning(reply) });
+    if (!r.ok) throw new Error("expected ok");
+    expect(Number(r.lines[0].avgOutputTokens)).toBeGreaterThan(0);
+    expect(r.lines[0].avgInputTokens).toBe("20000");
+    expect(r.lines[0].inferred).toContain("avgOutputTokens");
+  });
+
+  it("marks the field inferred even when the model forgot to, and leaves a no-usage line alone", async () => {
+    const forgot = JSON.stringify({ lines: [{ ...validLine, avgInputTokens: 0, inferred: [] }] });
+    const r = await runIntake("x", "ip", { guard: allowAll(), llm: llmReturning(forgot) });
+    if (!r.ok) throw new Error("expected ok");
+    expect(r.lines[0].inferred).toContain("avgInputTokens");
+    expect(Number(r.lines[0].avgInputTokens)).toBeGreaterThan(0);
+    const none = JSON.stringify({ lines: [{ ...validLine, requestsPerMonth: 0, avgInputTokens: 0, avgOutputTokens: 0, inferred: ["requestsPerMonth"] }] });
+    const r2 = await runIntake("x", "ip", { guard: allowAll(), llm: llmReturning(none) });
+    if (!r2.ok) throw new Error("expected ok");
+    expect(r2.lines[0].avgInputTokens).toBe("0");
+  });
+});
