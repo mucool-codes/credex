@@ -1,26 +1,248 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * Design tokens. Colours and the typeface follow the owner's portfolio site (mukuljagganath.com):
+ * cool paper background, deep navy ink, one indigo "signal" accent, frosted white cards.
+ * Greens are darker than the portfolio's so that savings figures meet WCAG AA contrast on light cards.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #eef1f8;
+  --color-foreground: #141a33;
+  --color-muted: #e2e7f3;
+  --color-muted-foreground: #565f7d;
+  --color-signal: #2541b2;
+  --color-signal-soft: #dde4ff;
+  --color-ink: #141a33;
+  --color-good: #166534;
+  --color-good-soft: #dcf3e3;
+  --color-bar-green: #16a34a;
+  --color-warn: #8a4b08;
+  --color-warn-soft: #fdecc8;
+  --color-danger: #b42318;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #eef1f8;
+  background-image: radial-gradient(900px 640px at 82% 6%, #ffffff 0%, transparent 70%),
+    radial-gradient(760px 560px at 0% 60%, #dde4ff 0%, transparent 70%);
+  background-repeat: no-repeat;
+  color: #141a33;
+  font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+}
+
+:focus-visible {
+  outline: 2px solid #2541b2;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: #2541b2;
+  color: #fff;
+}
+
+@layer components {
+  .card {
+    background: rgb(255 255 255 / 0.78);
+    border: 1px solid rgb(255 255 255 / 0.95);
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 30px -12px rgb(37 65 178 / 0.25);
+    backdrop-filter: blur(12px);
+  }
+  .card-solid {
+    background: #fff;
+    border: 1px solid #141a331f;
+    border-radius: 1rem;
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2541b2;
+  }
+  .field {
+    height: 2.75rem;
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid #141a3333;
+    background: #fff;
+    padding: 0 0.85rem;
+    font-size: 0.9rem;
+    color: #141a33;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field:hover {
+    border-color: #2541b2aa;
+  }
+  .field:focus-visible {
+    outline: none;
+    border-color: #2541b2;
+    box-shadow: 0 0 0 3px #2541b233;
+  }
+  .field[aria-invalid="true"] {
+    border-color: #b42318;
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #141a33;
+  }
+  .hint {
+    margin-top: 0.3rem;
+    font-size: 0.75rem;
+    color: #565f7d;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.15s, transform 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .btn-primary {
+    background: #2541b2;
+    color: #fff;
+    box-shadow: 0 8px 20px -8px rgb(37 65 178 / 0.7);
+  }
+  .btn-primary:hover {
+    background: #1d3496;
+    transform: translateY(-1px);
+  }
+  .btn-outline {
+    background: rgb(255 255 255 / 0.8);
+    color: #141a33;
+    border: 1px solid #141a3333;
+  }
+  .btn-outline:hover {
+    background: #fff;
+    border-color: #2541b2;
+  }
+  .btn-ghost {
+    color: #565f7d;
+  }
+  .btn-ghost:hover {
+    background: #e2e7f3;
+    color: #141a33;
+  }
+  .btn-light {
+    background: #fff;
+    color: #141a33;
+  }
+  .btn-light:hover {
+    background: #dde4ff;
+  }
+}
+
+/* Range sliders: filled track, round thumb. --pct is set inline from the value. */
+input[type="range"].slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #2541b2 var(--pct, 0%), #d3d9ec var(--pct, 0%));
+  cursor: pointer;
+}
+input[type="range"].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #2541b2;
+  box-shadow: 0 2px 8px rgb(37 65 178 / 0.35);
+}
+input[type="range"].slider::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #2541b2;
+}
+
+/*
+ * Scroll animations. Pure CSS (scroll-driven animation timelines), so there is no JavaScript cost.
+ * They only apply when the browser supports them AND the visitor has not asked for reduced motion;
+ * otherwise everything is simply visible. Nothing is hidden before it scrolls in unless supported.
+ */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-60px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .grow-x {
+      transform-origin: left center;
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 70%;
+    }
+    .scroll-progress {
+      transform-origin: left center;
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+    .drift {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+  }
 }

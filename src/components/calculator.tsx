@@ -80,23 +80,25 @@ export function Calculator() {
   }
 
   return (
-    <div className="space-y-12">
-      <IntakePanel
-        onExtracted={(l) => {
-          setLines(l);
-          setResult(null);
-          setErrors({});
-          setGeneral(undefined);
-        }}
-      />
-      <UsageImport
-        onImported={(l) => {
-          setLines(l);
-          setResult(null);
-          setErrors({});
-          setGeneral(undefined);
-        }}
-      />
+    <div className="space-y-8">
+      <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
+        <IntakePanel
+          onExtracted={(l) => {
+            setLines(l);
+            setResult(null);
+            setErrors({});
+            setGeneral(undefined);
+          }}
+        />
+        <UsageImport
+          onImported={(l) => {
+            setLines(l);
+            setResult(null);
+            setErrors({});
+            setGeneral(undefined);
+          }}
+        />
+      </div>
       <WorkloadForm
         lines={lines}
         errors={errors}
@@ -107,9 +109,9 @@ export function Calculator() {
         }}
         onSubmit={submit}
       />
-      <div ref={resultsRef} tabIndex={-1} className="scroll-mt-6 outline-none">
+      <div ref={resultsRef} tabIndex={-1} className="scroll-mt-24 outline-none">
         {result && (
-          <div className="space-y-10">
+          <div className="space-y-8">
             <ResultsView result={result} lineNames={calculated.map((l) => l.name)} />
             <WhatIf lines={calculated} />
             <ShareBar getReportId={getReportId} />

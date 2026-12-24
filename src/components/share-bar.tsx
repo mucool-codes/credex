@@ -29,11 +29,13 @@ export function ShareBar({ getReportId }: { getReportId: () => Promise<string | 
   }
 
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-5">
-      <h2 className="text-lg font-semibold">Share this report</h2>
-      <p className="mt-1 text-sm text-neutral-700">Anyone with the link can see these numbers. Your email and company are never included.</p>
+    <div className="reveal card flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="sm:max-w-sm">
+      <h2 className="text-xl font-bold tracking-tight">Share this report</h2>
+      <p className="mt-1 text-sm text-muted-foreground">Anyone with the link can see these numbers. Your email and company are never included.</p>
+      </div>
       {url ? (
-        <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+        <div className="flex flex-1 flex-col gap-2 sm:max-w-md sm:flex-row">
           <label htmlFor="share-url" className="sr-only">
             Public report link
           </label>
@@ -42,12 +44,12 @@ export function ShareBar({ getReportId }: { getReportId: () => Promise<string | 
             readOnly
             value={url}
             onFocus={(e) => e.currentTarget.select()}
-            className="h-10 flex-1 rounded-md border border-neutral-400 px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            className="field flex-1"
           />
           <button
             type="button"
             onClick={copy}
-            className="h-10 rounded-md border border-neutral-400 px-4 text-sm font-medium hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            className="btn btn-primary h-11 px-5"
           >
             {copied ? "Copied" : "Copy link"}
           </button>
@@ -57,7 +59,7 @@ export function ShareBar({ getReportId }: { getReportId: () => Promise<string | 
           type="button"
           onClick={create}
           disabled={busy}
-          className="mt-3 h-10 rounded-md bg-emerald-700 px-4 text-sm font-medium text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:opacity-60"
+          className="btn btn-primary h-11 shrink-0 px-6"
         >
           {busy ? "Creating link…" : "Create public link"}
         </button>
@@ -66,7 +68,7 @@ export function ShareBar({ getReportId }: { getReportId: () => Promise<string | 
         {copied ? "Link copied" : ""}
       </p>
       {error && (
-        <p role="alert" className="mt-2 text-sm text-red-800">
+        <p role="alert" className="mt-2 text-sm font-medium text-danger">
           {error}
         </p>
       )}

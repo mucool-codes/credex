@@ -34,10 +34,10 @@ function Slider({ def, value, onChange }: { def: SliderDef; value: number; onCha
   return (
     <div>
       <div className="flex items-baseline justify-between gap-2">
-        <label htmlFor={id} className="text-sm font-medium">
+        <label htmlFor={id} className="text-sm font-bold">
           {def.label}
         </label>
-        <output htmlFor={id} className="text-sm font-semibold tabular-nums">
+        <output htmlFor={id} className="rounded-full bg-signal-soft px-2.5 py-0.5 text-sm font-bold tabular-nums text-signal">
           {value > 0 ? "+" : ""}
           {value}
           {def.unit}
@@ -52,9 +52,10 @@ function Slider({ def, value, onChange }: { def: SliderDef; value: number; onCha
         value={value}
         aria-describedby={hintId}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-2 h-2 w-full cursor-pointer accent-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700"
+        style={{ "--pct": `${((value - def.min) / (def.max - def.min)) * 100}%` } as React.CSSProperties}
+        className="slider mt-3 w-full"
       />
-      <p id={hintId} className="mt-1 text-xs text-neutral-600">
+      <p id={hintId} className="hint">
         {def.hint}
       </p>
     </div>
@@ -68,13 +69,13 @@ export function WhatIf({ lines }: { lines: WorkloadLine[] }) {
   const changed = (Object.keys(w) as (keyof WhatIfInputs)[]).some((k) => w[k] !== 0);
 
   return (
-    <section aria-labelledby="whatif-heading" className="rounded-2xl border border-neutral-200 bg-white p-5">
+    <section aria-labelledby="whatif-heading" className="reveal card p-6 sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 id="whatif-heading" className="text-lg font-semibold">
+          <h3 id="whatif-heading" className="text-2xl font-bold tracking-[-0.02em]">
             What if things change?
           </h3>
-          <p className="mt-1 max-w-2xl text-sm text-neutral-700">
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Move the sliders to plan ahead. Everything is recalculated in your browser with the same fixed formulas, and no AI is used. Your report and any shared
             link stay as calculated.
           </p>
@@ -83,13 +84,13 @@ export function WhatIf({ lines }: { lines: WorkloadLine[] }) {
           type="button"
           onClick={() => setW(NO_ADJUSTMENT)}
           disabled={!changed}
-          className="h-9 rounded-md border border-neutral-300 px-3 text-sm font-medium hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:text-neutral-500"
+          className="btn btn-outline h-9 px-4 text-sm"
         >
           Reset
         </button>
       </div>
 
-      <div className="mt-5 grid gap-6 sm:grid-cols-2">
+      <div className="mt-6 grid gap-7 sm:grid-cols-2">
         {SLIDERS.map((def) => (
           <Slider key={def.key} def={def} value={w[def.key]} onChange={(n) => setW((p) => ({ ...p, [def.key]: n }))} />
         ))}
@@ -101,12 +102,12 @@ export function WhatIf({ lines }: { lines: WorkloadLine[] }) {
             Savings under three sets of assumptions{changed ? ", after your changes" : ""}
           </caption>
           <thead className="sr-only sm:table-header-group">
-            <tr className="border-b border-neutral-200 text-neutral-700">
-              <th scope="col" className="py-1.5 pr-3 font-medium">Scenario</th>
-              <th scope="col" className="py-1.5 pr-3 font-medium">Current monthly</th>
-              <th scope="col" className="py-1.5 pr-3 font-medium">Optimised monthly</th>
-              <th scope="col" className="py-1.5 pr-3 font-medium">Annual savings</th>
-              {changed && <th scope="col" className="py-1.5 font-medium">Change in annual savings</th>}
+            <tr className="border-b border-ink/10 text-muted-foreground">
+              <th scope="col" className="py-2 pr-3 font-medium">Scenario</th>
+              <th scope="col" className="py-2 pr-3 font-medium">Current monthly</th>
+              <th scope="col" className="py-2 pr-3 font-medium">Optimised monthly</th>
+              <th scope="col" className="py-2 pr-3 font-medium">Annual savings</th>
+              {changed && <th scope="col" className="py-2 font-medium">Change in annual savings</th>}
             </tr>
           </thead>
           <tbody className="block sm:table-row-group">
@@ -114,16 +115,16 @@ export function WhatIf({ lines }: { lines: WorkloadLine[] }) {
               const a = outcome.adjusted[s];
               const delta = a.savingsAnnual - outcome.base[s].savingsAnnual;
               return (
-                <tr key={s} className="block border-b border-neutral-100 py-2 align-top sm:table-row sm:py-0">
+                <tr key={s} className="block border-b border-ink/5 py-2 align-top sm:table-row sm:py-0">
                   <th scope="row" className="block pb-1 pr-3 text-left font-medium sm:table-cell sm:py-2">
                     <span className="capitalize">{s}</span>
-                    <span className="block text-xs font-normal text-neutral-600">{SCENARIO_NOTE[s]}</span>
+                    <span className="block text-xs font-normal text-muted-foreground">{SCENARIO_NOTE[s]}</span>
                   </th>
-                  <td data-label="Current monthly" className="flex justify-between gap-4 py-0.5 before:font-normal before:text-neutral-700 before:content-[attr(data-label)] sm:table-cell sm:py-2 sm:before:content-none pr-3 tabular-nums">{formatUsd(a.currentMonthly)}</td>
-                  <td data-label="Optimised monthly" className="flex justify-between gap-4 py-0.5 before:font-normal before:text-neutral-700 before:content-[attr(data-label)] sm:table-cell sm:py-2 sm:before:content-none pr-3 tabular-nums">{formatUsd(a.optimisedMonthly)}</td>
-                  <td data-label="Annual savings" className="flex justify-between gap-4 py-0.5 before:font-normal before:text-neutral-700 before:content-[attr(data-label)] sm:table-cell sm:py-2 sm:before:content-none pr-3 font-semibold tabular-nums text-emerald-800">{formatUsd(a.savingsAnnual)}</td>
+                  <td data-label="Current monthly" className="flex justify-between gap-4 py-0.5 before:font-normal before:text-muted-foreground before:content-[attr(data-label)] sm:table-cell sm:py-2 sm:before:content-none pr-3 tabular-nums">{formatUsd(a.currentMonthly)}</td>
+                  <td data-label="Optimised monthly" className="flex justify-between gap-4 py-0.5 before:font-normal before:text-muted-foreground before:content-[attr(data-label)] sm:table-cell sm:py-2 sm:before:content-none pr-3 tabular-nums">{formatUsd(a.optimisedMonthly)}</td>
+                  <td data-label="Annual savings" className="flex justify-between gap-4 py-0.5 before:font-normal before:text-muted-foreground before:content-[attr(data-label)] sm:table-cell sm:py-2 sm:before:content-none pr-3 font-semibold tabular-nums text-good">{formatUsd(a.savingsAnnual)}</td>
                   {changed && (
-                    <td data-label="Change in annual savings" className="flex justify-between gap-4 py-0.5 before:font-normal before:text-neutral-700 before:content-[attr(data-label)] sm:table-cell sm:py-2 sm:before:content-none tabular-nums">
+                    <td data-label="Change in annual savings" className="flex justify-between gap-4 py-0.5 before:font-normal before:text-muted-foreground before:content-[attr(data-label)] sm:table-cell sm:py-2 sm:before:content-none tabular-nums">
                       {delta === 0 ? "No change" : `${delta > 0 ? "+" : "-"}${formatUsd(Math.abs(delta))}`}
                     </td>
                   )}
@@ -133,7 +134,7 @@ export function WhatIf({ lines }: { lines: WorkloadLine[] }) {
           </tbody>
         </table>
       </div>
-      <p aria-live="polite" className="mt-3 text-xs text-neutral-600">
+      <p aria-live="polite" className="mt-4 text-xs text-muted-foreground">
         {changed
           ? "Showing your adjusted workload. Bigger traffic raises both the bill and the savings; savings are never invented, they come from the same price list."
           : "Showing your workload as entered. Move a slider to see the effect."}
