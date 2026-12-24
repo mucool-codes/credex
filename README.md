@@ -73,6 +73,7 @@ Names only are committed in `.env.example`. Never put real values in the repo. A
 | `OPENROUTER_MODEL` | The model id intake calls, for example one chosen after live testing | Intake |
 | `LLM_DAILY_CAP_USD` | Daily LLM spend cap. Can only lower the built-in $5 ceiling | Optional |
 | `RATE_LIMIT_SALT` | Salt for hashing IPs in rate-limit keys | Recommended |
+| `ADMIN_DASHBOARD_SECRET` | Password (16+ characters) for the private `/admin` page. Leave unset to switch the page off (it then returns 404) | Optional |
 
 With Supabase unset, rate limiting and the spend cap fail closed in production, so intake falls back to the manual form and sharing is switched off. In local development an in-memory store is used instead.
 

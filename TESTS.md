@@ -57,6 +57,14 @@ All run against mocks. The prompt has not yet been run against a live model (see
 | OpenRouter diagnostics | surfaces the provider's status and message, and never the key | A 400 body ends up in the error text for server logs; the key does not. |
 | OpenRouter diagnostics | trims whitespace from env values so a pasted newline cannot break the header | A trailing newline in the key or model no longer makes fetch throw. |
 
+## Admin dashboard auth: `src/lib/admin/auth.test.ts`
+
+| Test title | What it covers |
+|---|---|
+| is denied by default: no secret, an empty secret or a short secret all disable it | The dashboard shows emails, so it does not exist without a strong secret. |
+| never accepts a password or cookie when no secret is configured | No fallback password. |
+| accepts only the exact password and only a cookie derived from the secret | Wrong password and forged cookies are refused; the cookie never contains the secret. |
+
 ## Rate limits and the daily spend cap: `src/lib/limits/limits.test.ts`
 
 | Test title | What it covers |

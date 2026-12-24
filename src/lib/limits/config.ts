@@ -10,13 +10,15 @@ export function dailyCapUsd(): number {
   return MAX_DAILY_CAP_USD;
 }
 
-export type RateScope = "intake" | "lead" | "report";
+export type RateScope = "intake" | "lead" | "report" | "admin";
 
 /** Per-IP fixed windows. */
 export const RATE_LIMITS: Record<RateScope, { max: number; windowSeconds: number }> = {
   intake: { max: 5, windowSeconds: 3600 },
   lead: { max: 5, windowSeconds: 3600 },
   report: { max: 20, windowSeconds: 3600 },
+  /** Admin login attempts. Low on purpose: only the owner ever signs in. */
+  admin: { max: 10, windowSeconds: 3600 },
 };
 
 export const MICRO = 1_000_000;
