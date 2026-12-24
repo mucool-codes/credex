@@ -25,11 +25,19 @@ function describe(e: unknown): string {
   return "non-error thrown";
 }
 
+/** Describes a key without revealing it: length, the generic "sk-or-" prefix check, and any characters that should not be there. */
+export function keyShape(key: string): string {
+  const odd = /[^A-Za-z0-9_-]/.test(key);
+  return `length ${key.length}, starts with sk-or-: ${key.startsWith("sk-or-")}, unexpected characters: ${odd}`;
+}
+
 /** Server-side OpenRouter call with a hard timeout. Returns null when the key or model is not configured. */
 export function createOpenRouterCall(env: { OPENROUTER_API_KEY?: string; OPENROUTER_MODEL?: string }, fetchImpl: typeof fetch = fetch): LlmCall | null {
   // Trim: a stray newline pasted into an env var makes the Authorization header invalid and fetch throws before any request is sent.
-  const key = env.OPENROUTER_API_KEY?.trim();
-  const model = env.OPENROUTER_MODEL?.trim();
+  // Also drop one pair of surrounding quotes, a common slip when pasting into a dashboard.
+  const clean = (v?: string) => v?.trim().replace(/^(["'])([\s\S]*)\1$/, "$2").trim();
+  const key = clean(env.OPENROUTER_API_KEY);
+  const model = clean(env.OPENROUTER_MODEL);
   if (!key || !model) return null;
   return async (system, user) => {
     let res: Response;
@@ -56,7 +64,8 @@ export function createOpenRouterCall(env: { OPENROUTER_API_KEY?: string; OPENROU
     if (!res.ok) {
       // Provider error bodies describe the problem (bad key, unsupported option, rate limit); they do not contain our key or the visitor's text.
       const body = await res.text().catch(() => "");
-      throw new LlmError(`provider status ${res.status}: ${body.slice(0, 300)}`, res.status);
+      const authHint = res.status === 401 || res.status === 403 ? ` [key shape: ${keyShape(key)}]` : "";
+      throw new LlmError(`provider status ${res.status}: ${body.slice(0, 300)}${authHint}`, res.status);
     }
     let data: unknown;
     try {
