@@ -56,7 +56,6 @@ All run against mocks. The prompt has not yet been run against a live model (see
 | OpenRouter client | returns content and provider cost, and maps HTTP errors to a thrown error | Success and non-OK status. |
 | OpenRouter diagnostics | surfaces the provider's status and message, and never the key | A 400 body ends up in the error text for server logs; the key does not. |
 | OpenRouter diagnostics | trims whitespace from env values so a pasted newline cannot break the header | A trailing newline in the key or model no longer makes fetch throw. |
-
 | key diagnostics | reports the shape of a rejected key without revealing it, and strips pasted quotes | A 401 logs key length, prefix check and odd characters, never the key; surrounding quotes are removed. |
 
 ## Live spot-check: `src/lib/spotcheck/spotcheck.test.ts`
