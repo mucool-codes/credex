@@ -111,4 +111,4 @@ All six required features come first; these were added after they worked in prod
 
 ## Status
 
-What is live and what is not yet is tracked in [BUILD_LOG.md](BUILD_LOG.md). Items still waiting on the owner are marked `TODO(owner)` across the docs: the demo video, further live tests of the intake prompt on your own inputs, `CUSTOMER_CONVERSATIONS.md` (real conversations only, not yet written) and the self-ratings in [RETRO.md](RETRO.md).
+What is live and what is not yet is tracked in [BUILD_LOG.md](BUILD_LOG.md). Items still waiting on the owner are marked `TODO(owner)` across the docs: the demo video, further live tests of the intake prompt on your own inputs, [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) (written; the people are anonymous at their request) and the self-ratings in [RETRO.md](RETRO.md).
