@@ -57,6 +57,16 @@ All run against mocks. The prompt has not yet been run against a live model (see
 | OpenRouter diagnostics | surfaces the provider's status and message, and never the key | A 400 body ends up in the error text for server logs; the key does not. |
 | OpenRouter diagnostics | trims whitespace from env values so a pasted newline cannot break the header | A trailing newline in the key or model no longer makes fetch throw. |
 
+## Usage CSV import: `src/lib/import/usage-csv.test.ts`
+
+| Test title | What it covers |
+|---|---|
+| parses quoted fields, escaped quotes and CRLF | The small CSV parser. |
+| matches dated and prefixed model names to registry ids, and rejects unknown ones | Export model names map to the price list, unknown names do not. |
+| aggregates rows per model, scales to 30 days and derives averages and cache share | Sums, 30-day scaling, average tokens per request, cached share becomes repeated-prefix share. |
+| marks unknown models as inferred and leaves volumes blank when there is no request count | Missing data is never invented. |
+| rejects files without a model or token column, and oversize files, with a message | Bad files give a clear message instead of an error. |
+
 ## Rate limits and the daily spend cap: `src/lib/limits/limits.test.ts`
 
 | Test title | What it covers |

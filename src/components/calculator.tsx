@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { WorkloadForm } from "@/components/workload-form";
 import { IntakePanel } from "@/components/intake-panel";
+import { UsageImport } from "@/components/usage-import";
 import { ResultsView } from "@/components/results-view";
 import { LeadForm } from "@/components/lead-form";
 import { ShareBar } from "@/components/share-bar";
@@ -80,6 +81,14 @@ export function Calculator() {
     <div className="space-y-12">
       <IntakePanel
         onExtracted={(l) => {
+          setLines(l);
+          setResult(null);
+          setErrors({});
+          setGeneral(undefined);
+        }}
+      />
+      <UsageImport
+        onImported={(l) => {
           setLines(l);
           setResult(null);
           setErrors({});
