@@ -36,7 +36,9 @@ describe("per-IP rate limit", () => {
 
   it("fails closed when the store errors", async () => {
     setLimitStore(brokenStore);
-    expect((await checkRateLimit("lead", "1.2.3.4")).allowed).toBe(false);
+    const r = await checkRateLimit("lead", "1.2.3.4");
+    expect(r.allowed).toBe(false);
+    expect(r.reason).toBe("unavailable"); // not "limited": callers show an outage message, not "too many requests"
   });
 });
 

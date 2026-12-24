@@ -13,15 +13,16 @@ export type { RateScope } from "./config";
 export async function checkRateLimit(
   scope: RateScope,
   ip: string,
-): Promise<{ allowed: boolean; retryAfterSec?: number }> {
+): Promise<{ allowed: boolean; retryAfterSec?: number; reason?: "limited" | "unavailable" }> {
   const store = getLimitStore();
-  if (!store) return { allowed: false, retryAfterSec: 60 };
+  if (!store) return { allowed: false, retryAfterSec: 60, reason: "unavailable" };
   const { max, windowSeconds } = RATE_LIMITS[scope];
   try {
     const r = await store.hit(`${scope}:${hashIp(ip)}`, windowSeconds, max);
-    return r.allowed ? { allowed: true } : { allowed: false, retryAfterSec: r.retryAfterSec };
+    return r.allowed ? { allowed: true } : { allowed: false, retryAfterSec: r.retryAfterSec, reason: "limited" };
   } catch {
-    return { allowed: false, retryAfterSec: 60 };
+    // The database failed: still fail closed, but say so, because the visitor did nothing wrong.
+    return { allowed: false, retryAfterSec: 60, reason: "unavailable" };
   }
 }
 
