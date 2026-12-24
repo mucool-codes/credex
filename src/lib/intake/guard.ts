@@ -1,7 +1,9 @@
+import { checkRateLimit, reserveLlmSpend, settleLlmSpend } from "@/lib/limits";
+
 /**
- * Abuse protection used before every LLM call. The real implementation (per-IP limiter and the
- * $5/day spend counter in the database) comes from the email-capture/limits work and must fail
- * closed: if the database is unreachable, calls are denied and intake falls back to the manual form.
+ * Abuse protection used before every LLM call. Implemented in `@/lib/limits` (per-IP limiter and the
+ * $5/day spend counter in the database); every function there fails closed, so a database outage
+ * means denial and intake falls back to the manual form.
  */
 export interface IntakeGuard {
   checkRateLimit(scope: "intake" | "lead", ip: string): Promise<{ allowed: boolean; retryAfterSec?: number }>;
@@ -10,17 +12,8 @@ export interface IntakeGuard {
   settleLlmSpend(reservationId: string, actualUsd: number): Promise<void>;
 }
 
-/** Used until a real guard is wired in: deny everything, so the LLM is never reachable unprotected. */
-export const denyAllGuard: IntakeGuard = {
-  async checkRateLimit() {
-    return { allowed: false };
-  },
-  async reserveLlmSpend() {
-    return { allowed: false };
-  },
-  async settleLlmSpend() {},
-};
+const realGuard: IntakeGuard = { checkRateLimit, reserveLlmSpend, settleLlmSpend };
 
 export function getGuard(): IntakeGuard {
-  return denyAllGuard;
+  return realGuard;
 }

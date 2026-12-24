@@ -1,15 +1,11 @@
 import { NextResponse } from "next/server";
+import { getClientIp } from "@/lib/limits";
 import { getGuard } from "@/lib/intake/guard";
 import { MAX_BODY_BYTES } from "@/lib/intake/limits";
 import { createOpenRouterCall } from "@/lib/intake/llm";
 import { runIntake } from "@/lib/intake/run";
 
 export const runtime = "nodejs";
-
-function clientIp(req: Request): string {
-  const fwd = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return fwd || req.headers.get("x-real-ip") || "unknown";
-}
 
 /** Plain-English intake. Always answers with JSON; failures carry a message the UI shows above the manual form. */
 export async function POST(req: Request) {
@@ -24,7 +20,7 @@ export async function POST(req: Request) {
       text = undefined;
     }
   }
-  const result = await runIntake(text, clientIp(req), {
+  const result = await runIntake(text, getClientIp(req), {
     guard: getGuard(),
     llm: createOpenRouterCall({ OPENROUTER_API_KEY: process.env.OPENROUTER_API_KEY, OPENROUTER_MODEL: process.env.OPENROUTER_MODEL }),
   });
