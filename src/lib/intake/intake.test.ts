@@ -140,3 +140,16 @@ describe("OpenRouter diagnostics", () => {
     expect(JSON.parse(init[1].body as string).model).toBe("m");
   });
 });
+
+describe("key diagnostics", () => {
+  it("reports the shape of a rejected key without revealing it, and strips pasted quotes", async () => {
+    const f = vi.fn(async () => new Response('{"error":{"message":"Missing Authentication header"}}', { status: 401 }));
+    const call = createOpenRouterCall({ OPENROUTER_API_KEY: '"sk-or-v1-abc123"', OPENROUTER_MODEL: "m" }, f as unknown as typeof fetch)!;
+    const err = (await call("s", "u").catch((e: Error) => e)) as Error;
+    expect(err.message).toContain("length 15");
+    expect(err.message).toContain("starts with sk-or-: true");
+    expect(err.message).not.toContain("abc123");
+    const init = f.mock.calls[0] as unknown as [string, RequestInit];
+    expect((init[1].headers as Record<string, string>).Authorization).toBe("Bearer sk-or-v1-abc123");
+  });
+});
