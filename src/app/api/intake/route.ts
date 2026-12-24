@@ -5,8 +5,6 @@ import { MAX_BODY_BYTES } from "@/lib/intake/limits";
 import { createOpenRouterCall } from "@/lib/intake/llm";
 import { runIntake } from "@/lib/intake/run";
 
-export const runtime = "nodejs";
-
 /** Plain-English intake. Always answers with JSON; failures carry a message the UI shows above the manual form. */
 export async function POST(req: Request) {
   const raw = await req.text().catch(() => "");
