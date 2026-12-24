@@ -104,4 +104,4 @@ More detail: [PROMPTS.md](PROMPTS.md) (the intake prompt and schema), [PRICING_S
 
 ## Status
 
-What is live and what is not yet is tracked in [BUILD_LOG.md](BUILD_LOG.md). Items still waiting on the owner are marked `TODO(owner)` across the docs: the demo video, the live test of the intake prompt, `CUSTOMER_CONVERSATIONS.md` (real conversations only, not yet written) and the self-ratings in [RETRO.md](RETRO.md).
+What is live and what is not yet is tracked in [BUILD_LOG.md](BUILD_LOG.md). Items still waiting on the owner are marked `TODO(owner)` across the docs: the demo video, the live test of the intake prompt, [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) (written; the people are anonymous at their request) and the self-ratings in [RETRO.md](RETRO.md).

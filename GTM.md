@@ -5,6 +5,8 @@
 ## Exact target user
 **Founding engineer, first ML/AI engineer, or CTO at a seed-to-Series A startup (5 to 40 people)** with an LLM feature in production and an API bill of roughly $2k to $30k a month (assumption). They chose one model at launch and nobody has revisited it. Secondary user: the founder-CEO who gets the invoice and asks "is this normal?".
 
+> Note from four early conversations (`CUSTOMER_CONVERSATIONS.md`): the people Mukul reached spend $40 to $2,000 a month, below the band above. Smaller teams and agencies are easier to reach and talk freely, but may rarely reach Meterline's $1,000/month threshold. Treat the $2k to $30k band as the target, and small teams as an audience that shares the tool.
+
 ## The moment they need it
 - The invoice jumps month over month, or free startup credits are about to run out.
 - A finance lead, investor or co-founder asks why gross margin is falling.
