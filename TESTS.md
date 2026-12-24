@@ -54,6 +54,8 @@ All run against mocks. The prompt has not yet been run against a live model (see
 | intake flow | falls back and still settles the reservation when the LLM call fails | The spend reservation is always settled. |
 | OpenRouter client | is off without a key or model | Returns null, so intake falls back. |
 | OpenRouter client | returns content and provider cost, and maps HTTP errors to a thrown error | Success and non-OK status. |
+| OpenRouter diagnostics | surfaces the provider's status and message, and never the key | A 400 body ends up in the error text for server logs; the key does not. |
+| OpenRouter diagnostics | trims whitespace from env values so a pasted newline cannot break the header | A trailing newline in the key or model no longer makes fetch throw. |
 
 ## Rate limits and the daily spend cap: `src/lib/limits/limits.test.ts`
 

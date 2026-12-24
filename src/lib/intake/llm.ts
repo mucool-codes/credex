@@ -9,12 +9,27 @@ export interface LlmReply {
 export type LlmCall = (system: string, user: string) => Promise<LlmReply>;
 
 /** Thrown for any provider-side problem; the caller turns it into the manual-form fallback. */
-export class LlmError extends Error {}
+export class LlmError extends Error {
+  constructor(
+    message: string,
+    /** HTTP status when the provider answered. */
+    readonly status?: number,
+  ) {
+    super(message);
+  }
+}
+
+/** Short, safe description of a failure for server logs: never includes the key or the visitor's text. */
+function describe(e: unknown): string {
+  if (e instanceof Error) return `${e.name}: ${e.message}${e.cause instanceof Error ? ` (cause ${e.cause.name}: ${e.cause.message})` : ""}`.slice(0, 300);
+  return "non-error thrown";
+}
 
 /** Server-side OpenRouter call with a hard timeout. Returns null when the key or model is not configured. */
 export function createOpenRouterCall(env: { OPENROUTER_API_KEY?: string; OPENROUTER_MODEL?: string }, fetchImpl: typeof fetch = fetch): LlmCall | null {
-  const key = env.OPENROUTER_API_KEY;
-  const model = env.OPENROUTER_MODEL;
+  // Trim: a stray newline pasted into an env var makes the Authorization header invalid and fetch throws before any request is sent.
+  const key = env.OPENROUTER_API_KEY?.trim();
+  const model = env.OPENROUTER_MODEL?.trim();
   if (!key || !model) return null;
   return async (system, user) => {
     let res: Response;
@@ -35,19 +50,23 @@ export function createOpenRouterCall(env: { OPENROUTER_API_KEY?: string; OPENROU
         }),
         signal: AbortSignal.timeout(LLM_TIMEOUT_MS),
       });
-    } catch {
-      throw new LlmError("network or timeout");
+    } catch (e) {
+      throw new LlmError(`fetch failed before a response: ${describe(e)}`);
     }
-    if (!res.ok) throw new LlmError(`provider status ${res.status}`);
+    if (!res.ok) {
+      // Provider error bodies describe the problem (bad key, unsupported option, rate limit); they do not contain our key or the visitor's text.
+      const body = await res.text().catch(() => "");
+      throw new LlmError(`provider status ${res.status}: ${body.slice(0, 300)}`, res.status);
+    }
     let data: unknown;
     try {
       data = await res.json();
     } catch {
-      throw new LlmError("provider returned non-JSON");
+      throw new LlmError("provider returned a non-JSON body");
     }
-    const d = data as { choices?: { message?: { content?: unknown } }[]; usage?: { cost?: unknown } };
+    const d = data as { choices?: { message?: { content?: unknown }; finish_reason?: unknown }[]; usage?: { cost?: unknown }; error?: { message?: unknown; code?: unknown } };
     const content = d.choices?.[0]?.message?.content;
-    if (typeof content !== "string") throw new LlmError("no content");
+    if (typeof content !== "string") throw new LlmError(`no message content (provider error: ${String(d.error?.message ?? "none").slice(0, 200)}, code ${String(d.error?.code ?? "none")}, finish_reason ${String(d.choices?.[0]?.finish_reason ?? "none")})`);
     const cost = typeof d.usage?.cost === "number" && Number.isFinite(d.usage.cost) ? d.usage.cost : undefined;
     return { content, costUsd: cost };
   };
